@@ -9,238 +9,65 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #070404;
-      --leather: #140909;
-      --oxblood: #4a0d16;
-      --crimson: #8f1626;
-      --magma: #c91e37;
-      --brass-dark: #4f2918;
-      --brass: #b86b3d;
-      --brass-light: #e3a872;
-      --bone: #f2e4ce;
-      --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --obsidian: #070404; --leather: #140909; --oxblood: #4a0d16; --crimson: #8f1626;
+      --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84;
+      --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
-
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--bone);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
-        ),
+      margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); overflow-x: hidden;
+      background: radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
         linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20vmax;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.2;
-      background: repeating-radial-gradient(
-        circle at 50% 50%,
-        transparent 0 46px,
-        rgba(227, 168, 114, 0.18) 47px 48px,
-        transparent 49px 96px
-      );
-      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 20px 14px 48px;
-    }
-
+    .wrap { max-width: 840px; margin: 0 auto; padding: 20px 14px 48px; }
     .sheet {
-      position: relative;
-      padding: 24px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.42);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
-        rgba(10, 5, 6, 0.96);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.88),
-        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
-      text-align: center;
+      padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227, 168, 114, 0.42);
+      background: rgba(10, 5, 6, 0.96); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.88); text-align: center;
     }
-
-    .kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    h1 {
-      margin: 6px 0 4px;
-      font-family: var(--font-display);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
-    }
-
-    .hud {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0 16px;
-    }
-
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
+    h1 { margin: 6px 0 4px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem, 4.5vw, 2.05rem); }
+    .hud { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 16px; }
     .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.6);
-      background: rgba(74, 13, 22, 0.3);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
+      padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3); font-family: var(--font-display); font-size: 10px;
+      letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light);
     }
-
-    .tickets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
+    .tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-bottom: 14px; }
     .ticket {
-      position: relative;
-      aspect-ratio: 4 / 5;
-      border-radius: 12px;
-      border: 1.5px solid rgba(227, 168, 114, 0.52);
-      background:
-        radial-gradient(circle at 50% 35%, rgba(143, 22, 38, 0.45), #0b0405 76%),
-        repeating-linear-gradient(
-          45deg,
-          rgba(227, 168, 114, 0.06) 0 2px,
-          transparent 2px 10px
-        );
-      box-shadow:
-        inset 0 0 0 3px rgba(7, 4, 4, 0.8),
-        0 10px 22px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
-      touch-action: none;
-      user-select: none;
+      position: relative; aspect-ratio: 4 / 5; border-radius: 12px; border: 1.5px solid rgba(227, 168, 114, 0.45);
+      background: radial-gradient(circle at 50% 35%, rgba(143, 22, 38, 0.4), #0b0405 78%);
+      overflow: hidden; touch-action: none; user-select: none; cursor: pointer;
     }
-
-    .ticket::before {
-      content: "";
-      position: absolute;
-      inset: 6px;
-      border-radius: 8px;
-      border: 1px dashed rgba(227, 168, 114, 0.32);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .underlay {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle at 50% 50%, rgba(201, 30, 55, 0.34), #080304 82%);
-    }
-
-    .underlay svg {
-      width: 54px;
-      height: 54px;
-      stroke: var(--brass-light);
-      fill: none;
-      stroke-width: 1.6;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 10px rgba(201, 30, 55, 0.55));
-    }
-
-    .ticket canvas {
-      position: relative;
-      z-index: 2;
-      display: block;
-      width: 100%;
-      height: 100%;
-      cursor: crosshair;
-    }
-
-    .ticket.revealed {
-      border-color: var(--crimson);
-      box-shadow: inset 0 0 18px rgba(143, 22, 38, 0.45);
-    }
-
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    .ticket.picked-p1 { border-color: var(--brass-light); box-shadow: 0 0 0 2px rgba(227, 168, 114, 0.45); }
+    .ticket.picked-p2 { border-color: #d94a5e; box-shadow: 0 0 0 2px rgba(217, 74, 94, 0.5); }
+    .ticket.dimmed { opacity: 0.28; cursor: default; }
+    .underlay { position: absolute; inset: 0; display: grid; place-items: center; background: #090304; }
+    .underlay svg { width: 54px; height: 54px; stroke: var(--brass-light); fill: none; stroke-width: 1.6; }
+    .ticket canvas { position: relative; z-index: 2; display: block; width: 100%; height: 100%; }
+    .actions-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
     .btn-ghost {
-      padding: 10px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.45);
-      background: rgba(12, 6, 7, 0.9);
-      color: var(--brass-light);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
+      padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(227, 168, 114, 0.45);
+      background: rgba(12, 6, 7, 0.9); color: var(--brass-light); font-family: var(--font-display);
+      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
     }
-
+    .result-box {
+      text-align: left; padding: 14px 16px; border-radius: 12px; margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.32); background: rgba(6, 3, 4, 0.88);
+      font-size: 17px; line-height: 1.48; display: grid; gap: 8px;
+    }
     .seal-banner {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.62);
-      background: rgba(143, 22, 38, 0.25);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
+      margin-bottom: 12px; padding: 10px 14px; border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.62); background: rgba(143, 22, 38, 0.25);
+      font-style: italic; display: none;
     }
     .seal-banner.visible { display: block; }
-
     .btn-seal {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
+      width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light);
       background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
+      color: var(--bone); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer;
     }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; }
   </style>
 </head>
 <body>
@@ -248,218 +75,194 @@
     <section class="sheet">
       <div class="kicker">Corniche I</div>
       <h1>Luxure</h1>
-
       <div class="hud">
-        <span class="pill" id="countPill">0 / 18 · Révélés</span>
-        <span class="pill" id="targetPill">Seuil : 6</span>
+        <span class="pill" id="phasePill">Sélection · Joueur I (0 / 3)</span>
+        <span class="pill" id="scratchPill">Sceaux brisés : 0 / 6</span>
       </div>
-
       <div id="ticketsGrid" class="tickets-grid"></div>
-
       <div class="actions-row">
         <button id="reshuffleBtn" class="btn-ghost" type="button">Nouveau tirage</button>
       </div>
-
+      <section class="result-box" id="resultBox">
+        <div style="font-style:italic;color:var(--ash);">Chaque âme choisit trois plis, puis brise uniquement ses trois sceaux.</div>
+      </section>
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
   </main>
-
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const REQUIRED_REVEALS = 6;
-
+      const TRUTH_POOL = [
+        'le harnais de cuir noir', 'les bas porte-jarretelles', 'le collier à boucle',
+        'la dentelle carmin', 'les gants longs vernis', 'le lacet dorsal',
+        'le body ajouré', 'la ceinture de hanches', 'le ruban de soie',
+        'les manchettes rivetées', 'la jupe fendue', 'le ras-de-cou de velours',
+        'les jarretières croisées', 'les parures dorées', 'le corset lacé',
+        'la résille sombre', 'la cape d’ombre', 'l’anneau de cheville'
+      ];
       const SIGILS = [
-        '<path d="M18 18c10 10 18 18 28 28M46 18L18 46"/><circle cx="32" cy="32" r="7"/>',
-        '<path d="M14 32c6-12 14-18 18-18s12 6 18 18c-6 12-14 18-18 18s-12-6-18-18Z"/><circle cx="32" cy="32" r="4"/>',
+        '<path d="M18 18 46 46M46 18 18 46"/><circle cx="32" cy="32" r="7"/>',
+        '<path d="M14 32c8-15 28-15 36 0-8 15-28 15-36 0Z"/><circle cx="32" cy="32" r="4"/>',
         '<path d="M22 14v36M42 14v36M16 24h32M16 40h32"/>'
       ];
 
-      const TRUTH_POOL = [
-        'harnais de cuir noir',
-        'bas porte-jarretelles',
-        'collier à boucle',
-        'dentelle carmin',
-        'gants longs vernis',
-        'lacet dans le dos',
-        'body ajouré',
-        'ceinture de hanches',
-        'ruban de soie',
-        'manchettes rivetés',
-        'jupe fendue',
-        'choker de velours',
-        'jarretières croisées',
-        'cache-tétons dorés',
-        'corset lacé',
-        'collant résille',
-        'cape d’ombre',
-        'anneau de cheville'
-      ];
-
+      let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
       let deck = [];
-      let revealedIndices = new Set();
+      let picks = { p1: [], p2: [] };
+      let scratched = new Set();
+      let phase = 'pick1'; // pick1 | pick2 | scratch | done
       let sealed = false;
 
-      function shuffle(arr) {
-        const copy = arr.slice();
-        for (let i = copy.length - 1; i > 0; i--) {
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
+      const shuffle = arr => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
-          [copy[i], copy[j]] = [copy[j], copy[i]];
+          [a[i], a[j]] = [a[j], a[i]];
         }
-        return copy;
+        return a;
+      };
+
+      function ownerOf(idx) {
+        if (picks.p1.includes(idx)) return 'p1';
+        if (picks.p2.includes(idx)) return 'p2';
+        return null;
       }
 
-      function syncHud() {
-        document.getElementById('countPill').textContent = `${revealedIndices.size} / ${deck.length} · Révélés`;
-        document.getElementById('sealBtn').disabled = sealed || revealedIndices.size < REQUIRED_REVEALS;
-      }
-
-      function paintScratchLayer(canvas, idx) {
-        const rect = canvas.getBoundingClientRect();
-        const w = Math.max(80, Math.round(rect.width));
-        const h = Math.max(100, Math.round(rect.height));
-        canvas.width = w;
-        canvas.height = h;
+      function paintCover(canvas, idx, owner) {
+        const r = canvas.getBoundingClientRect();
+        const w = Math.max(80, Math.round(r.width)), h = Math.max(100, Math.round(r.height));
+        canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
-
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#3b1218');
-        grad.addColorStop(0.5, '#6e2a1e');
-        grad.addColorStop(1, '#22090d');
-        ctx.fillStyle = grad;
+        const g = ctx.createLinearGradient(0, 0, w, h);
+        g.addColorStop(0, owner === 'p2' ? '#5a1622' : '#3b1218');
+        g.addColorStop(0.5, '#6e2a1e');
+        g.addColorStop(1, '#20080c');
+        ctx.fillStyle = g;
         ctx.fillRect(0, 0, w, h);
-
-        // Motif gravé de laçage / losanges
-        ctx.strokeStyle = 'rgba(227, 168, 114, 0.34)';
-        ctx.lineWidth = 1;
-        for (let y = -h; y < h * 2; y += 16) {
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y + w);
-          ctx.stroke();
-        }
-
-        // Sceau central
-        ctx.fillStyle = 'rgba(143, 22, 38, 0.88)';
-        ctx.beginPath();
-        ctx.arc(w * 0.5, h * 0.5, Math.min(w, h) * 0.22, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(242, 228, 206, 0.72)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
         ctx.fillStyle = '#f2e4ce';
         ctx.font = '600 12px "Cinzel", serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(String(idx + 1).padStart(2, '0'), w * 0.5, h * 0.5);
+        ctx.fillText(owner ? (owner === 'p1' ? 'I' : 'II') : String(idx + 1).padStart(2, '0'), w * 0.5, h * 0.5);
       }
 
-      function checkScratchProgress(canvas, card, idx) {
-        const ctx = canvas.getContext('2d');
-        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-        let transparent = 0;
-        let total = 0;
-        for (let i = 3; i < data.length; i += 16) {
-          total++;
-          if (data[i] < 40) transparent++;
-        }
-        if (transparent / Math.max(1, total) > 0.42 && !revealedIndices.has(idx)) {
-          revealedIndices.add(idx);
-          card.classList.add('revealed');
-          canvas.style.transition = 'opacity 0.28s ease';
-          canvas.style.opacity = '0';
-          canvas.style.pointerEvents = 'none';
-          syncHud();
-        }
+      function renderResult() {
+        const box = document.getElementById('resultBox');
+        const lines = [];
+        ['p1', 'p2'].forEach(k => {
+          const doneForOwner = picks[k].filter(i => scratched.has(i));
+          if (!doneForOwner.length) return;
+          const items = doneForOwner.map(i => deck[i]).join(', ');
+          if (k === 'p1') {
+            lines.push(`<div>${nameOf('p1')} ordonne à ${nameOf('p2')} de se défaire de ${items} afin que sa nudité s’offre sans détour.</div>`);
+          } else {
+            lines.push(`<div>${nameOf('p2')} exige de ${nameOf('p1')} qu’il délaisse ${items} sous le regard de la chambre.</div>`);
+          }
+        });
+        box.innerHTML = lines.length ? lines.join('') : '<div style="font-style:italic;color:var(--ash);">Chaque âme choisit trois plis, puis brise uniquement ses trois sceaux.</div>';
+      }
+
+      function syncHud() {
+        const phasePill = document.getElementById('phasePill');
+        if (phase === 'pick1') phasePill.textContent = `Choix · ${nameOf('p1')} (${picks.p1.length} / 3)`;
+        else if (phase === 'pick2') phasePill.textContent = `Choix · ${nameOf('p2')} (${picks.p2.length} / 3)`;
+        else phasePill.textContent = 'Grattage des six plis choisis';
+        document.getElementById('scratchPill').textContent = `Sceaux brisés : ${scratched.size} / 6`;
+        document.getElementById('sealBtn').disabled = sealed || scratched.size < 6;
       }
 
       function buildDeck() {
         deck = shuffle(TRUTH_POOL).slice(0, 18);
-        revealedIndices.clear();
+        picks = { p1: [], p2: [] };
+        scratched.clear();
+        phase = 'pick1';
         sealed = false;
-
-        const banner = document.getElementById('sealBanner');
-        banner.textContent = '';
-        banner.classList.remove('visible');
-        const sealBtn = document.getElementById('sealBtn');
-        sealBtn.textContent = 'Poser le sceau de cire';
+        document.getElementById('sealBanner').classList.remove('visible');
+        document.getElementById('sealBtn').textContent = 'Poser le sceau de cire';
 
         const grid = document.getElementById('ticketsGrid');
         grid.innerHTML = '';
 
-        deck.forEach((truth, idx) => {
+        deck.forEach((_, idx) => {
           const card = document.createElement('div');
           card.className = 'ticket';
-          card.dataset.truth = truth;
-
-          const underlay = document.createElement('div');
-          underlay.className = 'underlay';
-          underlay.innerHTML = `<svg viewBox="0 0 64 64">${SIGILS[idx % SIGILS.length]}</svg>`;
-
+          card.innerHTML = `<div class="underlay"><svg viewBox="0 0 64 64">${SIGILS[idx % SIGILS.length]}</svg></div>`;
           const canvas = document.createElement('canvas');
-          card.appendChild(underlay);
           card.appendChild(canvas);
           grid.appendChild(card);
 
-          requestAnimationFrame(() => paintScratchLayer(canvas, idx));
+          requestAnimationFrame(() => paintCover(canvas, idx, null));
 
-          let scratching = false;
-          const scratchAt = (clientX, clientY) => {
-            if (sealed || revealedIndices.has(idx)) return;
+          card.addEventListener('click', () => {
+            if (phase === 'pick1' && !ownerOf(idx) && picks.p1.length < 3) {
+              picks.p1.push(idx);
+              if (picks.p1.length === 3) phase = 'pick2';
+              refreshCards();
+            } else if (phase === 'pick2' && !ownerOf(idx) && picks.p2.length < 3) {
+              picks.p2.push(idx);
+              if (picks.p2.length === 3) phase = 'scratch';
+              refreshCards();
+            }
+          });
+
+          let down = false;
+          const scratch = (cx, cy) => {
+            if (phase !== 'scratch' || sealed || scratched.has(idx) || !ownerOf(idx)) return;
             const r = canvas.getBoundingClientRect();
-            const x = (clientX - r.left) * (canvas.width / Math.max(1, r.width));
-            const y = (clientY - r.top) * (canvas.height / Math.max(1, r.height));
+            const x = (cx - r.left) * (canvas.width / Math.max(1, r.width));
+            const y = (cy - r.top) * (canvas.height / Math.max(1, r.height));
             const ctx = canvas.getContext('2d');
             ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath();
-            ctx.arc(x, y, Math.max(14, canvas.width * 0.16), 0, Math.PI * 2);
-            ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y, Math.max(14, canvas.width * 0.17), 0, Math.PI * 2); ctx.fill();
             ctx.globalCompositeOperation = 'source-over';
-            checkScratchProgress(canvas, card, idx);
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let clear = 0, total = 0;
+            for (let i = 3; i < data.length; i += 16) { total++; if (data[i] < 40) clear++; }
+            if (clear / Math.max(1, total) > 0.38) {
+              scratched.add(idx);
+              canvas.style.opacity = '0';
+              canvas.style.pointerEvents = 'none';
+              renderResult();
+              syncHud();
+            }
           };
-
-          canvas.addEventListener('pointerdown', (e) => {
-            e.preventDefault();
-            scratching = true;
-            scratchAt(e.clientX, e.clientY);
-          });
-          canvas.addEventListener('pointermove', (e) => {
-            if (scratching) scratchAt(e.clientX, e.clientY);
-          });
-          window.addEventListener('pointerup', () => { scratching = false; });
-          window.addEventListener('pointercancel', () => { scratching = false; });
+          canvas.addEventListener('pointerdown', e => { if (phase !== 'scratch') return; e.preventDefault(); down = true; scratch(e.clientX, e.clientY); });
+          canvas.addEventListener('pointermove', e => { if (down) scratch(e.clientX, e.clientY); });
+          window.addEventListener('pointerup', () => { down = false; });
         });
 
+        refreshCards();
+      }
+
+      function refreshCards() {
+        const cards = document.querySelectorAll('.ticket');
+        cards.forEach((card, idx) => {
+          const owner = ownerOf(idx);
+          card.classList.toggle('picked-p1', owner === 'p1');
+          card.classList.toggle('picked-p2', owner === 'p2');
+          card.classList.toggle('dimmed', phase === 'scratch' && !owner);
+          const canvas = card.querySelector('canvas');
+          if (canvas && !scratched.has(idx)) paintCover(canvas, idx, owner);
+        });
         syncHud();
       }
 
       document.getElementById('reshuffleBtn').addEventListener('click', buildDeck);
-
       document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || revealedIndices.size < REQUIRED_REVEALS) return;
+        if (sealed || scratched.size < 6) return;
         sealed = true;
         const btn = document.getElementById('sealBtn');
-        btn.disabled = true;
-        btn.textContent = 'Sceau posé';
-
-        const picked = Array.from(revealedIndices).map(i => deck[i]);
-        const summary = picked.join(' · ');
-
+        btn.disabled = true; btn.textContent = 'Sceau posé';
         const banner = document.getElementById('sealBanner');
         banner.textContent = 'Sceau de cire posé sur la corniche I.';
         banner.classList.add('visible');
+        const summary = document.getElementById('resultBox').innerText.replace(/\n+/g, ' · ');
+        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'lust', doorNum: 'I', finality: { type: 'wardrobe', summary } }, '*'); } catch (_) {}
+      });
 
-        try {
-          window.parent.postMessage({
-            type: 'SALON_DOOR_COMPLETE',
-            circleId: 'lust',
-            doorNum: 'I',
-            finality: { type: 'wardrobe', summary }
-          }, '*');
-        } catch (_) {}
-
-        syncHud();
+      window.addEventListener('message', e => {
+        if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) { pact = e.data.pact; syncHud(); renderResult(); }
       });
 
       buildDeck();
