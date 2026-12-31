@@ -2,192 +2,447 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <title>IV · Paresse — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #0d0806;
-      --bg-parchment: #1a110d;
-      --copper-dark: #4b2617;
-      --copper-mid: #9c5633;
-      --copper-bright: #d99b66;
-      --ink-ivory: #f3e6cf;
-      --ink-sepia: #c8b28e;
-      --crimson-wax: #7a1c24;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
       --font-display: "Cinzel", Georgia, serif;
       --font-serif: "Cormorant Garamond", Georgia, serif;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
-      background:
-        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.18) 0%, transparent 66%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
-      color: var(--ink-ivory);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
       font-family: var(--font-serif);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 14px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.3) 0%, transparent 54%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
     }
 
     .sheet {
-      width: 100%; max-width: 640px; padding: 26px 20px; border-radius: 16px;
-      border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(18, 11, 9, 0.95);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
       text-align: center;
     }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
-    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
-    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
-    .tilt-note {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
-      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
 
-    .letter-card {
-      text-align: left; padding: 16px; border-radius: 12px; margin-bottom: 14px;
-      border: 1px solid rgba(217, 155, 102, 0.32); background: rgba(10, 6, 5, 0.82);
+    h1 {
+      margin: 6px 0 4px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
-    .letter-head {
-      display: flex; justify-content: space-between; align-items: center;
-      font-family: var(--font-display); font-size: 12px; letter-spacing: 0.18em;
-      text-transform: uppercase; color: var(--copper-bright); margin-bottom: 10px;
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px;
     }
-    .choices { display: grid; gap: 8px; }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .drift-box {
+      position: relative;
+      height: 156px;
+      border-radius: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.48);
+      background: rgba(6, 3, 4, 0.9);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .seals-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 560px) { .seals-grid { grid-template-columns: 1fr; } }
+
+    .seal-card {
+      text-align: left;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.32);
+      background: rgba(14, 7, 8, 0.9);
+    }
+    .seal-head {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 8px;
+    }
+    .choice-list { display: grid; gap: 6px; }
     .choice-btn {
-      width: 100%; text-align: left; padding: 11px 13px; border-radius: 10px;
-      border: 1px solid rgba(217, 155, 102, 0.34); background: rgba(28, 16, 12, 0.82);
-      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 15px; cursor: pointer;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(227, 168, 114, 0.28);
+      background: rgba(7, 4, 4, 0.92);
+      color: var(--bone);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      cursor: pointer;
     }
     .choice-btn.selected {
-      border-color: var(--ink-ivory);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.55), rgba(75, 38, 23, 0.55));
+      border-color: var(--bone);
+      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
     }
 
-    .revelation {
-      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
-      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
-      font-size: 15px; font-style: italic; color: var(--ink-sepia);
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
     }
+    @media (max-width: 520px) { .actions-row { grid-template-columns: 1fr; } }
+
+    .btn-drift {
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 60%, #4f2918 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+    .btn-ghost {
+      padding: 13px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.45);
+      background: rgba(12, 6, 7, 0.9);
+      color: var(--brass-light);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-drift:disabled, .btn-ghost:disabled { opacity: 0.36; cursor: default; }
+
+    .result-box {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.3);
+      background: rgba(6, 3, 4, 0.86);
+      font-size: 16px;
+      color: var(--bone);
+      min-height: 78px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(143, 22, 38, 0.22);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
+    .seal-banner.visible { display: block; }
 
     .btn-seal {
-      width: 100%; padding: 14px 18px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.75);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
-      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
     }
-    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="kicker">Quatrième Cercle · La Lune</div>
-    <h1>Paresse</h1>
-    <p class="sub">L’abandon sans réplique — deux plis cachetés avant l’aube.</p>
-    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+  <main class="wrap">
+    <section class="sheet">
+      <div class="kicker">Corniche IV · La Lune</div>
+      <h1>Paresse</h1>
 
-    <section class="letter-card">
-      <div class="letter-head"><span id="label1">Pli I · Âme I</span><span id="status1">À cacheter</span></div>
-      <div class="choices" id="choices1"></div>
+      <div class="hud">
+        <span class="pill" id="driftPill">Dérive : 0 %</span>
+        <span class="pill" id="foldsPill">Plis : 0 / 2</span>
+      </div>
+
+      <div class="drift-box">
+        <canvas id="driftCanvas"></canvas>
+      </div>
+
+      <div class="seals-grid">
+        <section class="seal-card">
+          <div class="seal-head" id="head1">Pli I · Âme I</div>
+          <div class="choice-list" id="choices1"></div>
+        </section>
+        <section class="seal-card">
+          <div class="seal-head" id="head2">Pli II · Âme II</div>
+          <div class="choice-list" id="choices2"></div>
+        </section>
+      </div>
+
+      <div class="actions-row">
+        <button id="yieldBtn" class="btn-drift" type="button">Maintenir pour céder la dérive</button>
+        <button id="breakBtn" class="btn-ghost" type="button" disabled>Briser les deux cires</button>
+      </div>
+
+      <div class="result-box" id="resultBox">
+        <div style="font-style:italic;color:var(--ash);">Choisis les deux plis puis laisse la dérive atteindre 100 %.</div>
+      </div>
+
+      <div id="sealBanner" class="seal-banner"></div>
+      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
-
-    <section class="letter-card">
-      <div class="letter-head"><span id="label2">Pli II · Âme II</span><span id="status2">À cacheter</span></div>
-      <div class="choices" id="choices2"></div>
-    </section>
-
-    <div class="revelation" id="revelation">
-      Chaque pli détermine qui cède la conduite du geste suivant.
-    </div>
-
-    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le quatrième cercle</button>
   </main>
 
   <script>
     const OPTIONS = [
-      'Je laisse l’autre régler la cadence sans demander pourquoi.',
-      'Je garde les yeux clos et remets l’appui entre ses mains.',
-      'Je renonce au premier mot et attends que l’autre tranche.'
+      { id: 'cadence',  label: 'Remet la cadence à l’autre',      summary: 'cadence remise' },
+      { id: 'eyes',     label: 'Garde les yeux clos sans réplique',summary: 'yeux clos' },
+      { id: 'hands',    label: 'Laisse l’autre poser le prochain geste', summary: 'conduite cédée' }
     ];
 
-    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
     let picked = { p1: null, p2: null };
+    let drift = 0;
+    let yielding = false;
+    let broken = false;
     let sealed = false;
 
-    function computeTiltText() {
-      const p1 = pact?.p1;
-      const p2 = pact?.p2;
-      if (!p1 || !p2) return 'Équilibre de la corniche';
-      if (p1.favored === 'sloth' && p2.favored !== 'sloth') return `La pente penche vers ${p1.name}`;
-      if (p2.favored === 'sloth' && p1.favored !== 'sloth') return `La pente penche vers ${p2.name}`;
-      if (p1.strained === 'sloth' && p2.strained !== 'sloth') return `Plus lourde pour ${p1.name}`;
-      if (p2.strained === 'sloth' && p1.strained !== 'sloth') return `Plus lourde pour ${p2.name}`;
-      return `${p1.name} & ${p2.name} · Équilibre`;
+    const canvas = document.getElementById('driftCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function nameOf(k) {
+      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
     }
 
-    function renderLetters() {
-      document.getElementById('label1').textContent = `Pli I · ${pact.p1.name}`;
-      document.getElementById('label2').textContent = `Pli II · ${pact.p2.name}`;
+    function renderChoices() {
+      document.getElementById('head1').textContent = `Pli I · ${nameOf('p1')}`;
+      document.getElementById('head2').textContent = `Pli II · ${nameOf('p2')}`;
 
-      [['p1', 'choices1', 'status1'], ['p2', 'choices2', 'status2']].forEach(([key, boxId, statusId]) => {
-        const box = document.getElementById(boxId);
+      [['p1', 'choices1'], ['p2', 'choices2']].forEach(([key, id]) => {
+        const box = document.getElementById(id);
         box.innerHTML = '';
-        OPTIONS.forEach((txt, idx) => {
+        OPTIONS.forEach((opt, idx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = `choice-btn ${picked[key] === idx ? 'selected' : ''}`;
-          btn.textContent = txt;
-          btn.disabled = sealed;
+          btn.textContent = opt.label;
+          btn.disabled = sealed || broken;
           btn.addEventListener('click', () => {
-            if (sealed) return;
             picked[key] = idx;
-            document.getElementById(statusId).textContent = 'Cacheté';
-            renderLetters();
-            updateRevelation();
+            renderChoices();
+            syncControls();
           });
           box.appendChild(btn);
         });
       });
     }
 
-    function updateRevelation() {
-      const ready = picked.p1 !== null && picked.p2 !== null;
-      document.getElementById('sealBtn').disabled = !ready || sealed;
-      if (!ready) return;
-
-      const leader = picked.p1 === picked.p2
-        ? 'le silence partagé'
-        : (picked.p1 > picked.p2 ? pact.p1.name : pact.p2.name);
-
-      document.getElementById('revelation').textContent =
-        `Les deux cires sont brisées : l’abandon penche vers ${leader}, laissant l’autre mener le mouvement suivant.`;
+    function syncControls() {
+      const count = (picked.p1 !== null ? 1 : 0) + (picked.p2 !== null ? 1 : 0);
+      document.getElementById('foldsPill').textContent = `Plis : ${count} / 2`;
+      document.getElementById('driftPill').textContent = `Dérive : ${Math.round(drift)} %`;
+      document.getElementById('yieldBtn').disabled = sealed || broken || count < 2;
+      document.getElementById('breakBtn').disabled = sealed || broken || drift < 100;
+      document.getElementById('sealBtn').disabled = sealed || !broken;
     }
 
+    function resizeCanvas() {
+      const r = canvas.getBoundingClientRect();
+      canvas.width = Math.max(260, Math.round(r.width));
+      canvas.height = Math.max(130, Math.round(r.height));
+    }
+
+    function drawDrift() {
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5, cy = h * 0.5;
+      const t = performance.now() * 0.0012;
+      for (let i = 0; i < 4; i++) {
+        const rad = 18 + i * 16 + Math.sin(t + i) * 3;
+        ctx.strokeStyle = i === 3 ? 'rgba(227, 168, 114, 0.52)' : 'rgba(143, 22, 38, 0.42)';
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, rad * 1.9, rad * 0.72, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      const x = 24 + (w - 48) * (drift / 100);
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.35)';
+      ctx.beginPath();
+      ctx.moveTo(24, cy);
+      ctx.lineTo(w - 24, cy);
+      ctx.stroke();
+
+      ctx.fillStyle = '#8f1626';
+      ctx.beginPath();
+      ctx.arc(x, cy, 11, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#f2e4ce';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+
+    function tick() {
+      if (!sealed && !broken) {
+        if (yielding) {
+          drift = Math.min(100, drift + 0.85);
+        } else {
+          drift = Math.max(0, drift - 0.12);
+        }
+        syncControls();
+      }
+      drawDrift();
+      requestAnimationFrame(tick);
+    }
+
+    const yieldBtn = document.getElementById('yieldBtn');
+    yieldBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); yielding = true; });
+    window.addEventListener('pointerup', () => { yielding = false; });
+    window.addEventListener('pointercancel', () => { yielding = false; });
+
+    document.getElementById('breakBtn').addEventListener('click', () => {
+      if (sealed || broken || drift < 100) return;
+      broken = true;
+      yielding = false;
+      const o1 = OPTIONS[picked.p1];
+      const o2 = OPTIONS[picked.p2];
+      const leader = picked.p1 === picked.p2
+        ? 'le silence commun'
+        : (picked.p1 > picked.p2 ? nameOf('p1') : nameOf('p2'));
+
+      document.getElementById('resultBox').innerHTML = `
+        <div><strong>${nameOf('p1')}</strong> : ${o1.label}.</div>
+        <div><strong>${nameOf('p2')}</strong> : ${o2.label}.</div>
+        <div style="color:var(--brass-light);">Abandon tranché : conduite laissée à ${leader}.</div>
+      `;
+      syncControls();
+    });
+
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || picked.p1 === null || picked.p2 === null) return;
+      if (sealed || !broken) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
-      btn.textContent = 'Cercle scellé';
+      btn.textContent = 'Sceau posé';
 
-      const summary = `${pact.p1.name} et ${pact.p2.name} ont remis leur conduite au pli scellé.`;
+      const o1 = OPTIONS[picked.p1];
+      const o2 = OPTIONS[picked.p2];
+      const summary = `${nameOf('p1')} (${o1.summary}) · ${nameOf('p2')} (${o2.summary})`;
+      const banner = document.getElementById('sealBanner');
+      banner.textContent = 'Sceau de cire posé sur la corniche IV.';
+      banner.classList.add('visible');
+
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
           circleId: 'sloth',
           doorNum: 'IV',
-          finality: {
-            type: 'surrender',
-            summary
-          }
+          finality: { type: 'surrender', summary }
         }, '*');
       } catch (_) {}
+
+      syncControls();
     });
 
     window.addEventListener('message', (event) => {
@@ -195,12 +450,16 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        document.getElementById('tiltNote').textContent = computeTiltText();
-        renderLetters();
+        renderChoices();
+        syncControls();
       }
     });
 
-    renderLetters();
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    renderChoices();
+    syncControls();
+    tick();
   </script>
 </body>
 </html>
