@@ -78,7 +78,7 @@
       <div class="kicker">Corniche I</div>
       <h1>Luxure</h1>
       <div class="hud">
-        <span class="pill" id="stagePill">Choix · Joueur I</span>
+        <span class="pill" id="stagePill">Choix · Simon</span>
         <span class="pill" id="countPill">0 / 3</span>
       </div>
 
@@ -93,7 +93,7 @@
       <div id="scratchStage" class="hidden">
         <div id="scratchGrid" class="scratch-grid"></div>
         <div class="actions-row">
-          <button id="nextPlayerBtn" class="btn-ghost hidden" type="button">Passer au joueur suivant</button>
+          <button id="nextPlayerBtn" class="btn-ghost hidden" type="button">Passer à Stéphanie</button>
         </div>
       </div>
 
@@ -106,30 +106,31 @@
   </main>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // Scénario fixe : Joueur 1 (homme dominant), Joueur 2 (femme dominée) — garde-robe XXIe siècle
-      const POOL_P1 = [
-        'la chemise déboutonnée', 'le t-shirt sombre', 'le pull jeté à terre',
-        'la veste abandonnée', 'la ceinture en cuir', 'le jean ouvert',
-        'le pantalon tombé aux chevilles', 'le boxer abaissé', 'les chaussettes noires',
-        'la montre retirée', 'les boutons de manche', 'le col grand ouvert',
-        'le débardeur arraché du torse', 'les chaussures écartées', 'le bracelet de cuir',
-        'la bague posée sur la table', 'le polo soulevé', 'la cravate dénouée'
+      // Simon (dominant, scripté) : costume très élégant XXIe (pas de montre, bracelet, bague ni cravate ; nœud papillon + t-shirt)
+      const SCRIPT_P1 = [
+        'la veste de smoking cintrée',
+        'le t-shirt sombre sous le revers',
+        'le nœud papillon serré d’un geste sec'
       ];
+      const POOL_P1 = Array.from({ length: 18 }, (_, i) => SCRIPT_P1[i % SCRIPT_P1.length]);
+
+      // Stéphanie (dominée) : uniquement des pièces acceptées par Simon
       const POOL_P2 = [
-        'la robe glissée au sol', 'la jupe relevée ou tombée', 'le jean quitté sans hâte',
-        'le haut retiré', 'le chemisier dégrafé', 'le pull abandonné',
-        'le soutien-gorge dégrafé', 'la culotte glissée le long des cuisses', 'les collants filés ou ôtés',
+        'la robe glissée au sol', 'la jupe fendue', 'le soutien-gorge dégrafé',
+        'la culotte glissée le long des cuisses', 'les bas noirs descendus', 'le body déboutonné',
+        'la brassière retirée', 'le décolleté grand ouvert', 'la robe glissée au sol',
+        'la jupe fendue', 'le soutien-gorge dégrafé', 'la culotte glissée le long des cuisses',
         'les bas noirs descendus', 'le body déboutonné', 'la brassière retirée',
-        'le string tiré vers le bas', 'les chaussettes quittées', 'les talons posés de côté',
-        'le collier retiré de la nuque', 'le décolleté grand ouvert', 'le short quitté'
+        'le décolleté grand ouvert', 'la jupe fendue', 'les bas noirs descendus'
       ];
+
       const SIGILS = [
         '<path d="M18 18 46 46M46 18 18 46"/><circle cx="32" cy="32" r="7"/>',
         '<path d="M14 32c8-15 28-15 36 0-8 15-28 15-36 0Z"/><circle cx="32" cy="32" r="4"/>',
         '<path d="M22 14v36M42 14v36M16 24h32M16 40h32"/>'
       ];
 
-      let pact = { p1: { name: 'Simon' }, p2: { name: 'Joueuse II' } };
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
       let decks = { p1: [], p2: [] };
       let picks = { p1: [], p2: [] };
       let scratched = { p1: new Set(), p2: new Set() };
@@ -137,7 +138,7 @@
       let turn = 'p1';   // 'p1' | 'p2'
       let sealed = false;
 
-      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Joueuse II');
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Stéphanie');
       const shuffle = arr => {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
@@ -164,12 +165,11 @@
         const box = document.getElementById('resultBox');
         const lines = [];
         if (scratched.p1.size === 3) {
-          const items = picks.p1.map(i => decks.p1[i]).join(', ');
-          lines.push(`<div><strong>${nameOf('p1')}</strong> se dépouille sans hâte de ${items}. Nulle faiblesse dans ce geste : il met sa chair à nu pour que son impudence impose silence et obéissance à qui le contemple d’en bas.</div>`);
+          lines.push(`<div><strong>${nameOf('p1')}</strong> revêt son costume de coupe irréprochable — veste de smoking cintrée, t-shirt sombre sous le revers et nœud papillon serré — pour imposer sa tenue avant d’exiger la sienne.</div>`);
         }
         if (scratched.p2.size === 3) {
-          const items = picks.p2.map(i => decks.p2[i]).join(', ');
-          lines.push(`<div><strong>${nameOf('p2')}</strong> sacrifie ${items} à l’impatience souveraine de <strong>${nameOf('p1')}</strong>. Qu’elle demeure offerte sous la lumière crue, sans un geste de pudeur ni un mot d’excuse.</div>`);
+          const items = [...new Set(picks.p2.map(i => decks.p2[i]))].join(', ');
+          lines.push(`<div><strong>${nameOf('p2')}</strong> se défait de ${items} sous le regard souverain de <strong>${nameOf('p1')}</strong>, ne gardant que ce qu’il consent à lui laisser sur la peau.</div>`);
         }
         box.innerHTML = lines.length ? lines.join('') : '<div style="font-style:italic;color:var(--ash);">En attente des plis scellés.</div>';
       }
@@ -255,7 +255,7 @@
       }
 
       function initGame() {
-        decks.p1 = shuffle(POOL_P1).slice(0, 18);
+        decks.p1 = POOL_P1.slice(0, 18);
         decks.p2 = shuffle(POOL_P2).slice(0, 18);
         picks = { p1: [], p2: [] };
         scratched = { p1: new Set(), p2: new Set() };
