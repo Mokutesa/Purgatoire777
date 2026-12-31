@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>IV · Paresse — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -123,10 +123,10 @@
 
     .drift-box {
       position: relative;
-      height: 156px;
+      height: 184px;
       border-radius: 14px;
       border: 1px solid rgba(227, 168, 114, 0.48);
-      background: rgba(6, 3, 4, 0.9);
+      background: rgba(6, 3, 4, 0.92);
       margin-bottom: 14px;
       overflow: hidden;
     }
@@ -175,68 +175,13 @@
 
     .actions-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1fr auto;
       gap: 10px;
       margin-bottom: 14px;
     }
-    @media (max-width: 520px) { .actions-row { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .actions-row { grid-template-columns: 1fr; } }
 
-    .btn-drift {
-      padding: 13px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
-      background: linear-gradient(135deg, #6e101d 0%, #2c080e 60%, #4f2918 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: none;
-      user-select: none;
-    }
-    .btn-ghost {
-      padding: 13px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.45);
-      background: rgba(12, 6, 7, 0.9);
-      color: var(--brass-light);
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .btn-drift:disabled, .btn-ghost:disabled { opacity: 0.36; cursor: default; }
-
-    .result-box {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.3);
-      background: rgba(6, 3, 4, 0.86);
-      font-size: 16px;
-      color: var(--bone);
-      min-height: 78px;
-      display: grid;
-      gap: 6px;
-    }
-
-    .seal-banner {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      background: rgba(143, 22, 38, 0.22);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
-    }
-    .seal-banner.visible { display: block; }
-
-    .btn-seal {
+    .btn-launch {
       width: 100%;
       padding: 14px 18px;
       border-radius: 999px;
@@ -250,7 +195,47 @@
       cursor: pointer;
       box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
     }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+    .btn-launch:disabled { opacity: 0.42; cursor: default; box-shadow: none; }
+
+    .btn-ghost {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.45);
+      background: rgba(12, 6, 7, 0.9);
+      color: var(--brass-light);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-ghost:disabled { opacity: 0.35; cursor: default; }
+
+    .result-box {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.3);
+      background: rgba(6, 3, 4, 0.86);
+      font-size: 16px;
+      color: var(--bone);
+      min-height: 76px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .seal-banner {
+      margin-top: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.62);
+      background: rgba(143, 22, 38, 0.25);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
+    .seal-banner.visible { display: block; }
   </style>
 </head>
 <body>
@@ -260,8 +245,9 @@
       <h1>Paresse</h1>
 
       <div class="hud">
+        <span class="pill" id="timerPill">02:00</span>
         <span class="pill" id="driftPill">Dérive : 0 %</span>
-        <span class="pill" id="foldsPill">Plis : 0 / 2</span>
+        <span class="pill" id="statePill">En attente</span>
       </div>
 
       <div class="drift-box">
@@ -280,38 +266,46 @@
       </div>
 
       <div class="actions-row">
-        <button id="yieldBtn" class="btn-drift" type="button">Maintenir pour céder la dérive</button>
-        <button id="breakBtn" class="btn-ghost" type="button" disabled>Briser les deux cires</button>
+        <button id="launchBtn" class="btn-launch" type="button" disabled>Lancer la dérive (2 min)</button>
+        <button id="skipBtn" class="btn-ghost" type="button" disabled>Sceller maintenant</button>
       </div>
 
       <div class="result-box" id="resultBox">
-        <div style="font-style:italic;color:var(--ash);">Choisis les deux plis puis laisse la dérive atteindre 100 %.</div>
+        <div style="font-style:italic;color:var(--ash);">Choisis les deux plis puis lance la dérive.</div>
       </div>
 
       <div id="sealBanner" class="seal-banner"></div>
-      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
   </main>
 
   <script>
+    const DURATION_MS = 120000; // 2 minutes
+
     const OPTIONS = [
-      { id: 'cadence',  label: 'Remet la cadence à l’autre',      summary: 'cadence remise' },
-      { id: 'eyes',     label: 'Garde les yeux clos sans réplique',summary: 'yeux clos' },
-      { id: 'hands',    label: 'Laisse l’autre poser le prochain geste', summary: 'conduite cédée' }
+      { id: 'cadence', label: 'Remet la cadence à l’autre',          summary: 'cadence remise' },
+      { id: 'eyes',    label: 'Garde les yeux clos sans réplique',    summary: 'yeux clos' },
+      { id: 'hands',   label: 'Laisse l’autre poser le prochain geste',summary: 'conduite cédée' }
     ];
 
     let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
     let picked = { p1: null, p2: null };
-    let drift = 0;
-    let yielding = false;
-    let broken = false;
+    let running = false;
     let sealed = false;
+    let startTime = 0;
+    let progress = 0;
 
     const canvas = document.getElementById('driftCanvas');
     const ctx = canvas.getContext('2d');
 
     function nameOf(k) {
       return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
+    }
+
+    function formatClock(remainingMs) {
+      const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
+      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+      const s = String(totalSec % 60).padStart(2, '0');
+      return `${m}:${s}`;
     }
 
     function renderChoices() {
@@ -326,7 +320,7 @@
           btn.type = 'button';
           btn.className = `choice-btn ${picked[key] === idx ? 'selected' : ''}`;
           btn.textContent = opt.label;
-          btn.disabled = sealed || broken;
+          btn.disabled = running || sealed;
           btn.addEventListener('click', () => {
             picked[key] = idx;
             renderChoices();
@@ -337,74 +331,79 @@
       });
     }
 
-    function syncControls() {
-      const count = (picked.p1 !== null ? 1 : 0) + (picked.p2 !== null ? 1 : 0);
-      document.getElementById('foldsPill').textContent = `Plis : ${count} / 2`;
-      document.getElementById('driftPill').textContent = `Dérive : ${Math.round(drift)} %`;
-      document.getElementById('yieldBtn').disabled = sealed || broken || count < 2;
-      document.getElementById('breakBtn').disabled = sealed || broken || drift < 100;
-      document.getElementById('sealBtn').disabled = sealed || !broken;
+    function syncControls(remainingMs = DURATION_MS) {
+      const ready = picked.p1 !== null && picked.p2 !== null;
+      document.getElementById('timerPill').textContent = sealed ? '00:00' : formatClock(remainingMs);
+      document.getElementById('driftPill').textContent = `Dérive : ${Math.round(progress * 100)} %`;
+      document.getElementById('statePill').textContent = sealed ? 'Sceau posé' : (running ? 'En dérive' : 'En attente');
+      document.getElementById('launchBtn').disabled = !ready || running || sealed;
+      document.getElementById('skipBtn').disabled = !running || sealed;
     }
 
     function resizeCanvas() {
       const r = canvas.getBoundingClientRect();
       canvas.width = Math.max(260, Math.round(r.width));
-      canvas.height = Math.max(130, Math.round(r.height));
+      canvas.height = Math.max(150, Math.round(r.height));
     }
 
-    function drawDrift() {
+    function drawDrift(now) {
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      const cx = w * 0.5, cy = h * 0.5;
-      const t = performance.now() * 0.0012;
+      const cx = w * 0.5, cy = h * 0.52;
+      const t = now * 0.0011;
+
+      // Anneaux de l'entonnoir
       for (let i = 0; i < 4; i++) {
-        const rad = 18 + i * 16 + Math.sin(t + i) * 3;
-        ctx.strokeStyle = i === 3 ? 'rgba(227, 168, 114, 0.52)' : 'rgba(143, 22, 38, 0.42)';
+        const rad = 20 + i * 18 + Math.sin(t + i) * 2.5;
+        ctx.strokeStyle = i === 3 ? 'rgba(227, 168, 114, 0.45)' : 'rgba(143, 22, 38, 0.36)';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rad * 1.9, rad * 0.72, 0, 0, Math.PI * 2);
+        ctx.ellipse(cx, cy, rad * 2.1, rad * 0.72, 0, 0, Math.PI * 2);
         ctx.stroke();
       }
 
-      const x = 24 + (w - 48) * (drift / 100);
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.35)';
+      // Pendule / dérive oscillante entre les deux joueurs
+      const swing = Math.sin(progress * Math.PI * 6) * (1 - progress * 0.45);
+      const anchorX = 36 + (w - 72) * progress;
+      const bobX = cx + swing * (w * 0.34);
+      const bobY = cy + Math.cos(t * 1.4) * 14;
+
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.32)';
       ctx.beginPath();
-      ctx.moveTo(24, cy);
-      ctx.lineTo(w - 24, cy);
+      ctx.moveTo(36, cy);
+      ctx.lineTo(w - 36, cy);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(242, 228, 206, 0.45)';
+      ctx.beginPath();
+      ctx.moveTo(anchorX, cy);
+      ctx.lineTo(bobX, bobY);
       ctx.stroke();
 
       ctx.fillStyle = '#8f1626';
       ctx.beginPath();
-      ctx.arc(x, cy, 11, 0, Math.PI * 2);
+      ctx.arc(bobX, bobY, 12, 0, Math.PI * 2);
       ctx.fill();
       ctx.strokeStyle = '#f2e4ce';
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = 1.6;
       ctx.stroke();
+
+      // Repères des deux âmes
+      ctx.fillStyle = '#e3a872';
+      ctx.font = '600 11px "Cinzel", serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(nameOf('p1'), 20, 24);
+      ctx.textAlign = 'right';
+      ctx.fillText(nameOf('p2'), w - 20, 24);
     }
 
-    function tick() {
-      if (!sealed && !broken) {
-        if (yielding) {
-          drift = Math.min(100, drift + 0.85);
-        } else {
-          drift = Math.max(0, drift - 0.12);
-        }
-        syncControls();
-      }
-      drawDrift();
-      requestAnimationFrame(tick);
-    }
+    function sealCircle() {
+      if (sealed) return;
+      sealed = true;
+      running = false;
+      progress = 1;
 
-    const yieldBtn = document.getElementById('yieldBtn');
-    yieldBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); yielding = true; });
-    window.addEventListener('pointerup', () => { yielding = false; });
-    window.addEventListener('pointercancel', () => { yielding = false; });
-
-    document.getElementById('breakBtn').addEventListener('click', () => {
-      if (sealed || broken || drift < 100) return;
-      broken = true;
-      yielding = false;
       const o1 = OPTIONS[picked.p1];
       const o2 = OPTIONS[picked.p2];
       const leader = picked.p1 === picked.p2
@@ -414,25 +413,14 @@
       document.getElementById('resultBox').innerHTML = `
         <div><strong>${nameOf('p1')}</strong> : ${o1.label}.</div>
         <div><strong>${nameOf('p2')}</strong> : ${o2.label}.</div>
-        <div style="color:var(--brass-light);">Abandon tranché : conduite laissée à ${leader}.</div>
+        <div style="color:var(--brass-light);">Dérive achevée : conduite laissée à ${leader}.</div>
       `;
-      syncControls();
-    });
 
-    document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || !broken) return;
-      sealed = true;
-      const btn = document.getElementById('sealBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sceau posé';
-
-      const o1 = OPTIONS[picked.p1];
-      const o2 = OPTIONS[picked.p2];
-      const summary = `${nameOf('p1')} (${o1.summary}) · ${nameOf('p2')} (${o2.summary})`;
       const banner = document.getElementById('sealBanner');
-      banner.textContent = 'Sceau de cire posé sur la corniche IV.';
+      banner.textContent = 'Les deux minutes sont écoulées : le sceau de cire est posé sur la corniche IV.';
       banner.classList.add('visible');
 
+      const summary = `${nameOf('p1')} (${o1.summary}) · ${nameOf('p2')} (${o2.summary})`;
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
@@ -442,7 +430,38 @@
         }, '*');
       } catch (_) {}
 
-      syncControls();
+      syncControls(0);
+    }
+
+    function tick(now) {
+      let remaining = DURATION_MS;
+      if (running && !sealed) {
+        const elapsed = now - startTime;
+        progress = Math.min(1, elapsed / DURATION_MS);
+        remaining = Math.max(0, DURATION_MS - elapsed);
+        syncControls(remaining);
+        if (elapsed >= DURATION_MS) {
+          sealCircle();
+        }
+      }
+      drawDrift(now);
+      requestAnimationFrame(tick);
+    }
+
+    document.getElementById('launchBtn').addEventListener('click', () => {
+      if (running || sealed || picked.p1 === null || picked.p2 === null) return;
+      running = true;
+      startTime = performance.now();
+      progress = 0;
+      renderChoices();
+      document.getElementById('resultBox').innerHTML =
+        '<div style="font-style:italic;color:var(--ash);">La dérive s’accomplit entre les deux âmes jusqu’au sceau…</div>';
+      syncControls(DURATION_MS);
+    });
+
+    document.getElementById('skipBtn').addEventListener('click', () => {
+      if (!running || sealed) return;
+      sealCircle();
     });
 
     window.addEventListener('message', (event) => {
@@ -458,8 +477,8 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
     renderChoices();
-    syncControls();
-    tick();
+    syncControls(DURATION_MS);
+    requestAnimationFrame(tick);
   </script>
 </body>
 </html>
