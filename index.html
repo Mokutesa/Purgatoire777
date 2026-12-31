@@ -13,6 +13,7 @@
       --leather: #140909;
       --oxblood: #4a0d16;
       --crimson: #8f1626;
+      --magma: #c91e37;
       --brass-dark: #4f2918;
       --brass: #b86b3d;
       --brass-light: #e3a872;
@@ -33,35 +34,44 @@
       font-family: var(--font-serif);
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 50% 18%, rgba(143, 22, 38, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 50% 52%, rgba(184, 107, 61, 0.11) 0%, transparent 62%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
+        radial-gradient(circle at 50% 28%, rgba(143, 22, 38, 0.32) 0%, transparent 52%),
+        repeating-conic-gradient(
+          from 0deg at 50% 52%,
+          rgba(227, 168, 114, 0.04) 0deg 8deg,
+          transparent 8deg 51.428deg
         ),
-        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 50%, #050303 100%);
+        repeating-radial-gradient(
+          circle at 50% 52%,
+          rgba(74, 13, 22, 0.16) 0 38px,
+          rgba(7, 4, 4, 0.65) 38px 76px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 55%, #050303 100%);
+      transition: background 1.2s ease;
     }
 
-    /* Anneaux concentriques en fond : entonnoir & corset */
+    body.escaped {
+      background:
+        radial-gradient(circle at 50% 28%, rgba(227, 168, 114, 0.26) 0%, transparent 56%),
+        radial-gradient(circle at 50% 72%, rgba(143, 22, 38, 0.16) 0%, transparent 65%),
+        linear-gradient(180deg, #12090a 0%, #241212 52%, #090505 100%);
+    }
+
     body::before {
       content: "";
       position: fixed;
-      inset: -20vmax;
+      inset: -24vmax;
       pointer-events: none;
       z-index: 0;
-      opacity: 0.22;
-      background:
-        repeating-radial-gradient(
-          circle at 50% 45%,
-          transparent 0 44px,
-          rgba(227, 168, 114, 0.18) 45px 46px,
-          transparent 47px 92px
-        );
-      mask-image: radial-gradient(circle at 50% 45%, black 18%, transparent 72%);
+      opacity: 0.28;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 58px,
+        rgba(227, 168, 114, 0.2) 59px 60px,
+        transparent 61px 120px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 18%, transparent 76%);
     }
+    body.escaped::before { opacity: 0.05; transform: scale(1.2); }
 
     .hidden { display: none !important; }
 
@@ -75,12 +85,11 @@
       gap: 10px;
       flex-wrap: wrap;
       padding: max(12px, env(safe-area-inset-top)) 18px 12px;
-      background: rgba(7, 4, 4, 0.9);
-      border-bottom: 1px solid rgba(227, 168, 114, 0.26);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+      background: rgba(7, 4, 4, 0.92);
+      border-bottom: 1px solid rgba(227, 168, 114, 0.28);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.78);
       backdrop-filter: blur(8px);
     }
-
     .topbar-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     .seal-counter {
@@ -101,8 +110,7 @@
       padding: 8px 15px;
       border-radius: 999px;
       border: 1px solid rgba(227, 168, 114, 0.48);
-      background:
-        linear-gradient(180deg, rgba(143, 22, 38, 0.28), rgba(20, 9, 9, 0.92));
+      background: linear-gradient(180deg, rgba(143, 22, 38, 0.28), rgba(20, 9, 9, 0.92));
       color: var(--bone);
       font-family: var(--font-display);
       font-size: 11px;
@@ -116,21 +124,19 @@
       box-shadow: 0 0 18px rgba(143, 22, 38, 0.45);
       transform: translateY(-1px);
     }
-    .btn-epilogue {
-      display: none;
-      border-color: var(--brass-light);
-      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
-      box-shadow: 0 0 22px rgba(143, 22, 38, 0.55);
-    }
-    .btn-epilogue.visible { display: inline-flex; }
 
     .view {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 34px 16px 72px;
+      padding: 34px 16px 76px;
+      animation: fadeInView 0.65s ease;
+    }
+    @keyframes fadeInView {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .kicker {
@@ -164,7 +170,6 @@
       line-height: 1.45;
     }
 
-    /* Laçage décoratif autour des panneaux */
     .panel {
       position: relative;
       max-width: 680px;
@@ -179,7 +184,6 @@
         0 28px 80px rgba(0, 0, 0, 0.88),
         inset 0 0 0 1px rgba(143, 22, 38, 0.28);
     }
-
     .panel::before, .panel::after {
       content: "✦";
       position: absolute;
@@ -211,12 +215,6 @@
       font-family: var(--font-serif);
       font-size: 17px;
     }
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 2px rgba(143, 22, 38, 0.35);
-    }
-
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 580px) { .grid-2 { grid-template-columns: 1fr; } }
 
@@ -260,111 +258,161 @@
       box-shadow: 0 12px 32px rgba(110, 16, 29, 0.45);
     }
 
-    /* Grille des sept cercles : sigils & entonnoir */
+    /* Entonnoir des 7 corniches : médaillons gravés façon Bosch/Botticelli porno-chic */
+    .funnel-stage {
+      position: relative;
+      padding: 26px 18px 34px;
+      border-radius: 26px;
+      border: 1px solid rgba(227, 168, 114, 0.36);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.24) 0%, rgba(10, 5, 6, 0.94) 68%, #050303 100%);
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.92), 0 28px 80px rgba(0, 0, 0, 0.85);
+    }
+
     .circles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .circle-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sealed-caption {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      min-height: 15px;
     }
 
     .circle-card {
       position: relative;
-      padding: 20px 18px 18px;
-      border-radius: 16px;
-      border: 1px solid rgba(227, 168, 114, 0.32);
+      width: 100%;
+      aspect-ratio: 1 / 1.04;
+      border-radius: 50% / 46%;
+      border: 1.5px solid rgba(227, 168, 114, 0.55);
       background:
-        radial-gradient(circle at 88% 14%, rgba(143, 22, 38, 0.28), transparent 52%),
-        linear-gradient(165deg, rgba(33, 13, 14, 0.92), rgba(8, 5, 5, 0.98));
+        radial-gradient(circle at 50% 34%, rgba(201, 30, 55, 0.28), transparent 55%),
+        repeating-conic-gradient(
+          from -90deg at 50% 50%,
+          rgba(227, 168, 114, 0.08) 0deg 4deg,
+          transparent 4deg 24deg
+        ),
+        radial-gradient(circle at 50% 50%, #24090e 0%, #0d0506 72%, #050303 100%);
+      box-shadow:
+        inset 0 0 0 5px rgba(7, 4, 4, 0.85),
+        inset 0 0 0 6.5px rgba(227, 168, 114, 0.26),
+        0 18px 42px rgba(0, 0, 0, 0.85);
+      padding: 22px 18px;
       display: flex;
       flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       gap: 8px;
       cursor: pointer;
-      transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
       overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.25s ease, box-shadow 0.25s ease, opacity 0.35s ease;
     }
 
-    .circle-card::before {
-      content: attr(data-sigil);
-      position: absolute;
-      right: -8px;
-      bottom: -18px;
+    .circle-card:hover:not(.locked):not(.done) {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--bone);
+      box-shadow:
+        inset 0 0 0 5px rgba(7, 4, 4, 0.85),
+        inset 0 0 0 6.5px rgba(201, 30, 55, 0.65),
+        0 20px 52px rgba(143, 22, 38, 0.45);
+    }
+
+    .circle-art {
+      width: 68px;
+      height: 68px;
+      stroke: var(--brass-light);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 10px rgba(201, 30, 55, 0.45));
+    }
+
+    .circle-title {
       font-family: var(--font-display);
-      font-size: 76px;
-      line-height: 1;
-      color: rgba(227, 168, 114, 0.06);
-      pointer-events: none;
-    }
-
-    .circle-card:hover:not(.locked) {
-      transform: translateY(-3px);
-      border-color: var(--brass-light);
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.8), 0 0 24px rgba(143, 22, 38, 0.35);
-    }
-
-    .circle-card.done {
-      border-color: var(--crimson);
-      box-shadow: inset 0 0 26px rgba(143, 22, 38, 0.26);
-    }
-    .circle-card.done .wax-badge {
-      background: var(--crimson);
-      color: var(--bone);
-      border-color: var(--brass-light);
-    }
-
-    .circle-card.locked {
-      opacity: 0.42;
-      cursor: not-allowed;
-      filter: grayscale(0.55);
-    }
-
-    .circle-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      color: var(--brass-light);
-    }
-
-    .wax-badge {
-      padding: 3px 9px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.4);
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ash);
-    }
-
-    .circle-sin {
-      font-family: var(--font-display);
-      font-size: 21px;
+      font-size: 18px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--bone);
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
     }
-    .circle-arcana {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--brass);
-    }
+
     .circle-finality {
       font-style: italic;
-      font-size: 16px;
+      font-size: 15px;
+      line-height: 1.25;
       color: var(--ash);
-      margin-top: 2px;
+      max-width: 22ch;
     }
-    .circle-affinity {
-      margin-top: auto;
-      padding-top: 8px;
-      border-top: 1px solid rgba(227, 168, 114, 0.14);
-      font-size: 13px;
-      color: var(--brass-light);
+
+    /* État terminé : encart grisé avec texte "Sceau posé" au-dessus */
+    .circle-card.done {
+      opacity: 0.36;
+      filter: grayscale(0.75) contrast(0.85);
+      border-color: rgba(185, 158, 132, 0.35);
+      cursor: default;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.92);
     }
+
+    .circle-card.locked {
+      opacity: 0.25;
+      filter: grayscale(0.85);
+      cursor: not-allowed;
+    }
+
+    .exit-card {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 36px 26px 30px;
+      border-radius: 22px;
+      border: 1.5px solid var(--brass-light);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(227, 168, 114, 0.22), transparent 55%),
+        linear-gradient(175deg, rgba(32, 12, 15, 0.96), rgba(9, 5, 6, 0.99));
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.9);
+      text-align: center;
+    }
+    .exit-sigil {
+      width: 78px;
+      height: 78px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--brass-light);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      color: var(--bone);
+      background: radial-gradient(circle, rgba(143, 22, 38, 0.45), rgba(10, 5, 6, 0.9));
+      box-shadow: 0 0 34px rgba(227, 168, 114, 0.28);
+    }
+    .chronicle {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 24px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.34);
+      background: rgba(6, 3, 4, 0.82);
+      text-align: left;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .exit-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     #frameView {
       position: fixed;
@@ -373,40 +421,6 @@
       background: var(--obsidian);
     }
     #circleFrame { width: 100%; height: 100%; border: 0; }
-
-    .epilogue {
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(5, 2, 3, 0.92);
-      backdrop-filter: blur(8px);
-    }
-    .epilogue-card {
-      width: 100%;
-      max-width: 620px;
-      max-height: 88dvh;
-      overflow-y: auto;
-      padding: 30px 24px;
-      border-radius: 18px;
-      border: 1.5px solid var(--brass-light);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.28), transparent 60%),
-        linear-gradient(175deg, rgba(28, 10, 12, 0.98), rgba(7, 4, 4, 0.99));
-    }
-    .chronicle {
-      display: grid;
-      gap: 9px;
-      margin: 18px 0 22px;
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(227, 168, 114, 0.3);
-      background: rgba(6, 3, 3, 0.78);
-      font-size: 15px;
-    }
   </style>
 </head>
 <body>
@@ -416,8 +430,7 @@
       <span id="progressLabel" class="seal-counter">0 / 7 · Sceaux</span>
     </div>
     <div class="topbar-group">
-      <button id="btnEpilogue" class="btn-ritual btn-epilogue" type="button">Absolution</button>
-      <button id="btnGm" class="btn-ritual" type="button">Maître</button>
+      <button id="btnGm" class="btn-ritual" type="button">Réglages</button>
     </div>
   </header>
 
@@ -482,13 +495,28 @@
   <section id="viewAscent" class="view hidden">
     <div class="kicker">Spirale des Sept Péchés</div>
     <h2 id="ascentTitle">L’Entonnoir</h2>
-    <p id="ascentSub" class="subtitle"></p>
-    <div id="circlesGrid" class="circles-grid"></div>
+    <div class="funnel-stage">
+      <div id="circlesGrid" class="circles-grid"></div>
+    </div>
+  </section>
+
+  <section id="viewExit" class="view hidden">
+    <div class="exit-card">
+      <div class="exit-sigil">VII</div>
+      <div class="kicker">Les Sept Portes Se Sont Refermées</div>
+      <h1>Hors du Purgatoire</h1>
+      <p id="exitSummary" class="subtitle" style="margin-bottom:14px;"></p>
+      <div id="exitChronicle" class="chronicle"></div>
+      <div class="exit-actions">
+        <button id="exitExport" class="btn-ritual" type="button">Exporter le registre</button>
+        <button id="exitReset" class="btn-ritual" type="button">Nouvelle descente</button>
+      </div>
+    </div>
   </section>
 
   <section id="viewGm" class="view hidden">
     <div class="panel">
-      <h2 style="margin-top:0;">Régie du Cercle</h2>
+      <h2 style="margin-top:0;">Réglages</h2>
       <p class="subtitle" style="margin-bottom:18px;">Le mot de pause reste hors du code, à voix haute entre vous.</p>
       <div class="field">
         <label><input id="gmUnlockAll" type="checkbox" /> Briser l’ordre des corniches (tout ouvrir)</label>
@@ -504,39 +532,49 @@
     <iframe id="circleFrame" title="Cercle du Purgatoire"></iframe>
   </div>
 
-  <div id="epilogueOverlay" class="epilogue hidden" role="dialog" aria-modal="true">
-    <div class="epilogue-card">
-      <div class="kicker">Dernier Seuil</div>
-      <h2>L’Empreinte</h2>
-      <p id="epilogueSummary" class="subtitle" style="margin-bottom:12px;"></p>
-      <div id="epilogueChronicle" class="chronicle"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-        <button id="epilogueClose" class="btn-ritual" type="button">Contempler les sceaux</button>
-        <button id="epilogueExport" class="btn-ritual" type="button">Exporter le registre</button>
-        <button id="epilogueReset" class="btn-ritual" type="button">Nouvelle descente</button>
-      </div>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = 'purgatoire_state_v1';
+    const ASSET_VERSION = '8';
 
     const CIRCLES = [
-      { id: 'lust',     num: 'I',   sin: 'Luxure',     baseGame: 'The Lovers',                finalityType: 'wardrobe',   finalityLabel: 'Ce qui tombe au premier souffle', file: 'circles/01-lust.html' },
-      { id: 'gluttony', num: 'II',  sin: 'Gourmandise',  baseGame: 'Le Calice',                 finalityType: 'makeup',     finalityLabel: 'L’encre posée à fleur de peau',   file: 'circles/02-gluttony.html' },
-      { id: 'greed',    num: 'III', sin: 'Avarice',      baseGame: 'Don’t Deal with the Devil', finalityType: 'clause',     finalityLabel: 'Ce qu’on retient dans l’ombre',   file: 'circles/03-greed.html' },
-      { id: 'sloth',    num: 'IV',  sin: 'Paresse',      baseGame: 'La Lune',                   finalityType: 'surrender',  finalityLabel: 'L’abandon sans réplique',         file: 'circles/04-sloth.html' },
-      { id: 'wrath',    num: 'V',   sin: 'Colère',       baseGame: 'The Magician',              finalityType: 'proxy',      finalityLabel: 'La main prêtée à la faute',       file: 'circles/05-wrath.html' },
-      { id: 'envy',     num: 'VI',  sin: 'Envie',        baseGame: 'Le Tarot de l’Ombre',       finalityType: 'gaze',       finalityLabel: 'La glace qui ne détourne pas',    file: 'circles/06-envy.html' },
-      { id: 'pride',    num: 'VII', sin: 'Orgueil',      baseGame: 'La Force',                  finalityType: 'compulsion', finalityLabel: 'Le joug au sommet de la pente',   file: 'circles/07-pride.html' }
+      {
+        id: 'lust', num: 'I', sin: 'Luxure', baseGame: 'The Lovers', finalityType: 'wardrobe',
+        finalityLabel: 'Ce qui tombe au premier souffle', file: 'circles/01-lust.html',
+        svg: '<path d="M22 18c8 12 12 20 12 30M46 18c-8 12-12 20-12 30"/><circle cx="34" cy="20" r="5"/><path d="M18 36h32M23 44h22"/>'
+      },
+      {
+        id: 'gluttony', num: 'II', sin: 'Gourmandise', baseGame: 'Le Calice', finalityType: 'makeup',
+        finalityLabel: 'L’encre posée à fleur de peau', file: 'circles/02-gluttony.html',
+        svg: '<path d="M18 16h32l-5 20c-2 8-8 12-11 12s-9-4-11-12Z"/><path d="M34 48v10M24 58h20"/><path d="M28 24c4 4 8 4 12 0"/>'
+      },
+      {
+        id: 'greed', num: 'III', sin: 'Avarice', baseGame: 'Don’t Deal with the Devil', finalityType: 'clause',
+        finalityLabel: 'Ce qu’on retient dans l’ombre', file: 'circles/03-greed.html',
+        svg: '<path d="M34 12v42M16 26h36"/><path d="M16 26l-6 14h12ZM52 26l-6 14h12"/><circle cx="34" cy="26" r="4"/>'
+      },
+      {
+        id: 'sloth', num: 'IV', sin: 'Paresse', baseGame: 'La Lune', finalityType: 'surrender',
+        finalityLabel: 'L’abandon sans réplique', file: 'circles/04-sloth.html',
+        svg: '<path d="M44 16a20 20 0 1 0 0 36A16 16 0 1 1 44 16Z"/><path d="M18 34h32"/>'
+      },
+      {
+        id: 'wrath', num: 'V', sin: 'Colère', baseGame: 'The Magician', finalityType: 'proxy',
+        finalityLabel: 'La main prêtée à la faute', file: 'circles/05-wrath.html',
+        svg: '<path d="M18 50 50 18M24 18h26v26"/><path d="M20 24l12 12M36 40l12 12"/>'
+      },
+      {
+        id: 'envy', num: 'VI', sin: 'Envie', baseGame: 'Le Tarot de l’Ombre', finalityType: 'gaze',
+        finalityLabel: 'La glace qui ne détourne pas', file: 'circles/06-envy.html',
+        svg: '<path d="M10 34c8-13 18-19 24-19s16 6 24 19c-8 13-18 19-24 19s-16-6-24-19Z"/><circle cx="34" cy="34" r="8"/><circle cx="34" cy="34" r="3"/>'
+      },
+      {
+        id: 'pride', num: 'VII', sin: 'Orgueil', baseGame: 'La Force', finalityType: 'compulsion',
+        finalityLabel: 'Le joug au sommet de la pente', file: 'circles/07-pride.html',
+        svg: '<path d="M14 26h40M34 26v28"/><circle cx="18" cy="26" r="6"/><circle cx="50" cy="26" r="6"/><path d="M24 54h20"/>'
+      }
     ];
 
-    let state = {
-      pact: null,
-      gmUnlockAll: false,
-      completed: {},
-      activeCircleId: null
-    };
+    let state = { pact: null, gmUnlockAll: false, completed: {}, activeCircleId: null };
 
     function populateAffinitySelects() {
       ['p1Favored', 'p1Strained', 'p2Favored', 'p2Strained'].forEach((id, i) => {
@@ -559,46 +597,56 @@
       } catch (_) {}
     }
 
-    function circleTiltForPact(circle, pact) {
-      if (!pact) return 'Tension neutre';
-      const tags = [];
-      if (pact.p1.favored === circle.id) tags.push(`Le lacet tire vers ${pact.p1.name}`);
-      if (pact.p2.favored === circle.id) tags.push(`Le lacet tire vers ${pact.p2.name}`);
-      if (pact.p1.strained === circle.id) tags.push(`Entrave plus serrée pour ${pact.p1.name}`);
-      if (pact.p2.strained === circle.id) tags.push(`Entrave plus serrée pour ${pact.p2.name}`);
-      return tags.length ? tags.join(' · ') : 'Tension neutre';
-    }
-
     function allDone() {
       return CIRCLES.every(c => Boolean(state.completed[c.id]));
     }
 
     function syncHeader() {
       const doneCount = CIRCLES.filter(c => state.completed[c.id]).length;
-      document.getElementById('progressLabel').textContent = `${doneCount} / 7 · Sceaux`;
-      document.getElementById('btnEpilogue').classList.toggle('visible', allDone());
+      const escaped = allDone();
+      document.body.classList.toggle('escaped', escaped);
+      document.getElementById('progressLabel').textContent = escaped
+        ? '7 / 7 · Sortie accomplie'
+        : `${doneCount} / 7 · Sceaux`;
+    }
+
+    function renderExit() {
+      const pact = state.pact || { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+      document.getElementById('exitSummary').textContent =
+        `${pact.p1.name} et ${pact.p2.name} ont scellé les sept corniches. L’entonnoir s’est dissous derrière vous.`;
+      document.getElementById('exitChronicle').innerHTML = CIRCLES.map(c => {
+        const rec = state.completed[c.id];
+        return `<div><strong>${c.num} · ${c.sin}</strong> — ${rec ? rec.summary : c.finalityLabel}</div>`;
+      }).join('');
     }
 
     function showView(name) {
-      document.getElementById('viewPact').classList.toggle('hidden', name !== 'pact');
-      document.getElementById('viewAscent').classList.toggle('hidden', name !== 'ascent');
-      document.getElementById('viewGm').classList.toggle('hidden', name !== 'gm');
-      document.getElementById('frameView').classList.toggle('hidden', name !== 'frame');
-      document.getElementById('btnBack').classList.toggle('hidden', name !== 'frame' && name !== 'gm');
-      if (name !== 'frame') {
+      const escaped = allDone();
+      const target = escaped && name === 'ascent' ? 'exit' : name;
+
+      document.getElementById('viewPact').classList.toggle('hidden', target !== 'pact');
+      document.getElementById('viewAscent').classList.toggle('hidden', target !== 'ascent');
+      document.getElementById('viewExit').classList.toggle('hidden', target !== 'exit');
+      document.getElementById('viewGm').classList.toggle('hidden', target !== 'gm');
+      document.getElementById('frameView').classList.toggle('hidden', target !== 'frame');
+      document.getElementById('btnBack').classList.toggle('hidden', (target !== 'frame' && target !== 'gm') || escaped);
+
+      if (target !== 'frame') {
         state.activeCircleId = null;
         document.getElementById('circleFrame').src = 'about:blank';
       }
-      if (name === 'ascent') renderAscent();
+      if (target === 'ascent') renderAscent();
+      if (target === 'exit') renderExit();
       syncHeader();
     }
 
     function renderAscent() {
+      if (allDone()) {
+        showView('exit');
+        return;
+      }
       const pact = state.pact;
       document.getElementById('ascentTitle').textContent = pact ? `${pact.p1.name} × ${pact.p2.name}` : 'L’Entonnoir';
-      document.getElementById('ascentSub').textContent = pact
-        ? `${pact.p1.name} (${pact.p1.posture}) · ${pact.p2.name} (${pact.p2.posture})`
-        : '';
 
       const grid = document.getElementById('circlesGrid');
       grid.innerHTML = '';
@@ -606,23 +654,27 @@
       CIRCLES.forEach((circle, idx) => {
         const isDone = Boolean(state.completed[circle.id]);
         const prevDone = idx === 0 || Boolean(state.completed[CIRCLES[idx - 1].id]);
-        const unlocked = state.gmUnlockAll || isDone || prevDone;
+        const unlocked = state.gmUnlockAll || (!isDone && prevDone);
+
+        const wrap = document.createElement('div');
+        wrap.className = 'circle-wrap';
+
+        const caption = document.createElement('div');
+        caption.className = 'sealed-caption';
+        caption.textContent = isDone ? 'Sceau posé' : '';
 
         const card = document.createElement('article');
-        card.className = `circle-card ${isDone ? 'done' : ''} ${!unlocked ? 'locked' : ''}`;
-        card.dataset.sigil = circle.num;
+        card.className = `circle-card ${isDone ? 'done' : ''} ${!unlocked && !isDone ? 'locked' : ''}`;
         card.innerHTML = `
-          <div class="circle-top">
-            <span>Corniche ${circle.num}</span>
-            <span class="wax-badge">${isDone ? 'Cire posée' : (unlocked ? 'Entrée libre' : 'Verrouillée')}</span>
-          </div>
-          <div class="circle-sin">${circle.sin}</div>
-          <div class="circle-arcana">${circle.baseGame}</div>
+          <svg class="circle-art" viewBox="0 0 68 68">${circle.svg}</svg>
+          <div class="circle-title">${circle.num} · ${circle.sin}</div>
           <div class="circle-finality">${circle.finalityLabel}</div>
-          <div class="circle-affinity">${circleTiltForPact(circle, pact)}</div>
         `;
         if (unlocked) card.addEventListener('click', () => openCircle(circle));
-        grid.appendChild(card);
+
+        wrap.appendChild(caption);
+        wrap.appendChild(card);
+        grid.appendChild(wrap);
       });
     }
 
@@ -639,19 +691,15 @@
           }, '*');
         } catch (_) {}
       };
-      frame.src = circle.file;
+      const sep = circle.file.includes('?') ? '&' : '?';
+      frame.src = `${circle.file}${sep}v=${ASSET_VERSION}`;
       showView('frame');
     }
 
-    function openEpilogue() {
-      const pact = state.pact || { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
-      document.getElementById('epilogueSummary').textContent =
-        `${pact.p1.name} et ${pact.p2.name} ont porté les sept marques jusqu’au seuil.`;
-      document.getElementById('epilogueChronicle').innerHTML = CIRCLES.map(c => {
-        const rec = state.completed[c.id];
-        return `<div><strong>${c.num} · ${c.sin}</strong> — ${rec ? rec.summary : c.finalityLabel}</div>`;
-      }).join('');
-      document.getElementById('epilogueOverlay').classList.remove('hidden');
+    function resetRun(goToPact = false) {
+      state.completed = {};
+      saveState();
+      showView(goToPact ? 'pact' : 'ascent');
     }
 
     window.addEventListener('message', (event) => {
@@ -666,8 +714,9 @@
       };
       saveState();
       syncHeader();
+
       if (allDone()) {
-        setTimeout(() => { showView('ascent'); openEpilogue(); }, 600);
+        setTimeout(() => { showView('exit'); }, 900);
       }
     });
 
@@ -699,23 +748,13 @@
     document.getElementById('gmUnlockAll').addEventListener('change', (e) => {
       state.gmUnlockAll = e.target.checked;
       saveState();
+      if (!document.getElementById('viewAscent').classList.contains('hidden')) renderAscent();
     });
     document.getElementById('gmEditPact').addEventListener('click', () => showView('pact'));
-    document.getElementById('gmResetRun').addEventListener('click', () => {
-      state.completed = {};
-      saveState();
-      showView('ascent');
-    });
+    document.getElementById('gmResetRun').addEventListener('click', () => resetRun(false));
 
-    document.getElementById('btnEpilogue').addEventListener('click', openEpilogue);
-    document.getElementById('epilogueClose').addEventListener('click', () => document.getElementById('epilogueOverlay').classList.add('hidden'));
-    document.getElementById('epilogueReset').addEventListener('click', () => {
-      state.completed = {};
-      saveState();
-      document.getElementById('epilogueOverlay').classList.add('hidden');
-      showView('ascent');
-    });
-    document.getElementById('epilogueExport').addEventListener('click', () => {
+    document.getElementById('exitReset').addEventListener('click', () => resetRun(true));
+    document.getElementById('exitExport').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -725,7 +764,8 @@
 
     populateAffinitySelects();
     loadState();
-    if (state.pact) showView('ascent');
+    if (allDone()) showView('exit');
+    else if (state.pact) showView('ascent');
     else showView('pact');
   </script>
 </body>
