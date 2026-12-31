@@ -6,262 +6,34 @@
   <title>IV · Paresse — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #070404;
-      --leather: #140909;
-      --oxblood: #4a0d16;
-      --crimson: #8f1626;
-      --magma: #c91e37;
-      --brass-dark: #4f2918;
-      --brass: #b86b3d;
-      --brass-light: #e3a872;
-      --bone: #f2e4ce;
-      --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --obsidian: #070404; --leather: #140909; --crimson: #8f1626;
+      --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84;
+      --font-display: "Cinzel", Georgia, serif; --font-tarot: "Bodoni Moda", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
-
+    * { box-sizing: border-box; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--bone);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.3) 0%, transparent 54%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
-        ),
+      margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); overflow-x: hidden;
+      background: radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.3) 0%, transparent 54%),
         linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20vmax;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.2;
-      background: repeating-radial-gradient(
-        circle at 50% 50%,
-        transparent 0 46px,
-        rgba(227, 168, 114, 0.18) 47px 48px,
-        transparent 49px 96px
-      );
-      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 20px 14px 48px;
-    }
-
-    .sheet {
-      position: relative;
-      padding: 24px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.42);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
-        rgba(10, 5, 6, 0.96);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.88),
-        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
-      text-align: center;
-    }
-
-    .kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    h1 {
-      margin: 6px 0 4px;
-      font-family: var(--font-display);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
-    }
-
-    .hud {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0 14px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.6);
-      background: rgba(74, 13, 22, 0.3);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    .orbit-box {
-      position: relative;
-      height: 200px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.48);
-      background: radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.22), #060304 82%);
-      margin-bottom: 10px;
-      overflow: hidden;
-    }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 20px 14px 48px; }
+    .sheet { padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227, 168, 114, 0.42); background: rgba(10, 5, 6, 0.96); text-align: center; }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
+    h1 { margin: 6px 0 12px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem, 4.5vw, 2.05rem); }
+    .orbit-box { height: 196px; border-radius: 14px; border: 1px solid rgba(227, 168, 114, 0.48); background: #060304; margin-bottom: 12px; overflow: hidden; }
     canvas { display: block; width: 100%; height: 100%; }
-
-    .drift-bar {
-      width: 100%;
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-    .drift-bar > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--brass), var(--magma));
-      transition: width 0.25s linear;
-    }
-
-    .players-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .player-tag {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.34);
-      background: rgba(16, 7, 8, 0.92);
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--bone);
-    }
-
-    .arcana-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
-      gap: 7px;
-      margin-bottom: 14px;
-      text-align: left;
-    }
-
-    .arcana-btn {
-      padding: 8px 10px;
-      border-radius: 9px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(8, 4, 5, 0.94);
-      color: var(--bone);
-      font-family: var(--font-serif);
-      font-size: 14px;
-      line-height: 1.25;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-    .arcana-btn span {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 9px;
-      letter-spacing: 0.18em;
-      color: var(--brass-light);
-      margin-bottom: 2px;
-    }
-    .arcana-btn.selected {
-      border-color: var(--bone);
-      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
-    }
-    .arcana-btn:disabled { opacity: 0.45; cursor: default; }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 560px) { .actions-row { grid-template-columns: 1fr; } }
-
-    .btn-launch {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
-      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
-    }
-    .btn-launch:disabled { opacity: 0.42; cursor: default; box-shadow: none; }
-
-    .btn-ghost {
-      padding: 14px 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.45);
-      background: rgba(12, 6, 7, 0.9);
-      color: var(--brass-light);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .btn-ghost:disabled { opacity: 0.35; cursor: default; }
-
-    .result-box {
-      text-align: left;
-      padding: 15px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(227, 168, 114, 0.32);
-      background: rgba(6, 3, 4, 0.88);
-      font-size: 16px;
-      line-height: 1.42;
-      color: var(--bone);
-      min-height: 78px;
-    }
-
-    .seal-banner {
-      margin-top: 12px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.62);
-      background: rgba(143, 22, 38, 0.25);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
-    }
+    .players-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+    .player-tag { padding: 9px 12px; border-radius: 10px; border: 1px solid rgba(227, 168, 114, 0.34); background: rgba(16, 7, 8, 0.92); }
+    .arcana-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 7px; margin-bottom: 14px; text-align: left; }
+    .arcana-btn { padding: 8px 10px; border-radius: 9px; border: 1px solid rgba(227, 168, 114, 0.28); background: rgba(8, 4, 5, 0.94); color: var(--bone); font-family: var(--font-tarot); font-style: italic; font-size: 14px; cursor: pointer; }
+    .arcana-btn.selected { border-color: var(--bone); background: linear-gradient(135deg, var(--crimson), #4a0d16); }
+    .btn-launch { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light); background: linear-gradient(135deg, #6e101d, #2c080e); color: var(--bone); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; margin-bottom: 12px; }
+    .btn-launch:disabled { opacity: 0.42; cursor: default; }
+    .result-box { text-align: left; padding: 16px; border-radius: 12px; border: 1px solid rgba(227, 168, 114, 0.32); background: rgba(6, 3, 4, 0.88); font-size: 17px; line-height: 1.5; }
+    .seal-banner { margin-top: 12px; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(227, 168, 114, 0.62); background: rgba(143, 22, 38, 0.25); font-style: italic; display: none; }
     .seal-banner.visible { display: block; }
   </style>
 </head>
@@ -270,278 +42,100 @@
     <section class="sheet">
       <div class="kicker">Corniche IV</div>
       <h1>Paresse</h1>
-
-      <div class="hud">
-        <span class="pill" id="pickPill">Arcanes : 0 / 3</span>
-        <span class="pill" id="clockPill">02:00</span>
-        <span class="pill" id="statePill">En attente</span>
-      </div>
-
-      <div class="orbit-box">
-        <canvas id="orbitCanvas"></canvas>
-      </div>
-      <div class="drift-bar"><i id="driftBarFill"></i></div>
-
+      <div class="orbit-box"><canvas id="orbitCanvas"></canvas></div>
       <div class="players-bar">
-        <div class="player-tag" id="nameP1">Joueur I</div>
-        <div class="player-tag" id="nameP2">Joueur II</div>
+        <div class="player-tag" id="domTag">Joueur I</div>
+        <div class="player-tag" id="subTag">Joueur II</div>
       </div>
-
       <div id="arcanaGrid" class="arcana-grid"></div>
-
-      <div class="actions-row">
-        <button id="launchBtn" class="btn-launch" type="button" disabled>Lancer l’exécution</button>
-        <button id="skipBtn" class="btn-ghost" type="button" disabled>Sceller maintenant</button>
-      </div>
-
-      <div class="result-box" id="resultBox">
-        <div style="font-style:italic;color:var(--ash);">Sélectionne 3 arcanes pour formuler l’ordre.</div>
-      </div>
-
+      <button id="launchBtn" class="btn-launch" type="button" disabled>Lancer l’exécution</button>
+      <div class="result-box" id="resultBox">Sélectionne trois arcanes afin d’arrêter l’offrande.</div>
       <div id="sealBanner" class="seal-banner"></div>
     </section>
   </main>
-
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const DURATION_MS = 120000;
-
-      const MAJOR_ARCANA = [
-        { num: '0',     name: 'Le Mat',            axis: 'hors cadence' },
-        { num: 'I',     name: 'Le Bateleur',       axis: 'à bout de doigts' },
-        { num: 'II',    name: 'La Papesse',        axis: 'en silence absolu' },
-        { num: 'III',   name: 'L’Impératrice',     axis: 'à fleur de gorge' },
-        { num: 'IV',    name: 'L’Empereur',        axis: 'sans fléchir' },
-        { num: 'V',     name: 'Le Hiérophante',    axis: 'sous serment' },
-        { num: 'VI',    name: 'L’Amoureux',        axis: 'visage contre visage' },
-        { num: 'VII',   name: 'Le Chariot',        axis: 'en va-et-vient lent' },
-        { num: 'VIII',  name: 'La Justice',        axis: 'à mesure égale' },
-        { num: 'IX',    name: 'L’Hermite',         axis: 'dans la pénombre' },
-        { num: 'X',     name: 'La Roue',           axis: 'en boucle continue' },
-        { num: 'XI',    name: 'La Force',          axis: 'à main ouverte' },
-        { num: 'XII',   name: 'Le Pendu',          axis: 'tête renversée' },
-        { num: 'XIII',  name: 'L’Arcane sans nom', axis: 'jusqu’au vertige' },
-        { num: 'XIV',   name: 'Tempérance',        axis: 'au goutte à goutte' },
-        { num: 'XV',    name: 'Le Diable',         axis: 'sous le collier' },
-        { num: 'XVI',   name: 'La Maison Dieu',    axis: 'sans retenue' },
-        { num: 'XVII',  name: 'L’Étoile',          axis: 'sur la nuque' },
-        { num: 'XVIII', name: 'La Lune',           axis: 'en dérive aveugle' },
-        { num: 'XIX',   name: 'Le Soleil',         axis: 'à découvert' },
-        { num: 'XX',    name: 'Le Jugement',       axis: 'sur ordre bref' },
-        { num: 'XXI',   name: 'Le Monde',          axis: 'sans interruption' }
+      const ARCANA = [
+        'Le Mat', 'Le Bateleur', 'La Papesse', 'L’Impératrice', 'L’Empereur', 'Le Hiérophante',
+        'L’Amoureux', 'Le Chariot', 'La Justice', 'L’Hermite', 'La Roue', 'La Force',
+        'Le Pendu', 'L’Arcane sans nom', 'Tempérance', 'Le Diable', 'La Maison Dieu',
+        'L’Étoile', 'La Lune', 'Le Soleil', 'Le Jugement', 'Le Monde'
       ];
+      let pact = { p1: { name: 'Joueur I', posture: 'mastery' }, p2: { name: 'Joueur II', posture: 'submission' } };
+      let selected = [], running = false, sealed = false, endTime = 0, progress = 0;
+      const canvas = document.getElementById('orbitCanvas'), ctx = canvas.getContext('2d');
+      const roles = () => pact?.p2?.posture === 'mastery'
+        ? { dom: pact.p2.name || 'Joueur II', sub: pact.p1.name || 'Joueur I' }
+        : { dom: pact?.p1?.name || 'Joueur I', sub: pact?.p2?.name || 'Joueur II' };
 
-      let pact = {
-        p1: { name: 'Joueur I', posture: 'mastery' },
-        p2: { name: 'Joueur II', posture: 'submission' }
-      };
-      let selected = [];
-      let running = false;
-      let sealed = false;
-      let endTime = 0;
-      let progress = 0;
-      let intervalId = null;
-
-      const canvas = document.getElementById('orbitCanvas');
-      const ctx = canvas.getContext('2d');
-
-      function resolveRoles() {
-        const p1Master = pact?.p1?.posture === 'mastery';
-        const p2Master = pact?.p2?.posture === 'mastery';
-        if (p1Master && !p2Master) {
-          return { dominant: pact.p1.name || 'Joueur I', submissive: pact.p2.name || 'Joueur II' };
-        }
-        if (p2Master && !p1Master) {
-          return { dominant: pact.p2.name || 'Joueur II', submissive: pact.p1.name || 'Joueur I' };
-        }
-        return { dominant: pact?.p1?.name || 'Joueur I', submissive: pact?.p2?.name || 'Joueur II' };
-      }
-
-      function buildOrderText() {
-        const roles = resolveRoles();
-        const cards = selected.map(i => MAJOR_ARCANA[i]);
-        const axes = cards.map(c => c.axis).join(', ');
-        return `Ordre de ${roles.submissive} à ${roles.dominant} (${cards.map(c => `${c.num}·${c.name}`).join(' / ')}) : servir et obéir ${axes} pendant deux minutes.`;
-      }
-
-      function formatClock(remMs) {
-        const sec = Math.max(0, Math.ceil(remMs / 1000));
-        return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-      }
-
-      function syncHud(remMs = DURATION_MS) {
-        const roles = resolveRoles();
-        document.getElementById('nameP1').textContent = roles.dominant;
-        document.getElementById('nameP2').textContent = roles.submissive;
-
-        document.getElementById('pickPill').textContent = `Arcanes : ${selected.length} / 3`;
-        document.getElementById('clockPill').textContent = sealed ? '00:00' : formatClock(remMs);
-        document.getElementById('driftBarFill').style.width = `${Math.round(progress * 100)}%`;
-        document.getElementById('statePill').textContent = sealed ? 'Sceau posé' : (running ? 'En cours' : 'En attente');
-
-        document.getElementById('launchBtn').disabled = running || sealed || selected.length !== 3;
-        document.getElementById('skipBtn').disabled = !running || sealed;
-
+      function updateOrderBox() {
+        const r = roles();
+        document.getElementById('domTag').textContent = r.dom;
+        document.getElementById('subTag').textContent = r.sub;
         const box = document.getElementById('resultBox');
-        if (selected.length === 3) {
-          box.innerHTML = `<div>${buildOrderText()}</div>`;
-        } else {
-          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">Sélectionne 3 arcanes pour formuler l’ordre.</div>';
-        }
+        if (selected.length < 3) { box.textContent = 'Sélectionne trois arcanes afin d’arrêter l’offrande.'; return; }
+        box.textContent = `Pendant deux minutes, ${r.sub} se tient à l’entière disposition de ${r.dom} : il lui appartient d’accorder le rythme, de retenir le souffle et d’accomplir sans murmure chaque geste de servitude que réclamera son souverain.`;
       }
 
-      function renderArcana() {
-        const grid = document.getElementById('arcanaGrid');
-        grid.innerHTML = '';
-        MAJOR_ARCANA.forEach((arc, idx) => {
+      function renderGrid() {
+        const g = document.getElementById('arcanaGrid'); g.innerHTML = '';
+        ARCANA.forEach((name, idx) => {
           const active = selected.includes(idx);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `arcana-btn ${active ? 'selected' : ''}`;
-          btn.disabled = running || sealed || (!active && selected.length >= 3);
-          btn.innerHTML = `<span>${arc.num}</span>${arc.name}`;
-          btn.addEventListener('click', () => {
-            if (running || sealed) return;
-            if (active) {
-              selected = selected.filter(x => x !== idx);
-            } else if (selected.length < 3) {
-              selected.push(idx);
-            }
-            renderArcana();
-            syncHud(running ? Math.max(0, endTime - Date.now()) : DURATION_MS);
+          const b = document.createElement('button'); b.type = 'button';
+          b.className = `arcana-btn ${active ? 'selected' : ''}`;
+          b.disabled = running || sealed || (!active && selected.length >= 3);
+          b.textContent = name;
+          b.addEventListener('click', () => {
+            if (active) selected = selected.filter(x => x !== idx);
+            else if (selected.length < 3) selected.push(idx);
+            document.getElementById('launchBtn').disabled = selected.length !== 3 || running || sealed;
+            updateOrderBox(); renderGrid();
           });
-          grid.appendChild(btn);
+          g.appendChild(b);
         });
       }
 
-      function resizeCanvas() {
-        const r = canvas.getBoundingClientRect();
-        canvas.width = Math.max(260, Math.round(r.width));
-        canvas.height = Math.max(160, Math.round(r.height));
-      }
-
-      function drawOrbit(now) {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const cx = w * 0.5, cy = h * 0.5;
-        const speed = running ? 0.0022 : 0.0005;
-        const t = now * speed;
-        const ax = Math.min(w * 0.36, 175);
-        const ay = Math.min(h * 0.34, 58);
-
-        // Lemniscate (infini)
-        ctx.strokeStyle = 'rgba(227, 168, 114, 0.42)';
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        for (let i = 0; i <= 180; i++) {
-          const a = (i / 180) * Math.PI * 2;
-          const denom = 1 + Math.sin(a) * Math.sin(a);
-          const x = cx + (ax * Math.cos(a)) / denom;
-          const y = cy + (ay * Math.sin(a) * Math.cos(a)) / denom;
-          if (i === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-
-        // Anneaux planétaires concentriques
-        [24, 48, 72].forEach((rad, i) => {
-          ctx.strokeStyle = i === 1 ? 'rgba(143, 22, 38, 0.48)' : 'rgba(227, 168, 114, 0.16)';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-          ctx.stroke();
-        });
-
-        // Deux astres en orbite sur l'infini
-        [0, Math.PI].forEach((offset, idx) => {
-          const a = t + offset;
-          const denom = 1 + Math.sin(a) * Math.sin(a);
-          const px = cx + (ax * Math.cos(a)) / denom;
-          const py = cy + (ay * Math.sin(a) * Math.cos(a)) / denom;
-
-          ctx.fillStyle = idx === 0 ? '#c91e37' : '#e3a872';
-          ctx.beginPath();
-          ctx.arc(px, py, idx === 0 ? 8.5 : 6.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#f2e4ce';
-          ctx.lineWidth = 1.2;
-          ctx.stroke();
-        });
-      }
-
-      function sealCircle() {
+      function seal() {
         if (sealed) return;
-        sealed = true;
-        running = false;
-        progress = 1;
-        if (intervalId) {
-          clearInterval(intervalId);
-          intervalId = null;
-        }
-
-        const roles = resolveRoles();
-        const cards = selected.map(i => `${MAJOR_ARCANA[i].num}·${MAJOR_ARCANA[i].name}`).join(', ');
-        const summary = `${roles.dominant} au service de ${roles.submissive} (${cards})`;
-
+        sealed = true; running = false; progress = 1;
+        const r = roles();
         const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Sceau de cire posé sur la corniche IV.';
-        banner.classList.add('visible');
-
-        try {
-          window.parent.postMessage({
-            type: 'SALON_DOOR_COMPLETE',
-            circleId: 'sloth',
-            doorNum: 'IV',
-            finality: { type: 'surrender', summary }
-          }, '*');
-        } catch (_) {}
-
-        renderArcana();
-        syncHud(0);
-      }
-
-      function tickClock() {
-        if (!running || sealed) return;
-        const rem = Math.max(0, endTime - Date.now());
-        progress = Math.min(1, Math.max(0, 1 - rem / DURATION_MS));
-        syncHud(rem);
-        if (rem <= 0) sealCircle();
-      }
-
-      function animLoop(now) {
-        drawOrbit(now);
-        requestAnimationFrame(animLoop);
+        banner.textContent = 'Sceau de cire posé sur la corniche IV.'; banner.classList.add('visible');
+        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'sloth', doorNum: 'IV', finality: { type: 'surrender', summary: `${r.sub} au service de ${r.dom}` } }, '*'); } catch (_) {}
       }
 
       document.getElementById('launchBtn').addEventListener('click', () => {
-        if (running || sealed || selected.length !== 3) return;
-        running = true;
-        progress = 0;
-        endTime = Date.now() + DURATION_MS;
-        renderArcana();
-        syncHud(DURATION_MS);
-        if (intervalId) clearInterval(intervalId);
-        intervalId = setInterval(tickClock, 250);
+        if (selected.length !== 3 || running || sealed) return;
+        running = true; endTime = Date.now() + 120000;
+        document.getElementById('launchBtn').disabled = true;
+        renderGrid();
       });
 
-      document.getElementById('skipBtn').addEventListener('click', () => {
-        if (!running || sealed) return;
-        sealCircle();
-      });
-
-      window.addEventListener('message', (event) => {
-        const data = event?.data;
-        if (!data || data.type !== 'PURGATORY_CONFIG') return;
-        if (data.pact) pact = data.pact;
-        syncHud(running ? Math.max(0, endTime - Date.now()) : DURATION_MS);
-      });
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      renderArcana();
-      syncHud(DURATION_MS);
-      requestAnimationFrame(animLoop);
+      function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(260, Math.round(r.width)); canvas.height = Math.max(160, Math.round(r.height)); }
+      function loop(now) {
+        if (running && !sealed) {
+          const rem = Math.max(0, endTime - Date.now());
+          progress = 1 - rem / 120000;
+          if (rem <= 0) seal();
+        }
+        const w = canvas.width, h = canvas.height, cx = w * 0.5, cy = h * 0.5, ax = Math.min(w * 0.36, 175), ay = Math.min(h * 0.34, 56);
+        ctx.clearRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(227,168,114,0.45)'; ctx.lineWidth = 1.6; ctx.beginPath();
+        for (let i = 0; i <= 160; i++) {
+          const a = (i / 160) * Math.PI * 2, d = 1 + Math.sin(a) ** 2;
+          const x = cx + (ax * Math.cos(a)) / d, y = cy + (ay * Math.sin(a) * Math.cos(a)) / d;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        [0, Math.PI].forEach((off, k) => {
+          const a = now * (running ? 0.0022 : 0.0005) + off, d = 1 + Math.sin(a) ** 2;
+          const x = cx + (ax * Math.cos(a)) / d, y = cy + (ay * Math.sin(a) * Math.cos(a)) / d;
+          ctx.fillStyle = k ? '#e3a872' : '#c91e37'; ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(loop);
+      }
+      window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) { pact = e.data.pact; updateOrderBox(); } });
+      window.addEventListener('resize', resize); resize(); renderGrid(); updateOrderBox(); requestAnimationFrame(loop);
     });
   </script>
 </body>
