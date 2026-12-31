@@ -4,123 +4,506 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>V · Colère — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #050203; --bg-salon: #120408; --velvet-deep: #1a0309; --velvet-crimson: #540f21; --velvet-glow: #7a142e;
-      --gold-ivory: #fff3cf; --gold-bright: #f0d799; --gold-champagne: #c9a24b; --gold-dark: #7a5c1d; --gold-shadow: #2b1d07;
-      --font-serif: "Didot", "Bodoni MT", "Cinzel", Georgia, serif; --die-size: 98px; --die-half: 49px;
+      --bg-void: #050203;
+      --bg-salon: #120408;
+      --velvet-deep: #1a0309;
+      --velvet-crimson: #540f21;
+      --velvet-glow: #7a142e;
+      --gold-ivory: #fff3cf;
+      --gold-bright: #f0d799;
+      --gold-champagne: #c9a24b;
+      --gold-dark: #7a5c1d;
+      --gold-shadow: #2b1d07;
+      --font-display: "Cinzel Decorative", Georgia, serif;
+      --font-noble: "IM Fell English", Georgia, serif;
+      --die-size: 98px;
+      --die-half: 49px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
     html, body {
-      margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 22px 14px 36px; color: var(--gold-bright); font-family: var(--font-serif); overflow-x: hidden;
-      background: radial-gradient(ellipse 76% 48% at 50% 22%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.28) 42%, transparent 74%),
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 14px 40px;
+      color: var(--gold-bright);
+      font-family: var(--font-noble);
+      overflow-x: hidden;
+      background:
+        radial-gradient(ellipse 76% 48% at 50% 22%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.3) 42%, transparent 74%),
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
-    #dustCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
-    .scene { position: relative; z-index: 5; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; }
-    header { text-align: center; margin-bottom: 12px; }
-    .arcana-num { display: block; font-size: 0.88rem; letter-spacing: 0.46em; color: var(--gold-champagne); margin-bottom: 4px; }
-    h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 1.85rem); font-weight: 400; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-ivory); }
-    .remaining-pill { padding: 5px 16px; margin-bottom: 14px; border-radius: 999px; border: 1px solid rgba(201,162,75,0.42); background: rgba(14,4,8,0.82); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
-    .tray-wrapper { position: relative; width: min(348px, 92vw); height: min(304px, 80vw); cursor: pointer; z-index: 10; }
-    .tray-brass-rim { width: 100%; height: 100%; clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%); background: linear-gradient(155deg, var(--gold-ivory), var(--gold-champagne), var(--gold-shadow)); padding: 4px; }
-    .tray-obsidian-frame { width: 100%; height: 100%; clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%); background: #0d0407; padding: 12px; }
+
+    #dustCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .scene {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .kicker {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold-champagne);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 5vw, 2rem);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-ivory);
+      text-shadow: 0 4px 18px rgba(143, 22, 38, 0.65);
+    }
+
+    .turn-pill {
+      padding: 6px 18px;
+      margin: 8px 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 75, 0.45);
+      background: rgba(14, 4, 8, 0.86);
+      font-family: var(--font-noble);
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-ivory);
+    }
+
+    .tray-wrapper {
+      position: relative;
+      width: min(352px, 92vw);
+      height: min(300px, 78vw);
+      cursor: pointer;
+      z-index: 10;
+    }
+    .tray-wrapper.sealed {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .tray-brass-rim {
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%);
+      background: linear-gradient(155deg, var(--gold-ivory), var(--gold-champagne), var(--gold-shadow));
+      padding: 4px;
+    }
+
+    .tray-obsidian-frame {
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%);
+      background: #0d0407;
+      padding: 12px;
+    }
+
     .tray-velvet {
-      width: 100%; height: 100%; clip-path: polygon(15% 0%, 85% 0%, 100% 19%, 100% 81%, 85% 100%, 15% 100%, 0% 81%, 0% 19%);
+      width: 100%;
+      height: 100%;
+      clip-path: polygon(15% 0%, 85% 0%, 100% 19%, 100% 81%, 85% 100%, 15% 100%, 0% 81%, 0% 19%);
       background: radial-gradient(ellipse 68% 60% at 50% 42%, var(--velvet-glow), var(--velvet-crimson) 48%, var(--velvet-deep) 92%);
-      display: flex; align-items: center; justify-content: center; gap: 32px;
+      box-shadow: inset 0 18px 34px rgba(0, 0, 0, 0.88), inset 0 -14px 28px rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(22px, 7vw, 38px);
     }
-    .die-anchor { position: relative; width: var(--die-size); height: var(--die-size); perspective: 760px; }
-    .die-lift { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.35s ease; }
-    .die-anchor.lifted .die-lift { transform: translateY(-26px) scale(1.14); }
-    .cube { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(18deg); }
+
+    .die-anchor {
+      position: relative;
+      width: var(--die-size);
+      height: var(--die-size);
+      perspective: 760px;
+    }
+
+    .die-shadow {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      width: 90%;
+      height: 20px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92), transparent 76%);
+      filter: blur(4px);
+      transition: transform 0.34s ease, opacity 0.34s ease;
+    }
+    .die-anchor.lifted .die-shadow {
+      transform: translateX(-50%) translateY(14px) scale(1.25);
+      opacity: 0.4;
+    }
+
+    .die-lift {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .die-anchor.lifted .die-lift {
+      transform: translateY(-28px) scale(1.15);
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform: rotateX(-14deg) rotateY(18deg);
+    }
+
     .face {
-      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 14px;
-      background: radial-gradient(circle at 30% 26%, #260a13, #0d0407 68%, #050203 100%);
-      border: 1.5px solid var(--gold-champagne); display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 8px; font-size: 0.84rem; color: var(--gold-ivory); backface-visibility: hidden;
+      position: absolute;
+      width: var(--die-size);
+      height: var(--die-size);
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(255, 240, 200, 0.16) 0%, transparent 38%, rgba(0, 0, 0, 0.42) 100%),
+        radial-gradient(circle at 30% 26%, #260a13 0%, #0d0407 68%, #050203 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(240, 215, 153, 0.32);
+      outline-offset: -6px;
+      box-shadow: inset 0 0 18px rgba(201, 162, 75, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
     }
-    .f-front { transform: rotateY(0deg) translateZ(var(--die-half)); }
-    .f-back { transform: rotateY(180deg) translateZ(var(--die-half)); }
-    .f-right { transform: rotateY(90deg) translateZ(var(--die-half)); }
-    .f-left { transform: rotateY(-90deg) translateZ(var(--die-half)); }
-    .f-top { transform: rotateX(90deg) translateZ(var(--die-half)); }
+
+    .face svg {
+      width: 56px;
+      height: 56px;
+      stroke: var(--gold-ivory);
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 8px rgba(201, 162, 75, 0.35));
+    }
+
+    .f-front  { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .f-back   { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .f-right  { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .f-left   { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .f-top    { transform: rotateX(90deg) translateZ(var(--die-half)); }
     .f-bottom { transform: rotateX(-90deg) translateZ(var(--die-half)); }
-    .controls { width: 100%; max-width: 368px; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 20; }
-    .result-plaque { width: 100%; min-height: 68px; padding: 12px 16px; border-radius: 6px; background: #120609; border: 1.5px solid var(--gold-champagne); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
-    .btn-roll { padding: 13px 44px; border-radius: 999px; border: 1px solid var(--gold-champagne); background: linear-gradient(135deg, rgba(240,215,153,0.16), rgba(84,15,33,0.42)); color: var(--gold-bright); font-family: var(--font-serif); font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
+
+    .controls {
+      width: 100%;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 20;
+    }
+
+    .result-plaque {
+      width: 100%;
+      min-height: 92px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #16090c 0%, #090305 100%);
+      border: 1.5px solid var(--gold-champagne);
+      outline: 1px solid rgba(201, 162, 75, 0.25);
+      outline-offset: -4px;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.9);
+      display: grid;
+      gap: 10px;
+      text-align: left;
+      font-size: 1.08rem;
+      line-height: 1.48;
+      color: var(--gold-ivory);
+    }
+
+    .result-line {
+      animation: revealGold 0.65s ease;
+    }
+
+    @keyframes revealGold {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn-roll {
+      padding: 13px 44px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-champagne);
+      background: linear-gradient(135deg, rgba(240, 215, 153, 0.16), rgba(84, 15, 33, 0.45));
+      color: var(--gold-ivory);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.78);
+      transition: transform 0.14s ease, opacity 0.2s ease;
+    }
+    .btn-roll:active { transform: scale(0.96); }
     .btn-roll:disabled { opacity: 0.42; cursor: default; }
   </style>
 </head>
 <body>
   <canvas id="dustCanvas"></canvas>
+
   <main class="scene">
-    <header><span class="arcana-num">V</span><h1>Colère</h1></header>
-    <div class="remaining-pill" id="remainingPill">2 restants</div>
+    <header>
+      <span class="kicker">Corniche V</span>
+      <h1>Colère</h1>
+    </header>
+
+    <div class="turn-pill" id="turnPill">À Stéphanie de jeter les dés</div>
+
     <div class="tray-wrapper" id="trayTrigger">
-      <div class="tray-brass-rim"><div class="tray-obsidian-frame"><div class="tray-velvet">
-        <div class="die-anchor" id="anchor1"><div class="die-lift"><div class="cube" id="cube1"></div></div></div>
-        <div class="die-anchor" id="anchor2"><div class="die-lift"><div class="cube" id="cube2"></div></div></div>
-      </div></div></div>
+      <div class="tray-brass-rim">
+        <div class="tray-obsidian-frame">
+          <div class="tray-velvet">
+            <div class="die-anchor" id="anchor1">
+              <div class="die-shadow"></div>
+              <div class="die-lift"><div class="cube" id="cube1"></div></div>
+            </div>
+            <div class="die-anchor" id="anchor2">
+              <div class="die-shadow"></div>
+              <div class="die-lift"><div class="cube" id="cube2"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
+
     <div class="controls">
-      <div class="result-plaque" id="resultPlaque">✦ · ✦</div>
-      <button class="btn-roll" id="rollBtn" type="button">Lancer</button>
+      <div class="result-plaque" id="resultPlaque">
+        <div style="font-style:italic;color:var(--gold-champagne);text-align:center;">Que les dés prononcent la première sentence.</div>
+      </div>
+      <button class="btn-roll" id="rollBtn" type="button">Lancer les dés</button>
     </div>
   </main>
-  <script>
-    const ACTS = ['Frapper', 'Retenir', 'Presser', 'Immobiliser', 'Décharger', 'Imposer'];
-    const ZONES = ['Nuque', 'Épaule', 'Poignet', 'Flanc', 'Mâchoire', 'Reins'];
-    const CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
-    const ROT = [{rx:0,ry:0},{rx:0,ry:180},{rx:0,ry:-90},{rx:0,ry:90},{rx:-90,ry:0},{rx:90,ry:0}];
-    let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
-    let rolls = 0, rolling = false, sealed = false, st = [{rx:-14,ry:18},{rx:-14,ry:-16}], audioCtx = null;
 
-    function build(id, list) {
-      const el = document.getElementById(id); el.innerHTML = '';
-      list.slice(0, 6).forEach((t, i) => { const d = document.createElement('div'); d.className = `face ${CLASSES[i]}`; d.textContent = t; el.appendChild(d); });
+  <script>
+    const ACTS = [
+      {
+        verbDom: 'assène une claque sèche et sonore',
+        verbSub: 'porte une gifle franche et audacieuse',
+        svg: '<path d="M16 48 48 16"/><path d="M34 14h16v16"/><path d="M18 32l14 14"/>'
+      },
+      {
+        verbDom: 'saisit et presse fermement de ses doigts',
+        verbSub: 'pince avec une lenteur insolente',
+        svg: '<path d="M20 42V22a4 4 0 0 1 8 0v14M28 36V18a4 4 0 0 1 8 0v18M36 36V22a4 4 0 0 1 8 0v20c0 8-6 14-14 14h-4c-7 0-12-5-14-12"/>'
+      },
+      {
+        verbDom: 'enfonce ses dents en une morsure brève',
+        verbSub: 'marque d’une morsure vive et fiévreuse',
+        svg: '<path d="M14 26c6 12 30 12 36 0"/><path d="M18 38c6-10 22-10 28 0"/><path d="M24 28v6M32 30v6M40 28v6"/>'
+      },
+      {
+        verbDom: 'trace trois sillons d’ongles brûlants',
+        verbSub: 'griffe délibérément de ses ongles vernis',
+        svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>'
+      },
+      {
+        verbDom: 'retient le souffle en plaquant sa paume',
+        verbSub: 'presse sa main ouverte avec aplomb',
+        svg: '<circle cx="32" cy="32" r="18"/><path d="M22 32h20"/><path d="M32 22v20"/>'
+      },
+      {
+        verbDom: 'fait claquer le cuir d’un coup sec',
+        verbSub: 'frappe d’un trait vif et maîtrisé',
+        svg: '<path d="M36 10 18 36h14l-4 18 18-26H32Z"/>'
+      }
+    ];
+
+    const ZONES = [
+      { text: 'sur la nuque offerte',        svg: '<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4"/>' },
+      { text: 'sur le galbe de l’épaule',    svg: '<path d="M14 44c4-18 16-26 36-26"/><path d="M22 50c4-12 12-18 26-18"/>' },
+      { text: 'sur le creux des reins',      svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' },
+      { text: 'le long du flanc découvert',  svg: '<path d="M20 16c14 5 14 10 24 14M20 32c14 5 14 10 24 14M20 48c14 3 14 5 24 6"/>' },
+      { text: 'sur la courbe de la cuisse',  svg: '<path d="M22 14c-4 16-2 28 8 38M42 14c4 16 2 28-8 38"/>' },
+      { text: 'à la naissance de la gorge',  svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' }
+    ];
+
+    const CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
+    const ROT = [
+      { rx: 0, ry: 0 }, { rx: 0, ry: 180 }, { rx: 0, ry: -90 },
+      { rx: 0, ry: 90 }, { rx: -90, ry: 0 }, { rx: 90, ry: 0 }
+    ];
+
+    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+    let rolls = 0; // 0 = Joueur 2 (Stéphanie), 1 = Joueur 1 (Simon)
+    let rolling = false;
+    let sealed = false;
+    let sentences = [];
+    let st = [{ rx: -14, ry: 18 }, { rx: -14, ry: -16 }];
+    let audioCtx = null;
+
+    const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Stéphanie');
+
+    function buildDie(id, list) {
+      const el = document.getElementById(id);
+      el.innerHTML = '';
+      list.slice(0, 6).forEach((item, i) => {
+        const d = document.createElement('div');
+        d.className = `face ${CLASSES[i]}`;
+        d.innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
+        el.appendChild(d);
+      });
     }
-    function clack() {
+
+    function playClack() {
       try {
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(640, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.06);
-        g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
-        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.08);
+        const t = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(640, t);
+        o.frequency.exponentialRampToValueAtTime(140, t + 0.06);
+        g.gain.setValueAtTime(0.14, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + 0.08);
       } catch (_) {}
     }
-    function syncPill() {
-      const rem = Math.max(0, 2 - rolls);
-      document.getElementById('remainingPill').textContent = rem === 0 ? 'Sceau posé' : `${rem} restant${rem > 1 ? 's' : ''}`;
+
+    function syncTurnPill() {
+      const pill = document.getElementById('turnPill');
+      if (sealed) pill.textContent = 'Les deux sentences sont prononcées';
+      else if (rolls === 0) pill.textContent = `À ${nameOf('p2')} de jeter les dés`;
+      else pill.textContent = `À ${nameOf('p1')} de jeter les dés`;
     }
+
     function roll() {
       if (rolling || sealed) return;
-      rolling = true; document.getElementById('rollBtn').disabled = true;
-      const i1 = Math.floor(Math.random() * 6), i2 = Math.floor(Math.random() * 6);
+      rolling = true;
+      document.getElementById('rollBtn').disabled = true;
+
+      const i1 = Math.floor(Math.random() * 6);
+      const i2 = Math.floor(Math.random() * 6);
+
       const spin = (idx, cId, aId, tIdx, dur, delay) => setTimeout(() => {
-        const a = document.getElementById(aId), c = document.getElementById(cId), r = ROT[tIdx];
-        st[idx] = { rx: Math.round(st[idx].rx / 360) * 360 + 1080 + r.rx, ry: Math.round(st[idx].ry / 360) * 360 + 1080 + r.ry };
-        a.classList.add('lifted'); c.style.transition = `transform ${dur}ms cubic-bezier(0.14,0.88,0.22,1.04)`;
+        const a = document.getElementById(aId);
+        const c = document.getElementById(cId);
+        const r = ROT[tIdx];
+        st[idx] = {
+          rx: Math.round(st[idx].rx / 360) * 360 + 1080 + r.rx,
+          ry: Math.round(st[idx].ry / 360) * 360 + 1080 + r.ry
+        };
+        a.classList.add('lifted');
+        c.style.transition = `transform ${dur}ms cubic-bezier(0.14, 0.88, 0.22, 1.04)`;
         c.style.transform = `rotateX(${st[idx].rx}deg) rotateY(${st[idx].ry}deg)`;
-        setTimeout(() => { a.classList.remove('lifted'); clack(); }, Math.round(dur * 0.55));
+        setTimeout(() => { a.classList.remove('lifted'); playClack(); }, Math.round(dur * 0.55));
       }, delay);
-      spin(0, 'cube1', 'anchor1', i1, 1700, 0); spin(1, 'cube2', 'anchor2', i2, 1820, 140);
+
+      spin(0, 'cube1', 'anchor1', i1, 1750, 0);
+      spin(1, 'cube2', 'anchor2', i2, 1880, 150);
+
       setTimeout(() => {
-        const actor = rolls === 0 ? (pact.p2?.name || 'Joueur II') : (pact.p1?.name || 'Joueur I');
-        const target = rolls === 0 ? (pact.p1?.name || 'Joueur I') : (pact.p2?.name || 'Joueur II');
-        document.getElementById('resultPlaque').innerHTML = `<span style="font-size:0.76rem;letter-spacing:0.18em;color:var(--gold-champagne);">${actor} · ${target}</span><span>${ACTS[i1]} · ${ZONES[i2]}</span>`;
-        rolls++; rolling = false; syncPill();
+        const act = ACTS[i1];
+        const zone = ZONES[i2];
+        const line = rolls === 0
+          ? `${nameOf('p2')} ${act.verbSub} ${zone.text} de ${nameOf('p1')}, qui demeure impassible.`
+          : `${nameOf('p1')} ${act.verbDom} ${zone.text} de ${nameOf('p2')}, qui encaisse sans détourner le visage.`;
+
+        sentences.push(line);
+        const plaque = document.getElementById('resultPlaque');
+        plaque.innerHTML = sentences.map(s => `<div class="result-line">${s}</div>`).join('');
+
+        rolls++;
+        rolling = false;
+
         if (rolls >= 2) {
-          sealed = true; document.getElementById('rollBtn').textContent = 'Sceau posé';
-          try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'wrath', doorNum: 'V', finality: { type: 'proxy', summary: `${actor} · ${ACTS[i1]} ${ZONES[i2]}` } }, '*'); } catch (_) {}
-        } else document.getElementById('rollBtn').disabled = false;
-      }, 2050);
+          sealed = true;
+          document.getElementById('trayTrigger').classList.add('sealed');
+          const btn = document.getElementById('rollBtn');
+          btn.disabled = true;
+          btn.textContent = 'Sceau posé';
+          try {
+            window.parent.postMessage({
+              type: 'SALON_DOOR_COMPLETE',
+              circleId: 'wrath',
+              doorNum: 'V',
+              finality: { type: 'proxy', summary: sentences.join(' · ') }
+            }, '*');
+          } catch (_) {}
+        } else {
+          document.getElementById('rollBtn').disabled = false;
+        }
+        syncTurnPill();
+      }, 2120);
     }
+
     document.getElementById('rollBtn').addEventListener('click', roll);
     document.getElementById('trayTrigger').addEventListener('click', roll);
-    window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) pact = e.data.pact; });
-    build('cube1', ACTS); build('cube2', ZONES); syncPill();
+
+    window.addEventListener('message', e => {
+      if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) {
+        pact = e.data.pact;
+        syncTurnPill();
+      }
+    });
+
+    function initDust() {
+      const canvas = document.getElementById('dustCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = canvas.width = window.innerWidth;
+      let h = canvas.height = window.innerHeight;
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+      const motes = Array.from({ length: 22 }, () => ({
+        x: Math.random() * w, y: Math.random() * h, r: 0.7 + Math.random() * 1.6,
+        vy: -(0.12 + Math.random() * 0.22), phase: Math.random() * Math.PI * 2
+      }));
+      function anim(t) {
+        ctx.clearRect(0, 0, w, h);
+        motes.forEach(m => {
+          m.y += m.vy;
+          if (m.y < -10) { m.y = h + 10; m.x = Math.random() * w; }
+          ctx.fillStyle = `rgba(240, 215, 153, ${(0.25 + 0.25 * Math.sin(t * 0.0015 + m.phase)).toFixed(2)})`;
+          ctx.beginPath(); ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2); ctx.fill();
+        });
+        requestAnimationFrame(anim);
+      }
+      requestAnimationFrame(anim);
+    }
+
+    buildDie('cube1', ACTS);
+    buildDie('cube2', ZONES);
+    syncTurnPill();
+    initDust();
   </script>
 </body>
 </html>
