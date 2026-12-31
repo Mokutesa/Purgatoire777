@@ -9,36 +9,285 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #070404; --leather: #140909; --crimson: #8f1626;
-      --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --magma: #c91e37;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
     }
-    * { box-sizing: border-box; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
     html, body {
-      margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); overflow-x: hidden;
-      background: radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
         linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 14px 48px; }
-    .sheet { padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227, 168, 114, 0.42); background: rgba(10, 5, 6, 0.96); text-align: center; }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
-    h1 { margin: 6px 0 12px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem, 4.5vw, 2.05rem); }
-    .hud { display: flex; justify-content: center; gap: 8px; margin: 10px 0 16px; }
-    .pill { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(143, 22, 38, 0.6); background: rgba(74, 13, 22, 0.3); font-family: var(--font-display); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light); }
-    .slot-machine { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 16px; border-radius: 16px; border: 1.5px solid rgba(227, 168, 114, 0.55); background: #070304; margin-bottom: 14px; }
-    .reel { height: 126px; border-radius: 12px; border: 1px solid rgba(227, 168, 114, 0.35); display: flex; align-items: center; justify-content: center; }
-    .reel svg { width: 74px; height: 74px; stroke: var(--brass-light); fill: none; stroke-width: 1.9; }
-    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .btn-spin, .btn-bank { padding: 13px 16px; border-radius: 999px; border: 1px solid var(--brass-light); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
-    .btn-spin { background: linear-gradient(135deg, #6e101d, #2c080e); color: var(--bone); }
-    .btn-bank { background: rgba(16, 7, 8, 0.94); color: var(--brass-light); }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .sheet {
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
+      text-align: center;
+    }
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
+    }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px;
+    }
+
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .slot-machine {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(227, 168, 114, 0.55);
+      background:
+        linear-gradient(180deg, rgba(4, 2, 2, 0.98), rgba(26, 9, 12, 0.92), rgba(4, 2, 2, 0.98));
+      box-shadow: inset 0 0 38px rgba(0, 0, 0, 0.94);
+      margin-bottom: 14px;
+    }
+
+    .reel {
+      position: relative;
+      height: 138px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.38);
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, transparent 22%, transparent 78%, rgba(0, 0, 0, 0.78) 100%),
+        radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.25), #060304 82%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .reel.spinning {
+      border-color: rgba(227, 168, 114, 0.72);
+    }
+
+    .reel.spinning svg {
+      animation: reel-roll 0.12s infinite linear;
+      filter: blur(1.4px);
+    }
+
+    .reel.locked {
+      border-color: var(--brass-light);
+      box-shadow: inset 0 0 18px rgba(227, 168, 114, 0.22);
+      animation: reel-settle 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes reel-roll {
+      0%   { transform: translateY(-38px) scaleY(1.12); opacity: 0.45; }
+      50%  { transform: translateY(0px) scaleY(0.96); opacity: 1; }
+      100% { transform: translateY(38px) scaleY(1.12); opacity: 0.45; }
+    }
+
+    @keyframes reel-settle {
+      0%   { transform: translateY(-8px); }
+      60%  { transform: translateY(4px); }
+      100% { transform: translateY(0); }
+    }
+
+    .reel svg {
+      width: 78px;
+      height: 78px;
+      stroke: var(--brass-light);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 10px rgba(201, 30, 55, 0.45));
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
+
+    .btn-spin {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 58%, #4f2918 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-bank {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(16, 7, 8, 0.94);
+      color: var(--brass-light);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
     .btn-spin:disabled, .btn-bank:disabled { opacity: 0.36; cursor: default; }
-    .result-panel { text-align: left; padding: 15px 16px; border-radius: 12px; margin-bottom: 14px; border: 1px solid rgba(227, 168, 114, 0.32); background: rgba(6, 3, 4, 0.88); min-height: 102px; display: grid; gap: 8px; }
-    .result-main { font-size: 18px; line-height: 1.35; }
-    .seal-banner { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(227, 168, 114, 0.62); background: rgba(143, 22, 38, 0.25); font-style: italic; display: none; }
+
+    .result-panel {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.32);
+      background: rgba(6, 3, 4, 0.88);
+      min-height: 112px;
+      display: grid;
+      gap: 10px;
+    }
+    .result-head {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .result-main {
+      font-size: 18px;
+      color: var(--bone);
+      line-height: 1.45;
+    }
+    .result-prompt {
+      font-style: italic;
+      font-size: 15px;
+      color: var(--brass-light);
+    }
+    .result-history {
+      display: grid;
+      gap: 6px;
+      font-size: 15px;
+      color: var(--ash);
+      border-top: 1px solid rgba(227, 168, 114, 0.16);
+      padding-top: 10px;
+      line-height: 1.4;
+    }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(143, 22, 38, 0.22);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
     .seal-banner.visible { display: block; }
-    .btn-seal { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light); background: linear-gradient(135deg, #6e101d, #2c080e); color: var(--bone); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; }
+
+    .btn-seal {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
+    }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
@@ -46,107 +295,246 @@
     <section class="sheet">
       <div class="kicker">Corniche III</div>
       <h1>Avarice</h1>
+
       <div class="hud">
-        <span class="pill" id="playerPill">Joueur I</span>
+        <span class="pill" id="playerPill">Simon</span>
         <span class="pill" id="spinPill">Tirage 1 / 3</span>
       </div>
-      <section class="slot-machine">
+
+      <section class="slot-machine" aria-label="Cylindres">
         <div class="reel" id="reel0"></div>
         <div class="reel" id="reel1"></div>
         <div class="reel" id="reel2"></div>
       </section>
+
       <div class="controls">
-        <button id="spinBtn" class="btn-spin" type="button">Tirer</button>
+        <button id="spinBtn" class="btn-spin" type="button">Lancer les cylindres</button>
         <button id="bankBtn" class="btn-bank" type="button" disabled>Conserver</button>
       </div>
+
       <section class="result-panel">
-        <div class="result-main" id="resultMain">—</div>
-        <div id="resultHistory" style="font-size:15px;color:var(--ash);"></div>
+        <div class="result-head">Sentence</div>
+        <div class="result-main" id="resultMain">Que le premier cylindre s’ébranle.</div>
+        <div class="result-prompt" id="resultPrompt"></div>
+        <div class="result-history" id="resultHistory"></div>
       </section>
+
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
   </main>
+
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const REEL_SETS = [
-        [
-          { text: 'serre', svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M34 34V20a4 4 0 0 1 8 0v22c0 9-7 16-16 16h-4"/>' },
-          { text: 'noue', svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
-          { text: 'verrouille', svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' }
+      const MAX_SPINS = 3;
+      // Probabilités biaisées en faveur de Joueur 1 (dominant)
+      const BASE_CHANCES = [1.0, 0.66, 0.33];
+      const BIAS = [0.18, -0.14];
+
+      const REELS = {
+        p1: [
+          [
+            { text: 'serre lentement',      svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M26 34V17a4 4 0 0 1 8 0v19M34 34V20a4 4 0 0 1 8 0v18M42 36v-9a4 4 0 0 1 8 0v17c0 9-7 16-16 16h-5c-8 0-15-6-17-14l-3-10a4 4 0 0 1 7-3l4 7Z"/>' },
+            { text: 'noue sans hâte',       svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
+            { text: 'verrouille d’un tour', svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' },
+            { text: 'applique fermement',   svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>' }
+          ],
+          [
+            { text: 'une lanière de cuir noir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/><circle cx="32" cy="32" r="5"/>' },
+            { text: 'un anneau de cuivre froid', svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
+            { text: 'un ruban de satin carmin',  svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' },
+            { text: 'le plat d’une lame',        svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' }
+          ],
+          [
+            { text: 'autour de la gorge offerte',    svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
+            { text: 'sur les poignets joints',       svg: '<rect x="20" y="24" width="24" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
+            { text: 'au creux des reins cambrés',    svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' },
+            { text: 'le long des cuisses dévoilées', svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12M20 44c12 4 12 8 24 8"/>' }
+          ]
         ],
-        [
-          { text: 'une lanière de cuir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/>' },
-          { text: 'un anneau de cuivre', svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
-          { text: 'un fil carmin', svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' }
-        ],
-        [
-          { text: 'autour de la gorge', svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
-          { text: 'sur le poignet', svg: '<rect x="20" y="24" width="24" height="16" rx="8"/>' },
-          { text: 'à la nuque', svg: '<circle cx="32" cy="32" r="13"/>' }
+        p2: [
+          [
+            { text: 'effleure avec déférence',   svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' },
+            { text: 'caresse longuement',        svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
+            { text: 'baise à genoux',            svg: '<path d="M18 32c6-10 22-10 28 0-6 10-22 10-28 0Z"/><circle cx="32" cy="32" r="4"/>' },
+            { text: 'guide d’une main soumise',  svg: '<path d="M16 50 48 14M24 54 52 22"/>' }
+          ],
+          [
+            { text: 'du bout de ses ongles vernis',  svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' },
+            { text: 'd’un fil de soie carmin',       svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/>' },
+            { text: 'de ses lèvres entrouvertes',    svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
+            { text: 'd’une lanière de cuir souple',  svg: '<rect x="18" y="30" width="28" height="22" rx="4"/>' }
+          ],
+          [
+            { text: 'le long de la nuque',        svg: '<circle cx="32" cy="32" r="13"/><path d="M32 14v6M32 44v6"/>' },
+            { text: 'sur la ligne du torse',      svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12"/>' },
+            { text: 'autour du poignet',          svg: '<rect x="20" y="24" width="24" height="16" rx="8"/>' },
+            { text: 'au creux de la hanche',      svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' }
+          ]
         ]
-      ];
-      const CHANCES = [1.0, 0.66, 0.33];
-      let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
-      let playerIdx = 0, spin = 0, spinning = false, hasAction = false, locked = [null, null], sealed = false;
+      };
+
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+      let playerIdx = 0; // 0 = Joueur 1, 1 = Joueur 2
+      let spin = 0;
+      let spinning = false;
+      let currentAction = null;
+      let locked = [null, null];
+      let sealed = false;
+
       const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-      function renderReels(items) {
-        items.forEach((it, i) => { document.getElementById(`reel${i}`).innerHTML = `<svg viewBox="0 0 64 64">${it.svg}</svg>`; });
+      function renderReel(idx, item) {
+        document.getElementById(`reel${idx}`).innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
       }
+
       function syncHud() {
-        document.getElementById('playerPill').textContent = nameOf(playerIdx === 0 ? 'p1' : 'p2');
-        document.getElementById('spinPill').textContent = `Tirage ${Math.min(spin + 1, 3)} / 3`;
-        document.getElementById('spinBtn').disabled = spinning || sealed || playerIdx > 1 || spin >= 3;
-        document.getElementById('bankBtn').disabled = spinning || sealed || !hasAction || playerIdx > 1;
-        document.getElementById('sealBtn').disabled = sealed || !(locked[0] && locked[1]);
+        const doneBoth = Boolean(locked[0] && locked[1]);
+        const key = playerIdx === 0 ? 'p1' : 'p2';
+        document.getElementById('playerPill').textContent = doneBoth ? 'Clos' : nameOf(key);
+        document.getElementById('spinPill').textContent = doneBoth
+          ? 'Tirages achevés'
+          : `Tirage ${Math.min(spin + 1, MAX_SPINS)} / ${MAX_SPINS}`;
+
+        const canSpin = !spinning && !sealed && !doneBoth && spin < MAX_SPINS;
+        const canBank = !spinning && !sealed && !doneBoth && (Boolean(currentAction) || spin >= MAX_SPINS);
+
+        const spinBtn = document.getElementById('spinBtn');
+        spinBtn.disabled = !canSpin;
+        spinBtn.textContent = spin === 0 ? 'Lancer les cylindres' : 'Laisser le destin décider';
+
+        const bankBtn = document.getElementById('bankBtn');
+        bankBtn.disabled = !canBank;
+        bankBtn.textContent = currentAction ? 'Conserver' : 'Passer la main';
+
+        document.getElementById('sealBtn').disabled = sealed || !doneBoth;
       }
 
-      document.getElementById('spinBtn').addEventListener('click', () => {
-        if (spinning || sealed || playerIdx > 1 || spin >= 3) return;
-        spinning = true; syncHud();
-        const chosen = REEL_SETS.map(set => set[Math.floor(Math.random() * set.length)]);
-        renderReels(chosen);
-        const actor = nameOf(playerIdx === 0 ? 'p1' : 'p2');
-        const target = nameOf(playerIdx === 0 ? 'p2' : 'p1');
-        const phrase = `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}`;
-        const bias = playerIdx === 0 ? 0.12 : -0.1;
-        const ok = Math.random() < Math.max(0.1, Math.min(1, CHANCES[spin] + bias));
-        spin++; spinning = false;
-        if (ok) {
-          hasAction = phrase;
-          document.getElementById('resultMain').textContent = spin < 3
-            ? `${phrase}. Conserver ou laisser le destin offrir une autre action ?`
-            : `${phrase}.`;
-        } else {
-          document.getElementById('resultMain').textContent = spin < 3
-            ? 'Le destin se dérobe. Laisser le destin tenter une autre action.'
-            : 'Le destin se dérobe sur ce dernier jet.';
-        }
+      function spinOnce() {
+        if (spinning || sealed || playerIdx > 1 || spin >= MAX_SPINS) return;
+        spinning = true;
+        currentAction = null;
+        document.getElementById('resultPrompt').textContent = '';
+        document.getElementById('resultMain').textContent = 'Les cylindres tournent…';
         syncHud();
-      });
+
+        const key = playerIdx === 0 ? 'p1' : 'p2';
+        const sets = REELS[key];
+        const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
+        const chosen = [0, 1, 2].map(i => pick(sets[i]));
+
+        // Lancement simultané des 3 cylindres avec roulement
+        const timers = [0, 1, 2].map(i => {
+          reels[i].classList.remove('locked');
+          reels[i].classList.add('spinning');
+          return setInterval(() => renderReel(i, pick(sets[i])), 70);
+        });
+
+        // Arrêt séquentiel : cylindre 1 -> 2 -> 3
+        const stopDelays = [550, 950, 1350];
+        stopDelays.forEach((delay, i) => {
+          setTimeout(() => {
+            clearInterval(timers[i]);
+            renderReel(i, chosen[i]);
+            reels[i].classList.remove('spinning');
+            reels[i].classList.add('locked');
+          }, delay);
+        });
+
+        setTimeout(() => {
+          const actor = nameOf(key);
+          const target = nameOf(playerIdx === 0 ? 'p2' : 'p1');
+          const chance = Math.max(0.12, Math.min(1, BASE_CHANCES[spin] + BIAS[playerIdx]));
+          const success = Math.random() < chance;
+
+          spin++;
+          spinning = false;
+
+          if (success) {
+            const phrase = playerIdx === 0
+              ? `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}.`
+              : `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}, en quémandant son bon plaisir.`;
+            currentAction = phrase;
+            document.getElementById('resultMain').textContent = phrase;
+            document.getElementById('resultPrompt').textContent = spin < MAX_SPINS
+              ? 'Souhaitez-vous conserver cette sentence ou laisser le destin en offrir une autre ?'
+              : 'Dernier tirage atteint : il convient désormais de conserver cette sentence.';
+          } else {
+            document.getElementById('resultMain').textContent = 'La roue grince et se dérobe : nulle faveur ne vous est accordée sur ce tour.';
+            document.getElementById('resultPrompt').textContent = spin < MAX_SPINS
+              ? 'Vous pouvez laisser le destin tenter un nouveau tirage.'
+              : 'Les trois tirages sont épuisés : passez la main.';
+          }
+
+          syncHud();
+        }, 1450);
+      }
+
+      document.getElementById('spinBtn').addEventListener('click', spinOnce);
 
       document.getElementById('bankBtn').addEventListener('click', () => {
-        if (!hasAction || playerIdx > 1) return;
-        locked[playerIdx] = hasAction;
-        hasAction = false;
-        document.getElementById('resultHistory').innerHTML = locked.filter(Boolean).map(x => `<div>${x}</div>`).join('');
-        playerIdx++; spin = 0;
-        document.getElementById('resultMain').textContent = playerIdx <= 1 ? `Au tour de ${nameOf('p2')}.` : 'Les deux parts sont arrêtées.';
+        if (spinning || sealed || playerIdx > 1) return;
+        const key = playerIdx === 0 ? 'p1' : 'p2';
+        locked[playerIdx] = currentAction || `${nameOf(key)} : le destin s’est dérobé.`;
+        currentAction = null;
+
+        document.getElementById('resultHistory').innerHTML = locked
+          .filter(Boolean)
+          .map(line => `<div>${line}</div>`)
+          .join('');
+
+        playerIdx++;
+        spin = 0;
+        document.getElementById('resultPrompt').textContent = '';
+
+        if (playerIdx === 1) {
+          document.getElementById('resultMain').textContent = `C’est désormais au tour de ${nameOf('p2')} de défier les cylindres.`;
+          [0, 1, 2].forEach(i => {
+            document.getElementById(`reel${i}`).classList.remove('locked');
+            renderReel(i, REELS.p2[i][0]);
+          });
+        } else {
+          document.getElementById('resultMain').textContent = 'Les deux parts sont arrêtées. Vous pouvez poser le sceau de cire.';
+        }
+
         syncHud();
       });
 
       document.getElementById('sealBtn').addEventListener('click', () => {
         if (sealed || !(locked[0] && locked[1])) return;
         sealed = true;
-        const btn = document.getElementById('sealBtn'); btn.disabled = true; btn.textContent = 'Sceau posé';
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
         const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Sceau de cire posé sur la corniche III.'; banner.classList.add('visible');
-        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'greed', doorNum: 'III', finality: { type: 'clause', summary: locked.join(' · ') } }, '*'); } catch (_) {}
+        banner.textContent = 'Sceau de cire posé sur la corniche III.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'greed',
+            doorNum: 'III',
+            finality: { type: 'clause', summary: locked.join(' · ') }
+          }, '*');
+        } catch (_) {}
+
+        syncHud();
       });
 
-      window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) { pact = e.data.pact; syncHud(); } });
-      renderReels(REEL_SETS.map(s => s[0])); syncHud();
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          syncHud();
+        }
+      });
+
+      [0, 1, 2].forEach(i => renderReel(i, REELS.p1[i][0]));
+      syncHud();
     });
   </script>
 </body>
