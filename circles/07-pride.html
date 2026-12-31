@@ -6,26 +6,202 @@
   <title>VII · Orgueil — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
-    :root { --obsidian: #070404; --leather: #140909; --crimson: #8f1626; --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84; --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); background: radial-gradient(circle at 50% 22%, rgba(201,30,55,0.36) 0%, transparent 54%), linear-gradient(180deg, var(--obsidian), var(--leather)); }
-    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 14px 48px; }
-    .sheet { padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227,168,114,0.46); background: rgba(10,5,6,0.96); text-align: center; }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
-    h1 { margin: 6px 0 14px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem,4.5vw,2.05rem); }
-    .reversal-banner { padding: 15px 18px; border-radius: 12px; border: 1px solid rgba(227,168,114,0.62); background: rgba(143,22,38,0.34); margin-bottom: 14px; font-size: 18px; line-height: 1.45; }
-    .scale-stage { height: 300px; border-radius: 16px; border: 1.5px solid rgba(227,168,114,0.58); background: #060304; overflow: hidden; cursor: pointer; }
+    :root {
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --magma: #c91e37;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(201, 30, 55, 0.36) 0%, transparent 54%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .sheet {
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.46);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.3), transparent 58%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.92),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.36);
+      text-align: center;
+    }
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    h1 {
+      margin: 6px 0 14px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 24px rgba(201, 30, 55, 0.65);
+    }
+
+    .reversal-banner {
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.62);
+      background: linear-gradient(135deg, rgba(143, 22, 38, 0.36), rgba(20, 8, 9, 0.96));
+      margin-bottom: 14px;
+      font-size: 18px;
+      line-height: 1.48;
+      color: var(--bone);
+      animation: fadeDown 0.55s ease;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scale-stage {
+      position: relative;
+      height: 310px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(227, 168, 114, 0.58);
+      background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.28), #060304 82%);
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+      cursor: pointer;
+    }
     canvas { display: block; width: 100%; height: 100%; }
-    .sins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 16px 0 14px; }
-    .sin-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.35); background: rgba(14,7,8,0.94); color: var(--bone); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
-    .sin-btn.selected { border-color: var(--bone); background: linear-gradient(135deg, var(--crimson), #4a0d16); }
-    .orders-box { text-align: left; padding: 15px 16px; border-radius: 12px; border: 1px solid rgba(227,168,114,0.32); background: rgba(6,3,4,0.88); margin-bottom: 14px; display: grid; gap: 8px; font-size: 17px; }
-    .seal-banner { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.62); background: rgba(143,22,38,0.25); font-style: italic; display: none; }
+
+    .sins-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 9px;
+      margin: 16px 0 14px;
+    }
+
+    .sin-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.35);
+      background: rgba(14, 7, 8, 0.94);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .sin-btn.selected {
+      border-color: var(--bone);
+      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
+      box-shadow: 0 6px 20px rgba(143, 22, 38, 0.42);
+    }
+
+    .sin-btn:disabled { opacity: 0.42; cursor: default; }
+
+    .orders-box {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.34);
+      background: rgba(6, 3, 4, 0.88);
+      margin-bottom: 14px;
+      font-size: 18px;
+      line-height: 1.54;
+      color: var(--bone);
+      min-height: 86px;
+    }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.62);
+      background: rgba(143, 22, 38, 0.25);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
     .seal-banner.visible { display: block; }
-    .btn-seal { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light); background: linear-gradient(135deg, #7d1020, #2c080e); color: var(--bone); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; }
+
+    .btn-seal {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #7d1020 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(143, 22, 38, 0.52);
+    }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+
     .hidden { display: none; }
   </style>
 </head>
@@ -34,90 +210,288 @@
     <section class="sheet">
       <div class="kicker">Corniche VII</div>
       <h1>Orgueil</h1>
+
       <div id="reversalBanner" class="reversal-banner hidden"></div>
-      <div class="scale-stage" id="scaleStage"><canvas id="scaleCanvas"></canvas></div>
+
+      <div class="scale-stage" id="scaleStage">
+        <canvas id="scaleCanvas"></canvas>
+      </div>
+
       <div id="ritesWrap" class="hidden">
         <div id="sinsGrid" class="sins-grid"></div>
-        <div id="ordersBox" class="orders-box">Sélectionne deux des six péchés précédents pour révéler les ordres.</div>
+        <div id="ordersBox" class="orders-box">
+          <span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés afin d’arrêter la sentence suprême.</span>
+        </div>
         <div id="sealBanner" class="seal-banner"></div>
         <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le dernier cercle</button>
       </div>
     </section>
   </main>
+
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const SINS = [
-        { id: 'lust', label: 'I · Luxure', order: 'Défaire l’ultime parure devant l’ancienne dominée et demeurer à genoux.' },
-        { id: 'gluttony', label: 'II · Gourmandise', order: 'Présenter la nuque et le poignet au marquage sans esquisser de recul.' },
-        { id: 'greed', label: 'III · Avarice', order: 'Remettre la clef des entraves et accepter le lien serré à double tour.' },
-        { id: 'sloth', label: 'IV · Paresse', order: 'Rester immobile sous le talon posé jusqu’à l’ordre de relèvement.' },
-        { id: 'wrath', label: 'V · Colère', order: 'Recevoir la sentence du fouet ou de la paume en silence absolu.' },
-        { id: 'envy', label: 'VI · Envie', order: 'Soutenir son regard de face pendant qu’elle dicte l’humiliation suivante.' }
+        {
+          id: 'lust',
+          label: 'I · Luxure',
+          first: (sub, dom) => `dénudé sans réserve et agenouillé entre les jambes de ${dom}, ${sub} doit lui offrir sa bouche avide et sa langue humide jusqu’à ce qu’elle gémisse sous son emprise`,
+          second: (sub, dom) => `avant de demeurer à genoux, le sexe offert et interdit d’apaisement, tant que ${dom} n’aura pas rassasié son propre désir`
+        },
+        {
+          id: 'gluttony',
+          label: 'II · Gourmandise',
+          first: (sub, dom) => `le cou et la poitrine livrés sans défense, ${sub} doit subir les morsures lentes, les griffures d’ongles et les traces de fard carmin que ${dom} imprime sur sa chair`,
+          second: (sub, dom) => `tout en baisant avec ferveur la peau, les pieds et les talons de ${dom} comme un serviteur affamé`
+        },
+        {
+          id: 'greed',
+          label: 'III · Avarice',
+          first: (sub, dom) => `les poignets entravés derrière les reins et le collier de cuir serré autour de la gorge, ${sub} doit remettre la clef de ses liens à ${dom} et se laisser conduire à sa guise`,
+          second: (sub, dom) => `en acceptant que ${dom} serre la laisse d’un cran supplémentaire à chaque soupir qui lui échappe`
+        },
+        {
+          id: 'sloth',
+          label: 'IV · Paresse',
+          first: (sub, dom) => `prosterné à quatre pattes dans une immobilité absolue, ${sub} doit supporter le poids du talon de ${dom} posé sur sa nuque puis sur le creux de ses reins`,
+          second: (sub, dom) => `sans jamais oser relever le front ni rompre le silence avant que ${dom} ne lui accorde grâce`
+        },
+        {
+          id: 'wrath',
+          label: 'V · Colère',
+          first: (sub, dom) => `courbé et offert sans un recul, ${sub} doit encaisser les claques sèches et les coups de cuir que ${dom} lui assène sur les fesses et les cuisses`,
+          second: (sub, dom) => `en remerciant ${dom} à voix basse après chaque morsure du fouet ou de la paume`
+        },
+        {
+          id: 'envy',
+          label: 'VI · Envie',
+          first: (sub, dom) => `les yeux rivés au regard souverain de ${dom}, ${sub} doit répéter mot pour mot l’aveu de sa servitude tandis qu’elle le caresse et le tourmente sans lui permettre de jouir`,
+          second: (sub, dom) => `en soutenant son regard impérieux jusqu’à l’instant exact où ${dom} daignera clore le châtiment`
+        }
       ];
-      let pact = { p1: { name: 'Joueur I', posture: 'mastery' }, p2: { name: 'Joueur II', posture: 'submission' } };
-      let tipped = false, tilt = 0, target = 0, picked = [], sealed = false;
-      const canvas = document.getElementById('scaleCanvas'), ctx = canvas.getContext('2d');
-      const roles = () => pact?.p2?.posture === 'mastery'
-        ? { former: pact.p2.name || 'Joueur II', now: pact.p1.name || 'Joueur I' }
-        : { former: pact?.p1?.name || 'Joueur I', now: pact?.p2?.name || 'Joueur II' };
+
+      let pact = {
+        p1: { name: 'Simon', posture: 'mastery' },
+        p2: { name: 'Stéphanie', posture: 'submission' }
+      };
+      let tipped = false;
+      let tilt = 0;
+      let targetTilt = 0;
+      let picked = [];
+      let sealed = false;
+
+      const canvas = document.getElementById('scaleCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const roles = () => ({
+        formerMaster: pact?.p1?.name || 'Simon',
+        nowMaster: pact?.p2?.name || 'Stéphanie'
+      });
+
+      function buildSentence() {
+        const { formerMaster, nowMaster } = roles();
+        const s1 = SINS[picked[0]];
+        const s2 = SINS[picked[1]];
+        return `Par la sentence souveraine de ${nowMaster}, ${s1.first(formerMaster, nowMaster)}, ${s2.second(formerMaster, nowMaster)}.`;
+      }
+
+      function renderSentence() {
+        const box = document.getElementById('ordersBox');
+        if (picked.length === 2) {
+          box.textContent = buildSentence();
+        } else {
+          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés afin d’arrêter la sentence suprême.</span>';
+        }
+        document.getElementById('sealBtn').disabled = sealed || picked.length !== 2;
+      }
 
       const grid = document.getElementById('sinsGrid');
       SINS.forEach((s, i) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'sin-btn'; b.textContent = s.label;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sin-btn';
+        b.textContent = s.label;
         b.addEventListener('click', () => {
           if (sealed) return;
           if (picked.includes(i)) picked = picked.filter(x => x !== i);
           else if (picked.length < 2) picked.push(i);
-          grid.querySelectorAll('.sin-btn').forEach((el, k) => el.classList.toggle('selected', picked.includes(k)));
-          const r = roles();
-          document.getElementById('ordersBox').innerHTML = picked.length === 2
-            ? picked.map(k => `<div><strong>${r.now} → ${r.former} :</strong> ${SINS[k].order}</div>`).join('')
-            : 'Sélectionne deux des six péchés précédents pour révéler les ordres.';
-          document.getElementById('sealBtn').disabled = picked.length !== 2 || sealed;
+          grid.querySelectorAll('.sin-btn').forEach((el, k) => {
+            el.classList.toggle('selected', picked.includes(k));
+            el.disabled = sealed || (!picked.includes(k) && picked.length >= 2);
+          });
+          renderSentence();
         });
         grid.appendChild(b);
       });
 
       document.getElementById('scaleStage').addEventListener('click', () => {
-        if (tipped) return; tipped = true; target = 0.36;
-        const r = roles();
+        if (tipped) return;
+        tipped = true;
+        targetTilt = 0.36;
+
+        const { formerMaster, nowMaster } = roles();
         const banner = document.getElementById('reversalBanner');
-        banner.textContent = `L’orgueil a leurré ${r.former} : tout ce qu’il croyait tenir n’était qu’un mirage. ${r.now} prend la main et ${r.former} passe au service.`;
+        banner.textContent =
+          `Le péché d’orgueil a leurré ${formerMaster} : la souveraineté qu’il croyait tenir n’était qu’un mirage. La balance bascule, ${nowMaster} saisit les rênes et ${formerMaster} s’agenouille à son service.`;
         banner.classList.remove('hidden');
         document.getElementById('ritesWrap').classList.remove('hidden');
       });
 
       document.getElementById('sealBtn').addEventListener('click', () => {
         if (sealed || picked.length !== 2) return;
-        sealed = true; const btn = document.getElementById('sealBtn'); btn.disabled = true; btn.textContent = 'Sceau posé';
-        const banner = document.getElementById('sealBanner'); banner.textContent = 'L’orgueil est plié sous le sceau final.'; banner.classList.add('visible');
-        const summary = picked.map(k => SINS[k].order).join(' · ');
-        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'pride', doorNum: 'VII', finality: { type: 'compulsion', summary } }, '*'); } catch (_) {}
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
+        grid.querySelectorAll('.sin-btn').forEach(el => { el.disabled = true; });
+
+        const summary = buildSentence();
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'L’orgueil est plié sous le sceau final.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'pride',
+            doorNum: 'VII',
+            finality: { type: 'compulsion', summary }
+          }, '*');
+        } catch (_) {}
       });
 
-      function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(260, Math.round(r.width)); canvas.height = Math.max(220, Math.round(r.height)); }
-      function draw() {
-        tilt += (target - tilt) * 0.07;
-        const w = canvas.width, h = canvas.height, cx = w * 0.5, py = h * 0.24, by = h * 0.91, arm = Math.min(w * 0.34, 185);
+      function brassGrad(x0, y0, x1, y1) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, '#4f2918');
+        g.addColorStop(0.28, '#e3a872');
+        g.addColorStop(0.55, '#8f4c27');
+        g.addColorStop(0.84, '#f2e4ce');
+        g.addColorStop(1, '#3b1c10');
+        return g;
+      }
+
+      function resize() {
+        const r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(260, Math.round(r.width));
+        canvas.height = Math.max(220, Math.round(r.height));
+      }
+
+      function draw(now) {
+        tilt += (targetTilt - tilt) * 0.065;
+        const w = canvas.width, h = canvas.height;
+        const cx = w * 0.5, py = h * 0.24, by = h * 0.91;
+        const arm = Math.min(w * 0.34, 188);
+
         ctx.clearRect(0, 0, w, h);
-        const g = ctx.createLinearGradient(cx - arm, py, cx + arm, by);
-        g.addColorStop(0, '#4f2918'); g.addColorStop(0.35, '#e3a872'); g.addColorStop(0.7, '#8f4c27'); g.addColorStop(1, '#f2e4ce');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.moveTo(cx - 5, py); ctx.lineTo(cx - 14, by - 14); ctx.lineTo(cx + 14, by - 14); ctx.lineTo(cx + 5, py); ctx.closePath(); ctx.fill();
-        ctx.beginPath(); ctx.ellipse(cx, by - 6, 76, 13, 0, 0, Math.PI * 2); ctx.fill();
-        const lx = cx - Math.cos(tilt) * arm, ly = py + Math.sin(tilt) * arm, rx = cx + Math.cos(tilt) * arm, ry = py - Math.sin(tilt) * arm;
-        ctx.strokeStyle = g; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+
+        // Halo carmin derrière le pivot
+        const aura = ctx.createRadialGradient(cx, py, 8, cx, py, arm * 0.9);
+        aura.addColorStop(0, tipped ? 'rgba(201, 30, 55, 0.36)' : 'rgba(227, 168, 114, 0.16)');
+        aura.addColorStop(1, 'rgba(7, 4, 4, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+
+        // Colonne centrale cannelée et nœud gravé
+        ctx.fillStyle = brassGrad(cx - 28, py, cx + 28, by);
+        ctx.beginPath();
+        ctx.moveTo(cx - 5, py);
+        ctx.lineTo(cx - 14, by - 16);
+        ctx.lineTo(cx + 14, by - 16);
+        ctx.lineTo(cx + 5, py);
+        ctx.closePath();
+        ctx.fill();
+
+        // Nœud ornemental sur la colonne
+        ctx.beginPath();
+        ctx.ellipse(cx, py + (by - py) * 0.42, 16, 7, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Socle à double degré
+        ctx.beginPath();
+        ctx.ellipse(cx, by - 10, 58, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(cx, by - 3, 82, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fléau incliné et anneaux d'extrémité
+        const lx = cx - Math.cos(tilt) * arm, ly = py + Math.sin(tilt) * arm;
+        const rx = cx + Math.cos(tilt) * arm, ry = py - Math.sin(tilt) * arm;
+
+        ctx.strokeStyle = brassGrad(lx, ly, rx, ry);
+        ctx.lineWidth = 6.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(rx, ry);
+        ctx.stroke();
+
+        // Chaînes doubles et plateaux à rebord
+        const chainLen = 96;
         [[lx, ly, tipped], [rx, ry, !tipped]].forEach(([x, y, hot]) => {
-          ctx.strokeStyle = 'rgba(227,168,114,0.72)'; ctx.lineWidth = 1.5;
-          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 28, y + 96); ctx.moveTo(x, y); ctx.lineTo(x + 28, y + 96); ctx.moveTo(x, y); ctx.lineTo(x, y + 96); ctx.stroke();
-          ctx.fillStyle = hot ? '#8f1626' : '#1b080b'; ctx.strokeStyle = '#e3a872'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.ellipse(x, y + 96, 40, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e3a872';
+          ctx.beginPath();
+          ctx.arc(x, y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(x, y + 4);
+          ctx.lineTo(x - 30, y + chainLen);
+          ctx.moveTo(x, y + 4);
+          ctx.lineTo(x + 30, y + chainLen);
+          ctx.moveTo(x, y + 4);
+          ctx.lineTo(x, y + chainLen);
+          ctx.stroke();
+
+          // Coupelle inférieure
+          ctx.fillStyle = hot ? '#7d1020' : '#1b080b';
+          ctx.strokeStyle = '#e3a872';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(x, y + chainLen + 5, 34, 8, 0, 0, Math.PI);
+          ctx.fill();
+          ctx.stroke();
+
+          // Rebords supérieurs du plateau
+          ctx.fillStyle = hot ? '#a6192e' : '#2a0d12';
+          ctx.beginPath();
+          ctx.ellipse(x, y + chainLen, 42, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
         });
-        ctx.fillStyle = tipped ? '#c91e37' : '#e3a872'; ctx.beginPath(); ctx.arc(cx, py, 14, 0, Math.PI * 2); ctx.fill();
+
+        // Aiguille de fléau & médaillon central
+        const pulse = 1 + Math.sin(now * 0.004) * 0.04;
+        ctx.strokeStyle = '#f2e4ce';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, py);
+        ctx.lineTo(cx + Math.sin(tilt) * 26, py - Math.cos(tilt) * 26);
+        ctx.stroke();
+
+        ctx.fillStyle = tipped ? '#c91e37' : '#4f2918';
+        ctx.beginPath();
+        ctx.arc(cx, py, 14 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f2e4ce';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
+
         requestAnimationFrame(draw);
       }
-      window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) pact = e.data.pact; });
-      window.addEventListener('resize', resize); resize(); draw();
+
+      window.addEventListener('message', (e) => {
+        if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) {
+          pact = e.data.pact;
+          if (tipped) renderSentence();
+        }
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(draw);
     });
   </script>
 </body>
