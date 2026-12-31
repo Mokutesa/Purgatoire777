@@ -33,27 +33,28 @@
       letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass-light);
     }
     .tickets-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .scratch-grid { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 14px; max-width: 540px; margin: 0 auto 16px; }
+    @media (max-width: 540px) { .scratch-grid { grid-template-columns: 1fr; max-width: 240px; } }
     .ticket {
       position: relative; aspect-ratio: 4 / 5; border-radius: 12px; border: 1.5px solid rgba(227, 168, 114, 0.45);
       background: radial-gradient(circle at 50% 35%, rgba(143, 22, 38, 0.4), #0b0405 78%);
       overflow: hidden; touch-action: none; user-select: none; cursor: pointer;
     }
-    .ticket.picked-p1 { border-color: var(--brass-light); box-shadow: 0 0 0 2px rgba(227, 168, 114, 0.45); }
-    .ticket.picked-p2 { border-color: #d94a5e; box-shadow: 0 0 0 2px rgba(217, 74, 94, 0.5); }
-    .ticket.dimmed { opacity: 0.28; cursor: default; }
+    .ticket.selected { border-color: var(--bone); box-shadow: 0 0 0 2px rgba(227, 168, 114, 0.55); }
     .underlay { position: absolute; inset: 0; display: grid; place-items: center; background: #090304; }
-    .underlay svg { width: 54px; height: 54px; stroke: var(--brass-light); fill: none; stroke-width: 1.6; }
+    .underlay svg { width: 56px; height: 56px; stroke: var(--brass-light); fill: none; stroke-width: 1.6; }
     .ticket canvas { position: relative; z-index: 2; display: block; width: 100%; height: 100%; }
     .actions-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
     .btn-ghost {
-      padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(227, 168, 114, 0.45);
-      background: rgba(12, 6, 7, 0.9); color: var(--brass-light); font-family: var(--font-display);
-      font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+      padding: 11px 18px; border-radius: 999px; border: 1px solid rgba(227, 168, 114, 0.52);
+      background: rgba(18, 8, 9, 0.94); color: var(--brass-light); font-family: var(--font-display);
+      font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
     }
+    .btn-ghost:disabled { opacity: 0.35; cursor: default; }
     .result-box {
       text-align: left; padding: 14px 16px; border-radius: 12px; margin-bottom: 14px;
       border: 1px solid rgba(227, 168, 114, 0.32); background: rgba(6, 3, 4, 0.88);
-      font-size: 17px; line-height: 1.48; display: grid; gap: 8px;
+      font-size: 17px; line-height: 1.5; display: grid; gap: 8px;
     }
     .seal-banner {
       margin-bottom: 12px; padding: 10px 14px; border-radius: 10px;
@@ -68,6 +69,7 @@
       letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer;
     }
     .btn-seal:disabled { opacity: 0.38; cursor: default; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
@@ -76,15 +78,27 @@
       <div class="kicker">Corniche I</div>
       <h1>Luxure</h1>
       <div class="hud">
-        <span class="pill" id="phasePill">Sélection · Joueur I (0 / 3)</span>
-        <span class="pill" id="scratchPill">Sceaux brisés : 0 / 6</span>
+        <span class="pill" id="stagePill">Choix · Joueur I</span>
+        <span class="pill" id="countPill">0 / 3</span>
       </div>
-      <div id="ticketsGrid" class="tickets-grid"></div>
-      <div class="actions-row">
-        <button id="reshuffleBtn" class="btn-ghost" type="button">Nouveau tirage</button>
+
+      <div id="pickStage">
+        <div id="ticketsGrid" class="tickets-grid"></div>
+        <div class="actions-row">
+          <button id="reshuffleBtn" class="btn-ghost" type="button">Nouveau tirage</button>
+          <button id="lockPickBtn" class="btn-ghost" type="button" disabled>Accepter son destin</button>
+        </div>
       </div>
+
+      <div id="scratchStage" class="hidden">
+        <div id="scratchGrid" class="scratch-grid"></div>
+        <div class="actions-row">
+          <button id="nextPlayerBtn" class="btn-ghost hidden" type="button">Passer au joueur suivant</button>
+        </div>
+      </div>
+
       <section class="result-box" id="resultBox">
-        <div style="font-style:italic;color:var(--ash);">Chaque âme choisit trois plis, puis brise uniquement ses trois sceaux.</div>
+        <div style="font-style:italic;color:var(--ash);">En attente des plis scellés.</div>
       </section>
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
@@ -92,13 +106,22 @@
   </main>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const TRUTH_POOL = [
-        'le harnais de cuir noir', 'les bas porte-jarretelles', 'le collier à boucle',
-        'la dentelle carmin', 'les gants longs vernis', 'le lacet dorsal',
-        'le body ajouré', 'la ceinture de hanches', 'le ruban de soie',
-        'les manchettes rivetées', 'la jupe fendue', 'le ras-de-cou de velours',
+      // Scénario fixe : Joueur 1 (homme dominant), Joueur 2 (femme dominée)
+      const POOL_P1 = [
+        'le harnais de cuir noir', 'le collier à boucle', 'les gants longs vernis',
+        'le lacet dorsal', 'la ceinture de hanches', 'le ruban de soie',
+        'les manchettes rivetées', 'la cape d’ombre', 'l’anneau de cheville',
+        'la cravate de satin noir', 'la montre à gousset', 'le plastron ajouré',
+        'le bracelet de cuivre', 'la chemise déboutonnée', 'le lacet de poignet',
+        'le masque de cuir', 'la sangle d’épaule', 'le cordon carmin'
+      ];
+      const POOL_P2 = [
+        'les bas porte-jarretelles', 'la dentelle carmin', 'les gants longs vernis',
+        'le body ajouré', 'la jupe fendue', 'le ras-de-cou de velours',
         'les jarretières croisées', 'les parures dorées', 'le corset lacé',
-        'la résille sombre', 'la cape d’ombre', 'l’anneau de cheville'
+        'la résille sombre', 'le collier à boucle', 'le ruban de soie',
+        'les manchettes rivetées', 'la cape d’ombre', 'l’anneau de cheville',
+        'la nuisette de soie', 'le lacet dorsal', 'le masque de dentelle'
       ];
       const SIGILS = [
         '<path d="M18 18 46 46M46 18 18 46"/><circle cx="32" cy="32" r="7"/>',
@@ -107,10 +130,11 @@
       ];
 
       let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
-      let deck = [];
+      let decks = { p1: [], p2: [] };
       let picks = { p1: [], p2: [] };
-      let scratched = new Set();
-      let phase = 'pick1'; // pick1 | pick2 | scratch | done
+      let scratched = { p1: new Set(), p2: new Set() };
+      let mode = 'pick'; // 'pick' | 'scratch'
+      let turn = 'p1';   // 'p1' | 'p2'
       let sealed = false;
 
       const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
@@ -123,140 +147,142 @@
         return a;
       };
 
-      function ownerOf(idx) {
-        if (picks.p1.includes(idx)) return 'p1';
-        if (picks.p2.includes(idx)) return 'p2';
-        return null;
-      }
-
-      function paintCover(canvas, idx, owner) {
+      function paintCover(canvas, idx) {
         const r = canvas.getBoundingClientRect();
         const w = Math.max(80, Math.round(r.width)), h = Math.max(100, Math.round(r.height));
         canvas.width = w; canvas.height = h;
         const ctx = canvas.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, w, h);
-        g.addColorStop(0, owner === 'p2' ? '#5a1622' : '#3b1218');
-        g.addColorStop(0.5, '#6e2a1e');
-        g.addColorStop(1, '#20080c');
-        ctx.fillStyle = g;
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#f2e4ce';
-        ctx.font = '600 12px "Cinzel", serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(owner ? (owner === 'p1' ? 'I' : 'II') : String(idx + 1).padStart(2, '0'), w * 0.5, h * 0.5);
+        g.addColorStop(0, '#3b1218'); g.addColorStop(0.5, '#6e2a1e'); g.addColorStop(1, '#20080c');
+        ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#f2e4ce'; ctx.font = '600 12px "Cinzel", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(String(idx + 1).padStart(2, '0'), w * 0.5, h * 0.5);
       }
 
       function renderResult() {
         const box = document.getElementById('resultBox');
         const lines = [];
-        ['p1', 'p2'].forEach(k => {
-          const doneForOwner = picks[k].filter(i => scratched.has(i));
-          if (!doneForOwner.length) return;
-          const items = doneForOwner.map(i => deck[i]).join(', ');
-          if (k === 'p1') {
-            lines.push(`<div>${nameOf('p1')} ordonne à ${nameOf('p2')} de se défaire de ${items} afin que sa nudité s’offre sans détour.</div>`);
-          } else {
-            lines.push(`<div>${nameOf('p2')} exige de ${nameOf('p1')} qu’il délaisse ${items} sous le regard de la chambre.</div>`);
-          }
-        });
-        box.innerHTML = lines.length ? lines.join('') : '<div style="font-style:italic;color:var(--ash);">Chaque âme choisit trois plis, puis brise uniquement ses trois sceaux.</div>';
+        if (scratched.p1.size === 3) {
+          const items = picks.p1.map(i => decks.p1[i]).join(', ');
+          lines.push(`<div>${nameOf('p1')} accepte de délaisser ${items} afin que sa présence s’impose sans réserve.</div>`);
+        }
+        if (scratched.p2.size === 3) {
+          const items = picks.p2.map(i => decks.p2[i]).join(', ');
+          lines.push(`<div>${nameOf('p2')} se défait de ${items} sous le regard souverain de ${nameOf('p1')}.</div>`);
+        }
+        box.innerHTML = lines.length ? lines.join('') : '<div style="font-style:italic;color:var(--ash);">En attente des plis scellés.</div>';
       }
 
       function syncHud() {
-        const phasePill = document.getElementById('phasePill');
-        if (phase === 'pick1') phasePill.textContent = `Choix · ${nameOf('p1')} (${picks.p1.length} / 3)`;
-        else if (phase === 'pick2') phasePill.textContent = `Choix · ${nameOf('p2')} (${picks.p2.length} / 3)`;
-        else phasePill.textContent = 'Grattage des six plis choisis';
-        document.getElementById('scratchPill').textContent = `Sceaux brisés : ${scratched.size} / 6`;
-        document.getElementById('sealBtn').disabled = sealed || scratched.size < 6;
+        const who = nameOf(turn);
+        if (mode === 'pick') {
+          document.getElementById('stagePill').textContent = `Choix · ${who}`;
+          document.getElementById('countPill').textContent = `${picks[turn].length} / 3`;
+          document.getElementById('lockPickBtn').disabled = picks[turn].length !== 3;
+        } else {
+          document.getElementById('stagePill').textContent = `Sceaux · ${who}`;
+          document.getElementById('countPill').textContent = `${scratched[turn].size} / 3`;
+        }
+        const bothDone = scratched.p1.size === 3 && scratched.p2.size === 3;
+        document.getElementById('nextPlayerBtn').classList.toggle('hidden', !(turn === 'p1' && scratched.p1.size === 3));
+        document.getElementById('sealBtn').disabled = sealed || !bothDone;
       }
 
-      function buildDeck() {
-        deck = shuffle(TRUTH_POOL).slice(0, 18);
-        picks = { p1: [], p2: [] };
-        scratched.clear();
-        phase = 'pick1';
-        sealed = false;
-        document.getElementById('sealBanner').classList.remove('visible');
-        document.getElementById('sealBtn').textContent = 'Poser le sceau de cire';
-
+      function renderPickGrid() {
+        document.getElementById('pickStage').classList.remove('hidden');
+        document.getElementById('scratchStage').classList.add('hidden');
         const grid = document.getElementById('ticketsGrid');
         grid.innerHTML = '';
-
-        deck.forEach((_, idx) => {
+        decks[turn].forEach((_, idx) => {
           const card = document.createElement('div');
-          card.className = 'ticket';
+          card.className = `ticket ${picks[turn].includes(idx) ? 'selected' : ''}`;
           card.innerHTML = `<div class="underlay"><svg viewBox="0 0 64 64">${SIGILS[idx % SIGILS.length]}</svg></div>`;
           const canvas = document.createElement('canvas');
           card.appendChild(canvas);
           grid.appendChild(card);
-
-          requestAnimationFrame(() => paintCover(canvas, idx, null));
-
+          requestAnimationFrame(() => paintCover(canvas, idx));
           card.addEventListener('click', () => {
-            if (phase === 'pick1' && !ownerOf(idx) && picks.p1.length < 3) {
-              picks.p1.push(idx);
-              if (picks.p1.length === 3) phase = 'pick2';
-              refreshCards();
-            } else if (phase === 'pick2' && !ownerOf(idx) && picks.p2.length < 3) {
-              picks.p2.push(idx);
-              if (picks.p2.length === 3) phase = 'scratch';
-              refreshCards();
-            }
+            if (picks[turn].includes(idx)) picks[turn] = picks[turn].filter(x => x !== idx);
+            else if (picks[turn].length < 3) picks[turn].push(idx);
+            renderPickGrid();
+            syncHud();
           });
+        });
+        syncHud();
+      }
+
+      function renderScratchGrid() {
+        document.getElementById('pickStage').classList.add('hidden');
+        document.getElementById('scratchStage').classList.remove('hidden');
+        const grid = document.getElementById('scratchGrid');
+        grid.innerHTML = '';
+        picks[turn].forEach((deckIdx, slot) => {
+          const card = document.createElement('div');
+          card.className = 'ticket';
+          card.innerHTML = `<div class="underlay"><svg viewBox="0 0 64 64">${SIGILS[deckIdx % SIGILS.length]}</svg></div>`;
+          const canvas = document.createElement('canvas');
+          card.appendChild(canvas);
+          grid.appendChild(card);
+          requestAnimationFrame(() => paintCover(canvas, slot));
 
           let down = false;
           const scratch = (cx, cy) => {
-            if (phase !== 'scratch' || sealed || scratched.has(idx) || !ownerOf(idx)) return;
+            if (sealed || scratched[turn].has(deckIdx)) return;
             const r = canvas.getBoundingClientRect();
             const x = (cx - r.left) * (canvas.width / Math.max(1, r.width));
             const y = (cy - r.top) * (canvas.height / Math.max(1, r.height));
             const ctx = canvas.getContext('2d');
             ctx.globalCompositeOperation = 'destination-out';
-            ctx.beginPath(); ctx.arc(x, y, Math.max(14, canvas.width * 0.17), 0, Math.PI * 2); ctx.fill();
+            ctx.beginPath(); ctx.arc(x, y, Math.max(16, canvas.width * 0.18), 0, Math.PI * 2); ctx.fill();
             ctx.globalCompositeOperation = 'source-over';
             const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
             let clear = 0, total = 0;
             for (let i = 3; i < data.length; i += 16) { total++; if (data[i] < 40) clear++; }
-            if (clear / Math.max(1, total) > 0.38) {
-              scratched.add(idx);
+            if (clear / Math.max(1, total) > 0.36) {
+              scratched[turn].add(deckIdx);
               canvas.style.opacity = '0';
               canvas.style.pointerEvents = 'none';
               renderResult();
               syncHud();
             }
           };
-          canvas.addEventListener('pointerdown', e => { if (phase !== 'scratch') return; e.preventDefault(); down = true; scratch(e.clientX, e.clientY); });
+          canvas.addEventListener('pointerdown', e => { e.preventDefault(); down = true; scratch(e.clientX, e.clientY); });
           canvas.addEventListener('pointermove', e => { if (down) scratch(e.clientX, e.clientY); });
           window.addEventListener('pointerup', () => { down = false; });
-        });
-
-        refreshCards();
-      }
-
-      function refreshCards() {
-        const cards = document.querySelectorAll('.ticket');
-        cards.forEach((card, idx) => {
-          const owner = ownerOf(idx);
-          card.classList.toggle('picked-p1', owner === 'p1');
-          card.classList.toggle('picked-p2', owner === 'p2');
-          card.classList.toggle('dimmed', phase === 'scratch' && !owner);
-          const canvas = card.querySelector('canvas');
-          if (canvas && !scratched.has(idx)) paintCover(canvas, idx, owner);
         });
         syncHud();
       }
 
-      document.getElementById('reshuffleBtn').addEventListener('click', buildDeck);
+      function initGame() {
+        decks.p1 = shuffle(POOL_P1).slice(0, 18);
+        decks.p2 = shuffle(POOL_P2).slice(0, 18);
+        picks = { p1: [], p2: [] };
+        scratched = { p1: new Set(), p2: new Set() };
+        mode = 'pick'; turn = 'p1'; sealed = false;
+        document.getElementById('sealBanner').classList.remove('visible');
+        document.getElementById('sealBtn').textContent = 'Poser le sceau de cire';
+        renderResult();
+        renderPickGrid();
+      }
+
+      document.getElementById('reshuffleBtn').addEventListener('click', initGame);
+      document.getElementById('lockPickBtn').addEventListener('click', () => {
+        if (picks[turn].length !== 3) return;
+        mode = 'scratch';
+        renderScratchGrid();
+      });
+      document.getElementById('nextPlayerBtn').addEventListener('click', () => {
+        turn = 'p2';
+        mode = 'pick';
+        renderPickGrid();
+      });
       document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || scratched.size < 6) return;
+        if (sealed || scratched.p1.size < 3 || scratched.p2.size < 3) return;
         sealed = true;
-        const btn = document.getElementById('sealBtn');
-        btn.disabled = true; btn.textContent = 'Sceau posé';
+        const btn = document.getElementById('sealBtn'); btn.disabled = true; btn.textContent = 'Sceau posé';
         const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Sceau de cire posé sur la corniche I.';
-        banner.classList.add('visible');
+        banner.textContent = 'Sceau de cire posé sur la corniche I.'; banner.classList.add('visible');
         const summary = document.getElementById('resultBox').innerText.replace(/\n+/g, ' · ');
         try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'lust', doorNum: 'I', finality: { type: 'wardrobe', summary } }, '*'); } catch (_) {}
       });
@@ -265,7 +291,7 @@
         if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) { pact = e.data.pact; syncHud(); renderResult(); }
       });
 
-      buildDeck();
+      initGame();
     });
   </script>
 </body>
