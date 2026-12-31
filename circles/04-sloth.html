@@ -288,7 +288,7 @@
       </div>
 
       <div class="result-box" id="resultBox">
-        <div style="font-style:italic;color:var(--ash);">Choisis les deux plis puis lance la dérive.</div>
+        <div style="font-style:italic;color:var(--ash);">Choisis un pli pour chaque âme, puis lance la dérive.</div>
       </div>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -296,211 +296,220 @@
   </main>
 
   <script>
-    const DURATION_MS = 120000;
+    window.addEventListener('DOMContentLoaded', () => {
+      const DURATION_MS = 120000;
 
-    const OPTIONS = [
-      { id: 'cadence', label: 'Remet la cadence à l’autre',           summary: 'cadence remise' },
-      { id: 'eyes',    label: 'Garde les yeux clos sans réplique',     summary: 'yeux clos' },
-      { id: 'hands',   label: 'Laisse l’autre poser le prochain geste', summary: 'conduite cédée' }
-    ];
+      const OPTIONS = [
+        { id: 'cadence', label: 'Remet la cadence à l’autre',           summary: 'cadence remise' },
+        { id: 'eyes',    label: 'Garde les yeux clos sans réplique',     summary: 'yeux clos' },
+        { id: 'hands',   label: 'Laisse l’autre poser le prochain geste', summary: 'conduite cédée' }
+      ];
 
-    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-    let picked = { p1: null, p2: null };
-    let running = false;
-    let sealed = false;
-    let endTime = 0;
-    let progress = 0;
-    let intervalId = null;
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+      let picked = { p1: null, p2: null };
+      let running = false;
+      let sealed = false;
+      let endTime = 0;
+      let progress = 0;
+      let intervalId = null;
 
-    const canvas = document.getElementById('driftCanvas');
-    const ctx = canvas.getContext('2d');
+      const canvas = document.getElementById('driftCanvas');
+      const ctx = canvas.getContext('2d');
+      const launchBtn = document.getElementById('launchBtn');
+      const skipBtn = document.getElementById('skipBtn');
 
-    function nameOf(k) {
-      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
-    }
+      function nameOf(k) {
+        return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
+      }
 
-    function formatClock(remainingMs) {
-      const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
-      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
+      function formatClock(remainingMs) {
+        const totalSec = Math.max(0, Math.ceil(remainingMs / 1000));
+        const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
+        const s = String(totalSec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
 
-    function renderChoices() {
-      document.getElementById('head1').textContent = `Pli I · ${nameOf('p1')}`;
-      document.getElementById('head2').textContent = `Pli II · ${nameOf('p2')}`;
+      function syncControls(remainingMs = DURATION_MS) {
+        const ready = picked.p1 !== null && picked.p2 !== null;
+        document.getElementById('timerPill').textContent = sealed ? '00:00' : formatClock(remainingMs);
+        document.getElementById('driftPill').textContent = `Dérive : ${Math.round(progress * 100)} %`;
+        document.getElementById('driftBarFill').style.width = `${Math.round(progress * 100)}%`;
+        document.getElementById('statePill').textContent = sealed ? 'Sceau posé' : (running ? 'En dérive' : 'En attente');
+        launchBtn.disabled = !ready || running || sealed;
+        skipBtn.disabled = !running || sealed;
+      }
 
-      [['p1', 'choices1'], ['p2', 'choices2']].forEach(([key, id]) => {
-        const box = document.getElementById(id);
-        box.innerHTML = '';
-        OPTIONS.forEach((opt, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `choice-btn ${picked[key] === idx ? 'selected' : ''}`;
-          btn.textContent = opt.label;
-          btn.disabled = running || sealed;
-          btn.addEventListener('click', () => {
-            picked[key] = idx;
-            renderChoices();
-            syncControls();
+      function renderChoices() {
+        document.getElementById('head1').textContent = `Pli I · ${nameOf('p1')}`;
+        document.getElementById('head2').textContent = `Pli II · ${nameOf('p2')}`;
+
+        [['p1', 'choices1'], ['p2', 'choices2']].forEach(([key, id]) => {
+          const box = document.getElementById(id);
+          box.innerHTML = '';
+          OPTIONS.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `choice-btn ${picked[key] === idx ? 'selected' : ''}`;
+            btn.textContent = opt.label;
+            btn.disabled = running || sealed;
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              if (running || sealed) return;
+              picked[key] = idx;
+              renderChoices();
+              syncControls(running ? Math.max(0, endTime - Date.now()) : DURATION_MS);
+            });
+            box.appendChild(btn);
           });
-          box.appendChild(btn);
         });
-      });
-    }
+      }
 
-    function syncControls(remainingMs = DURATION_MS) {
-      const ready = picked.p1 !== null && picked.p2 !== null;
-      document.getElementById('timerPill').textContent = sealed ? '00:00' : formatClock(remainingMs);
-      document.getElementById('driftPill').textContent = `Dérive : ${Math.round(progress * 100)} %`;
-      document.getElementById('driftBarFill').style.width = `${Math.round(progress * 100)}%`;
-      document.getElementById('statePill').textContent = sealed ? 'Sceau posé' : (running ? 'En dérive' : 'En attente');
-      document.getElementById('launchBtn').disabled = !ready || running || sealed;
-      document.getElementById('skipBtn').disabled = !running || sealed;
-    }
+      function resizeCanvas() {
+        const r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(260, Math.round(r.width));
+        canvas.height = Math.max(150, Math.round(r.height));
+      }
 
-    function resizeCanvas() {
-      const r = canvas.getBoundingClientRect();
-      canvas.width = Math.max(260, Math.round(r.width));
-      canvas.height = Math.max(150, Math.round(r.height));
-    }
+      function drawDrift(now) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
 
-    function drawDrift(now) {
-      const w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+        const cx = w * 0.5, cy = h * 0.52;
+        const t = now * 0.0011;
 
-      const cx = w * 0.5, cy = h * 0.52;
-      const t = now * 0.0011;
+        for (let i = 0; i < 4; i++) {
+          const rad = 20 + i * 18 + Math.sin(t + i) * 2.5;
+          ctx.strokeStyle = i === 3 ? 'rgba(227, 168, 114, 0.45)' : 'rgba(143, 22, 38, 0.36)';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rad * 2.1, rad * 0.72, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
 
-      for (let i = 0; i < 4; i++) {
-        const rad = 20 + i * 18 + Math.sin(t + i) * 2.5;
-        ctx.strokeStyle = i === 3 ? 'rgba(227, 168, 114, 0.45)' : 'rgba(143, 22, 38, 0.36)';
-        ctx.lineWidth = 1.4;
+        const swing = Math.sin(progress * Math.PI * 6) * (1 - progress * 0.45);
+        const anchorX = 36 + (w - 72) * progress;
+        const bobX = cx + swing * (w * 0.34);
+        const bobY = cy + Math.cos(t * 1.4) * 14;
+
+        ctx.strokeStyle = 'rgba(227, 168, 114, 0.32)';
         ctx.beginPath();
-        ctx.ellipse(cx, cy, rad * 2.1, rad * 0.72, 0, 0, Math.PI * 2);
+        ctx.moveTo(36, cy);
+        ctx.lineTo(w - 36, cy);
         ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(242, 228, 206, 0.45)';
+        ctx.beginPath();
+        ctx.moveTo(anchorX, cy);
+        ctx.lineTo(bobX, bobY);
+        ctx.stroke();
+
+        ctx.fillStyle = '#8f1626';
+        ctx.beginPath();
+        ctx.arc(bobX, bobY, 12, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f2e4ce';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = '#e3a872';
+        ctx.font = '600 11px "Cinzel", serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(nameOf('p1'), 20, 24);
+        ctx.textAlign = 'right';
+        ctx.fillText(nameOf('p2'), w - 20, 24);
       }
 
-      const swing = Math.sin(progress * Math.PI * 6) * (1 - progress * 0.45);
-      const anchorX = 36 + (w - 72) * progress;
-      const bobX = cx + swing * (w * 0.34);
-      const bobY = cy + Math.cos(t * 1.4) * 14;
+      function sealCircle() {
+        if (sealed) return;
+        sealed = true;
+        running = false;
+        progress = 1;
+        if (intervalId) {
+          clearInterval(intervalId);
+          intervalId = null;
+        }
 
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.32)';
-      ctx.beginPath();
-      ctx.moveTo(36, cy);
-      ctx.lineTo(w - 36, cy);
-      ctx.stroke();
+        const o1 = OPTIONS[picked.p1 ?? 0];
+        const o2 = OPTIONS[picked.p2 ?? 0];
+        const leader = picked.p1 === picked.p2
+          ? 'le silence commun'
+          : (picked.p1 > picked.p2 ? nameOf('p1') : nameOf('p2'));
 
-      ctx.strokeStyle = 'rgba(242, 228, 206, 0.45)';
-      ctx.beginPath();
-      ctx.moveTo(anchorX, cy);
-      ctx.lineTo(bobX, bobY);
-      ctx.stroke();
+        document.getElementById('resultBox').innerHTML = `
+          <div><strong>${nameOf('p1')}</strong> : ${o1.label}.</div>
+          <div><strong>${nameOf('p2')}</strong> : ${o2.label}.</div>
+          <div style="color:var(--brass-light);">Dérive achevée : conduite laissée à ${leader}.</div>
+        `;
 
-      ctx.fillStyle = '#8f1626';
-      ctx.beginPath();
-      ctx.arc(bobX, bobY, 12, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#f2e4ce';
-      ctx.lineWidth = 1.6;
-      ctx.stroke();
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Les deux minutes sont écoulées : le sceau de cire est posé sur la corniche IV.';
+        banner.classList.add('visible');
 
-      ctx.fillStyle = '#e3a872';
-      ctx.font = '600 11px "Cinzel", serif';
-      ctx.textAlign = 'left';
-      ctx.fillText(nameOf('p1'), 20, 24);
-      ctx.textAlign = 'right';
-      ctx.fillText(nameOf('p2'), w - 20, 24);
-    }
+        const summary = `${nameOf('p1')} (${o1.summary}) · ${nameOf('p2')} (${o2.summary})`;
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'sloth',
+            doorNum: 'IV',
+            finality: { type: 'surrender', summary }
+          }, '*');
+        } catch (_) {}
 
-    function sealCircle() {
-      if (sealed) return;
-      sealed = true;
-      running = false;
-      progress = 1;
-      if (intervalId) {
-        clearInterval(intervalId);
-        intervalId = null;
-      }
-
-      const o1 = OPTIONS[picked.p1];
-      const o2 = OPTIONS[picked.p2];
-      const leader = picked.p1 === picked.p2
-        ? 'le silence commun'
-        : (picked.p1 > picked.p2 ? nameOf('p1') : nameOf('p2'));
-
-      document.getElementById('resultBox').innerHTML = `
-        <div><strong>${nameOf('p1')}</strong> : ${o1.label}.</div>
-        <div><strong>${nameOf('p2')}</strong> : ${o2.label}.</div>
-        <div style="color:var(--brass-light);">Dérive achevée : conduite laissée à ${leader}.</div>
-      `;
-
-      const banner = document.getElementById('sealBanner');
-      banner.textContent = 'Les deux minutes sont écoulées : le sceau de cire est posé sur la corniche IV.';
-      banner.classList.add('visible');
-
-      const summary = `${nameOf('p1')} (${o1.summary}) · ${nameOf('p2')} (${o2.summary})`;
-      try {
-        window.parent.postMessage({
-          type: 'SALON_DOOR_COMPLETE',
-          circleId: 'sloth',
-          doorNum: 'IV',
-          finality: { type: 'surrender', summary }
-        }, '*');
-      } catch (_) {}
-
-      syncControls(0);
-    }
-
-    function updateClockTick() {
-      if (!running || sealed) return;
-      const remaining = Math.max(0, endTime - Date.now());
-      progress = Math.min(1, Math.max(0, 1 - remaining / DURATION_MS));
-      syncControls(remaining);
-      if (remaining <= 0) {
-        sealCircle();
-      }
-    }
-
-    function animLoop(now) {
-      drawDrift(now);
-      requestAnimationFrame(animLoop);
-    }
-
-    document.getElementById('launchBtn').addEventListener('click', () => {
-      if (running || sealed || picked.p1 === null || picked.p2 === null) return;
-      running = true;
-      progress = 0;
-      endTime = Date.now() + DURATION_MS;
-      renderChoices();
-      document.getElementById('resultBox').innerHTML =
-        '<div style="font-style:italic;color:var(--ash);">La dérive s’accomplit entre les deux âmes jusqu’au sceau…</div>';
-      syncControls(DURATION_MS);
-      if (intervalId) clearInterval(intervalId);
-      intervalId = setInterval(updateClockTick, 250);
-    });
-
-    document.getElementById('skipBtn').addEventListener('click', () => {
-      if (!running || sealed) return;
-      sealCircle();
-    });
-
-    window.addEventListener('message', (event) => {
-      const data = event?.data;
-      if (!data || data.type !== 'PURGATORY_CONFIG') return;
-      if (data.pact) {
-        pact = data.pact;
         renderChoices();
-        syncControls(running ? Math.max(0, endTime - Date.now()) : DURATION_MS);
+        syncControls(0);
       }
-    });
 
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    renderChoices();
-    syncControls(DURATION_MS);
-    requestAnimationFrame(animLoop);
+      function updateClockTick() {
+        if (!running || sealed) return;
+        const remaining = Math.max(0, endTime - Date.now());
+        progress = Math.min(1, Math.max(0, 1 - remaining / DURATION_MS));
+        syncControls(remaining);
+        if (remaining <= 0) {
+          sealCircle();
+        }
+      }
+
+      function animLoop(now) {
+        drawDrift(now);
+        requestAnimationFrame(animLoop);
+      }
+
+      launchBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (running || sealed || picked.p1 === null || picked.p2 === null) return;
+        running = true;
+        progress = 0;
+        endTime = Date.now() + DURATION_MS;
+        renderChoices();
+        document.getElementById('resultBox').innerHTML =
+          '<div style="font-style:italic;color:var(--ash);">La dérive s’accomplit entre les deux âmes jusqu’au sceau…</div>';
+        syncControls(DURATION_MS);
+        if (intervalId) clearInterval(intervalId);
+        intervalId = setInterval(updateClockTick, 250);
+      });
+
+      skipBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (!running || sealed) return;
+        sealCircle();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          renderChoices();
+          syncControls(running ? Math.max(0, endTime - Date.now()) : DURATION_MS);
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      renderChoices();
+      syncControls(DURATION_MS);
+      requestAnimationFrame(animLoop);
+    });
   </script>
 </body>
 </html>
