@@ -220,7 +220,7 @@
       </div>
 
       <div class="result-box" id="resultBox">
-        <span style="font-style:italic;color:var(--ash);">Trois lames attendent d’être désignées pour sceller la sentence.</span>
+        <span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour sceller la sentence.</span>
       </div>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -238,7 +238,7 @@
         'L’Étoile', 'La Lune', 'Le Soleil', 'Le Jugement', 'Le Monde'
       ];
 
-      // Embranchements croisés selon les 3 lames choisies (aucun nom d'arcane dans le rendu)
+      // Embranchements croisés selon les 3 arcanes choisis (6 x 6 x 6 = 216 phrases distinctes)
       const POSTURES = [
         (dom, sub) => `À genoux entre les jambes de ${dom}, les mains retenues derrière les reins, ${sub}`,
         (dom, sub) => `Le buste renversé contre les cuisses de ${dom} et la gorge offerte, ${sub}`,
@@ -296,7 +296,7 @@
       function syncUi() {
         const { dom, sub } = roles();
         document.getElementById('injonctionText').textContent =
-          `${dom}, désigne trois lames : elles scelleront le croisement de ton destin avec celui de ${sub} et dicteront l’offrande que sa chair devra t’accomplir.`;
+          `${dom}, désigne trois arcanes : ils scelleront le croisement de ton destin avec celui de ${sub} et dicteront l’offrande que sa chair devra t’accomplir.`;
 
         document.getElementById('driftBarFill').style.width = `${Math.round(progress * 100)}%`;
         document.getElementById('launchBtn').disabled = selected.length !== 3 || running || sealed;
@@ -306,7 +306,7 @@
         if (selected.length === 3) {
           box.textContent = buildBranchText();
         } else {
-          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Trois lames attendent d’être désignées pour sceller la sentence.</span>';
+          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour sceller la sentence.</span>';
         }
       }
 
