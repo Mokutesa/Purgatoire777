@@ -150,15 +150,8 @@
       transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .reel.spinning {
-      border-color: rgba(227, 168, 114, 0.72);
-    }
-
-    .reel.spinning svg {
-      animation: reel-roll 0.12s infinite linear;
-      filter: blur(1.4px);
-    }
-
+    .reel.spinning { border-color: rgba(227, 168, 114, 0.72); }
+    .reel.spinning svg { animation: reel-roll 0.12s infinite linear; filter: blur(1.4px); }
     .reel.locked {
       border-color: var(--brass-light);
       box-shadow: inset 0 0 18px rgba(227, 168, 114, 0.22);
@@ -240,16 +233,8 @@
       text-transform: uppercase;
       color: var(--brass-light);
     }
-    .result-main {
-      font-size: 18px;
-      color: var(--bone);
-      line-height: 1.45;
-    }
-    .result-prompt {
-      font-style: italic;
-      font-size: 15px;
-      color: var(--brass-light);
-    }
+    .result-main { font-size: 18px; color: var(--bone); line-height: 1.45; }
+    .result-prompt { font-style: italic; font-size: 15px; color: var(--brass-light); }
     .result-history {
       display: grid;
       gap: 6px;
@@ -327,11 +312,9 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const MAX_SPINS = 3;
-      // Probabilités biaisées en faveur de Joueur 1 (Simon, dominant)
       const BASE_CHANCES = [1.0, 0.66, 0.33];
       const BIAS = [0.18, -0.14];
 
-      // Symboles mystérieux liés à l'avarice / convoitise (ne trahissent pas l'action, zéro lame ni objet dangereux)
       const GREED_SIGILS = {
         coin:    '<circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="12" stroke-dasharray="3 3"/><path d="M32 22v20M27 27h10M27 37h10"/>',
         keyhole: '<path d="M22 14h20l6 36H16Z"/><circle cx="32" cy="29" r="5"/><path d="M30 33h4l2 11h-8Z"/>',
@@ -343,51 +326,37 @@
         knot:    '<circle cx="24" cy="32" r="10"/><circle cx="40" cy="32" r="10"/><path d="M32 18v28"/>'
       };
 
-      const REELS = {
-        p1: [
-          [
-            { text: 'serre lentement',      svg: GREED_SIGILS.vault },
-            { text: 'noue sans hâte',       svg: GREED_SIGILS.knot },
-            { text: 'verrouille d’un tour', svg: GREED_SIGILS.keyhole },
-            { text: 'applique fermement',   svg: GREED_SIGILS.seal }
-          ],
-          [
-            { text: 'un lien de cuir souple',   svg: GREED_SIGILS.chest },
-            { text: 'un anneau de cuivre froid',svg: GREED_SIGILS.coin },
-            { text: 'un ruban de satin carmin', svg: GREED_SIGILS.diamond },
-            { text: 'le poids d’une clé en laiton', svg: GREED_SIGILS.scale }
-          ],
-          [
-            { text: 'autour de la nuque offerte',    svg: GREED_SIGILS.keyhole },
-            { text: 'sur les poignets joints',       svg: GREED_SIGILS.vault },
-            { text: 'au creux des reins cambrés',    svg: GREED_SIGILS.scale },
-            { text: 'le long des cuisses dévoilées', svg: GREED_SIGILS.coin }
-          ]
+      // Simon (dominant) : ceinture de cuir sur une cuisse, foulard joignant les mains — zéro contrainte au cou
+      const REELS_P1 = [
+        [
+          { text: 'boucle sans hâte',       svg: GREED_SIGILS.chest },
+          { text: 'joint d’un nœud net',     svg: GREED_SIGILS.knot },
+          { text: 'serre avec mesure',     svg: GREED_SIGILS.vault },
+          { text: 'verrouille d’un tour',  svg: GREED_SIGILS.keyhole }
         ],
-        p2: [
-          [
-            { text: 'effleure avec déférence',   svg: GREED_SIGILS.diamond },
-            { text: 'caresse longuement',        svg: GREED_SIGILS.knot },
-            { text: 'baise à genoux',            svg: GREED_SIGILS.seal },
-            { text: 'guide d’une main soumise',  svg: GREED_SIGILS.coin }
-          ],
-          [
-            { text: 'd’une pièce d’or tiède',        svg: GREED_SIGILS.coin },
-            { text: 'd’un fil de soie carmin',       svg: GREED_SIGILS.knot },
-            { text: 'de ses lèvres entrouvertes',    svg: GREED_SIGILS.seal },
-            { text: 'd’un foulard de satin noir',    svg: GREED_SIGILS.chest }
-          ],
-          [
-            { text: 'le long de la nuque',        svg: GREED_SIGILS.vault },
-            { text: 'sur la ligne du torse',      svg: GREED_SIGILS.scale },
-            { text: 'autour du poignet',          svg: GREED_SIGILS.keyhole },
-            { text: 'au creux de la hanche',      svg: GREED_SIGILS.diamond }
-          ]
+        [
+          { text: 'une ceinture de cuir',    svg: GREED_SIGILS.chest },
+          { text: 'un foulard de soie',      svg: GREED_SIGILS.knot },
+          { text: 'un ruban de satin noir', svg: GREED_SIGILS.seal },
+          { text: 'une sangle souple',       svg: GREED_SIGILS.scale }
+        ],
+        [
+          { text: 'autour d’une cuisse offerte', svg: GREED_SIGILS.coin },
+          { text: 'joignant ses poignets',       svg: GREED_SIGILS.vault },
+          { text: 'au creux des reins',          svg: GREED_SIGILS.diamond },
+          { text: 'le long des hanches',         svg: GREED_SIGILS.keyhole }
         ]
-      };
+      ];
+
+      // Stéphanie (dominée) : tirage scripté — obéit et conserve l'un de ses jouets serré entre les cuisses
+      const SCRIPT_P2 = [
+        { text: 'obéit sans un mot',              svg: GREED_SIGILS.seal },
+        { text: 'l’un de ses jouets',             svg: GREED_SIGILS.diamond },
+        { text: 'serré entre les cuisses',        svg: GREED_SIGILS.vault }
+      ];
 
       let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-      let playerIdx = 0; // 0 = Joueur 1, 1 = Joueur 2
+      let playerIdx = 0; // 0 = Simon, 1 = Stéphanie
       let spin = 0;
       let spinning = false;
       let currentAction = null;
@@ -431,15 +400,18 @@
         document.getElementById('resultMain').textContent = 'Les cylindres tournent…';
         syncHud();
 
-        const key = playerIdx === 0 ? 'p1' : 'p2';
-        const sets = REELS[key];
+        const actor = nameOf(playerIdx === 0 ? 'p1' : 'p2');
+        const target = nameOf(playerIdx === 0 ? 'p2' : 'p1');
         const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
-        const chosen = [0, 1, 2].map(i => pick(sets[i]));
+        const chosen = playerIdx === 0
+          ? [0, 1, 2].map(i => pick(REELS_P1[i]))
+          : SCRIPT_P2;
 
         const timers = [0, 1, 2].map(i => {
           reels[i].classList.remove('locked');
           reels[i].classList.add('spinning');
-          return setInterval(() => renderReel(i, pick(sets[i])), 70);
+          const pool = playerIdx === 0 ? REELS_P1[i] : SCRIPT_P2;
+          return setInterval(() => renderReel(i, pick(pool)), 70);
         });
 
         const stopDelays = [550, 950, 1350];
@@ -453,18 +425,21 @@
         });
 
         setTimeout(() => {
-          const actor = nameOf(key);
-          const target = nameOf(playerIdx === 0 ? 'p2' : 'p1');
-          const chance = Math.max(0.12, Math.min(1, BASE_CHANCES[spin] + BIAS[playerIdx]));
-          const success = Math.random() < chance;
-
           spin++;
           spinning = false;
 
-          if (success) {
-            const phrase = playerIdx === 0
-              ? `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}.`
-              : `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}, en quémandant son bon plaisir.`;
+          if (playerIdx === 1) {
+            const phrase = `${actor} ${chosen[0].text} : elle glisse ${chosen[1].text} et le conserve ${chosen[2].text} sous l’autorité de ${target}.`;
+            currentAction = phrase;
+            document.getElementById('resultMain').textContent = phrase;
+            document.getElementById('resultPrompt').textContent = 'Sentence arrêtée : conservez cet ordre.';
+            syncHud();
+            return;
+          }
+
+          const chance = Math.max(0.12, Math.min(1, BASE_CHANCES[spin - 1] + BIAS[0]));
+          if (Math.random() < chance) {
+            const phrase = `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}.`;
             currentAction = phrase;
             document.getElementById('resultMain').textContent = phrase;
             document.getElementById('resultPrompt').textContent = spin < MAX_SPINS
@@ -499,10 +474,10 @@
         document.getElementById('resultPrompt').textContent = '';
 
         if (playerIdx === 1) {
-          document.getElementById('resultMain').textContent = `C’est désormais au tour de ${nameOf('p2')} de défier les cylindres.`;
+          document.getElementById('resultMain').textContent = `C’est désormais au tour de ${nameOf('p2')} d’obéir aux cylindres.`;
           [0, 1, 2].forEach(i => {
             document.getElementById(`reel${i}`).classList.remove('locked');
-            renderReel(i, REELS.p2[i][0]);
+            renderReel(i, SCRIPT_P2[i]);
           });
         } else {
           document.getElementById('resultMain').textContent = 'Les deux parts sont arrêtées. Vous pouvez poser le sceau de cire.';
@@ -543,7 +518,7 @@
         }
       });
 
-      [0, 1, 2].forEach(i => renderReel(i, REELS.p1[i][0]));
+      [0, 1, 2].forEach(i => renderReel(i, REELS_P1[i][0]));
       syncHud();
     });
   </script>
