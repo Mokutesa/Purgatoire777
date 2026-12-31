@@ -93,7 +93,7 @@
     }
 
     h1 {
-      margin: 6px 0 4px;
+      margin: 6px 0 14px;
       font-family: var(--font-display);
       font-weight: 500;
       letter-spacing: 0.24em;
@@ -102,120 +102,102 @@
       text-shadow: 0 4px 24px rgba(201, 30, 55, 0.65);
     }
 
-    .hud {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0 14px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.65);
-      background: rgba(74, 13, 22, 0.34);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
     .reversal-banner {
-      padding: 13px 16px;
+      padding: 15px 18px;
       border-radius: 12px;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      background: linear-gradient(135deg, rgba(143, 22, 38, 0.34), rgba(20, 8, 9, 0.94));
+      border: 1px solid rgba(227, 168, 114, 0.62);
+      background: linear-gradient(135deg, rgba(143, 22, 38, 0.36), rgba(20, 8, 9, 0.96));
       margin-bottom: 14px;
-      font-size: 16px;
-      line-height: 1.4;
+      font-size: 18px;
+      line-height: 1.42;
       color: var(--bone);
+      animation: fadeDown 0.55s ease;
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .yoke-stage {
+    .scale-stage {
       position: relative;
-      height: 170px;
+      height: 290px;
       border-radius: 16px;
       border: 1.5px solid rgba(227, 168, 114, 0.58);
-      background: radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.26), #060304 82%);
+      background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.28), #060304 82%);
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.9);
       overflow: hidden;
-      margin-bottom: 10px;
-      touch-action: none;
+      cursor: pointer;
     }
-    canvas { display: block; width: 100%; height: 100%; cursor: ew-resize; }
+    canvas { display: block; width: 100%; height: 100%; }
 
-    .yoke-bar {
-      width: 100%;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-    .yoke-bar > i {
-      display: block;
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--brass), var(--magma));
-      transition: width 0.08s linear;
-    }
-
-    .service-card {
+    .rites-panel {
+      margin-top: 16px;
       text-align: left;
-      padding: 15px 16px;
+      padding: 16px;
       border-radius: 14px;
       border: 1px solid rgba(227, 168, 114, 0.36);
-      background: rgba(12, 6, 7, 0.92);
-      margin-bottom: 14px;
+      background: rgba(12, 6, 7, 0.94);
     }
-    .service-tag {
+    .rites-head {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 11px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--brass-light);
-      margin-bottom: 6px;
-    }
-    .service-order {
-      font-size: 18px;
-      color: var(--bone);
       margin-bottom: 10px;
     }
+    .rites-list {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .rite-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.28);
+      background: rgba(7, 4, 4, 0.92);
+      font-size: 16px;
+    }
+    .rite-row.done {
+      border-color: var(--crimson);
+      background: rgba(74, 13, 22, 0.36);
+    }
+    .btn-rite {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: linear-gradient(135deg, #6e101d, #2c080e);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-rite:disabled { opacity: 0.4; cursor: default; }
 
     .actions-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      display: flex;
       gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    @media (max-width: 540px) { .actions-row { grid-template-columns: 1fr; } }
-
-    .btn-action {
-      padding: 12px 14px;
+    .btn-ghost {
+      padding: 10px 15px;
       border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.52);
-      background: linear-gradient(135deg, rgba(143, 22, 38, 0.36), rgba(16, 7, 8, 0.95));
-      color: var(--bone);
+      border: 1px solid rgba(227, 168, 114, 0.45);
+      background: rgba(12, 6, 7, 0.9);
+      color: var(--brass-light);
       font-family: var(--font-display);
       font-size: 10px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-    }
-    .btn-action:disabled { opacity: 0.36; cursor: default; }
-
-    .log-box {
-      text-align: left;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(6, 3, 4, 0.86);
-      font-size: 15px;
-      color: var(--bone);
-      min-height: 70px;
-      display: grid;
-      gap: 6px;
     }
 
     .seal-banner {
@@ -246,164 +228,249 @@
       box-shadow: 0 12px 32px rgba(143, 22, 38, 0.52);
     }
     .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+
+    .hidden { display: none; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="sheet">
-      <div class="kicker">Corniche VII · La Force · Renversement</div>
+      <div class="kicker">Corniche VII</div>
       <h1>Orgueil</h1>
 
-      <div class="hud">
-        <span class="pill" id="actPill">Service 1 / 3</span>
-        <span class="pill" id="balancePill">Joug : 0 %</span>
-        <span class="pill" id="rolesPill">Rôles inversés</span>
+      <div id="reversalBanner" class="reversal-banner hidden"></div>
+
+      <div class="scale-stage" id="scaleStage" title="Cliquer sur la balance">
+        <canvas id="scaleCanvas"></canvas>
       </div>
 
-      <div class="reversal-banner" id="reversalBanner">
-        L’illusion des six cercles se brise : le collier change de main.
-      </div>
-
-      <div class="yoke-stage">
-        <canvas id="yokeCanvas"></canvas>
-      </div>
-      <div class="yoke-bar"><i id="yokeFill"></i></div>
-
-      <section class="service-card">
-        <div class="service-tag" id="serviceTag">Acte de service</div>
-        <div class="service-order" id="serviceOrder"></div>
+      <section id="ritesPanel" class="rites-panel hidden">
+        <div class="rites-head" id="ritesHead">Trois épreuves de servitude</div>
+        <div id="ritesList" class="rites-list"></div>
         <div class="actions-row">
-          <button id="serveBtn" class="btn-action" type="button">Accomplir le service</button>
-          <button id="swapOrderBtn" class="btn-action" type="button">Autre exigence</button>
+          <button id="cycleRitesBtn" class="btn-ghost" type="button">Changer les ordres</button>
         </div>
+        <div id="sealBanner" class="seal-banner"></div>
+        <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le dernier cercle</button>
       </section>
-
-      <div class="log-box" id="logBox">
-        <div style="font-style:italic;color:var(--ash);">Glisse sur le joug pour le maintenir à l’horizontale ou accomplis les trois actes de service.</div>
-      </div>
-
-      <div id="sealBanner" class="seal-banner"></div>
-      <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le dernier cercle</button>
     </section>
   </main>
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const TOTAL_ACTS = 3;
-
-      const ORDERS = [
-        'S’agenouiller pour ajuster le laçage ou la chaussure de l’autre, sans un mot.',
-        'Tenir le calice ou le verre à hauteur de bouche jusqu’à la dernière goutte.',
-        'Présenter la nuque et le poignet découvert en attendant l’ordre suivant.',
-        'Répéter à voix basse la formule d’obéissance dictée par l’ancien soumis.',
-        'Rester immobile à portée de souffle pendant que l’autre marque son territoire.'
+      const ORDER_SETS = [
+        [
+          'S’agenouiller à ses pieds et laisser poser ses talons sur l’épaule ou la nuque sans bouger.',
+          'Porter le collier ou la laisse en silence et avancer à son rythme sur un ordre bref.',
+          'Maintenir le front contre le cuir ou la botte jusqu’à ce qu’elle accorde le relâchement.'
+        ],
+        [
+          'S’offrir en appui à quatre pattes pendant qu’elle pose un talon sur le milieu du dos.',
+          'Lacer ou dénouer ses chaussures à genoux en gardant les yeux baissés.',
+          'Répéter à voix basse la formule de soumission dictée par l’ancienne dominée.'
+        ],
+        [
+          'Tenir ses poignets ou ses chevilles à découvert selon son caprice, sans réplique.',
+          'Accepter le pincement ou la claque d’avertissement en restant à genoux.',
+          'Présenter la gorge et la nuque à l’inspection jusqu’au sceau final.'
+        ]
       ];
 
       let pact = {
-        p1: { name: 'Simon', posture: 'mastery' },
-        p2: { name: 'Stéphanie', posture: 'submission' }
+        p1: { name: 'Joueur I', posture: 'mastery' },
+        p2: { name: 'Joueur II', posture: 'submission' }
       };
-      let actIdx = 0;
-      let orderIdx = 0;
-      let yokeProgress = 0;
-      let beamTilt = 0.45;
-      let pointerX = 0.5;
-      let dragging = false;
+      let tipped = false;
+      let setIdx = 0;
+      let doneFlags = [false, false, false];
       let sealed = false;
-      let completedActs = [];
+      let currentTilt = 0;
+      let targetTilt = 0;
 
-      const canvas = document.getElementById('yokeCanvas');
+      const canvas = document.getElementById('scaleCanvas');
       const ctx = canvas.getContext('2d');
 
-      function nameOf(k) {
-        return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
-      }
-
-      function computeReversal() {
+      function resolveRoles() {
         const p1Master = pact?.p1?.posture === 'mastery';
         const p2Master = pact?.p2?.posture === 'mastery';
-        if (p1Master && !p2Master) return { formerMaster: nameOf('p1'), nowMaster: nameOf('p2') };
-        if (p2Master && !p1Master) return { formerMaster: nameOf('p2'), nowMaster: nameOf('p1') };
-        return { formerMaster: nameOf('p1'), nowMaster: nameOf('p2') };
+        if (p1Master && !p2Master) {
+          return { formerMaster: pact.p1.name || 'Joueur I', nowMaster: pact.p2.name || 'Joueur II' };
+        }
+        if (p2Master && !p1Master) {
+          return { formerMaster: pact.p2.name || 'Joueur II', nowMaster: pact.p1.name || 'Joueur I' };
+        }
+        return { formerMaster: pact?.p1?.name || 'Joueur I', nowMaster: pact?.p2?.name || 'Joueur II' };
       }
 
-      function syncTexts() {
-        const rev = computeReversal();
-        document.getElementById('rolesPill').textContent = `${rev.nowMaster} commande · ${rev.formerMaster} sert`;
-        document.getElementById('reversalBanner').textContent =
-          `Retournement : tout ce qui semblait acquis n’était qu’un leurre des six cercles. ${rev.formerMaster} passe au service de ${rev.nowMaster}.`;
-        document.getElementById('serviceTag').textContent =
-          actIdx < TOTAL_ACTS ? `Exigence ${actIdx + 1} de ${rev.nowMaster} envers ${rev.formerMaster}` : 'Les trois actes de service sont accomplis';
-        document.getElementById('serviceOrder').textContent =
-          actIdx < TOTAL_ACTS ? ORDERS[orderIdx % ORDERS.length] : 'L’orgueil est plié sous le sceau final.';
-      }
-
-      function syncHud() {
-        document.getElementById('actPill').textContent = `Service ${Math.min(actIdx + 1, TOTAL_ACTS)} / ${TOTAL_ACTS}`;
-        document.getElementById('balancePill').textContent = `Joug : ${Math.round(yokeProgress)} %`;
-        document.getElementById('yokeFill').style.width = `${Math.min(100, yokeProgress)}%`;
-
-        const active = !sealed && actIdx < TOTAL_ACTS;
-        document.getElementById('serveBtn').disabled = !active;
-        document.getElementById('swapOrderBtn').disabled = !active;
-        document.getElementById('sealBtn').disabled = sealed || actIdx < TOTAL_ACTS;
-      }
-
-      function recordAct(label) {
-        if (sealed || actIdx >= TOTAL_ACTS) return;
-        const rev = computeReversal();
-        completedActs.push(label);
-
-        const box = document.getElementById('logBox');
-        if (completedActs.length === 1) box.innerHTML = '';
-        const div = document.createElement('div');
-        div.textContent = `${completedActs.length}. ${rev.formerMaster} → ${label}`;
-        box.appendChild(div);
-
-        actIdx++;
-        orderIdx++;
-        yokeProgress = 0;
-        syncTexts();
-        syncHud();
+      function brassGrad(x0, y0, x1, y1) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, '#4f2918');
+        g.addColorStop(0.3, '#e3a872');
+        g.addColorStop(0.58, '#8f4c27');
+        g.addColorStop(0.85, '#f2e4ce');
+        g.addColorStop(1, '#3b1c10');
+        return g;
       }
 
       function resizeCanvas() {
         const r = canvas.getBoundingClientRect();
         canvas.width = Math.max(260, Math.round(r.width));
-        canvas.height = Math.max(140, Math.round(r.height));
+        canvas.height = Math.max(210, Math.round(r.height));
       }
 
-      function updatePointer(clientX) {
-        const r = canvas.getBoundingClientRect();
-        pointerX = Math.max(0.08, Math.min(0.92, (clientX - r.left) / Math.max(1, r.width)));
-        dragging = true;
+      function drawScale(now) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        currentTilt += (targetTilt - currentTilt) * 0.07;
+        const cx = w * 0.5;
+        const topPivotY = h * 0.25;
+        const baseY = h * 0.9;
+        const armHalf = Math.min(w * 0.34, 185);
+
+        // Colonne centrale sculptée
+        ctx.fillStyle = brassGrad(cx - 26, topPivotY, cx + 26, baseY);
+        ctx.beginPath();
+        ctx.moveTo(cx - 5, topPivotY);
+        ctx.lineTo(cx - 12, baseY - 14);
+        ctx.lineTo(cx + 12, baseY - 14);
+        ctx.lineTo(cx + 5, topPivotY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Socle à degrés
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY - 6, 68, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fléau incliné
+        const beamY = topPivotY + Math.sin(currentTilt) * 32;
+        const leftX = cx - Math.cos(currentTilt) * armHalf;
+        const leftY = beamY - Math.sin(currentTilt) * armHalf;
+        const rightX = cx + Math.cos(currentTilt) * armHalf;
+        const rightY = beamY + Math.sin(currentTilt) * armHalf;
+
+        ctx.strokeStyle = brassGrad(leftX, leftY, rightX, rightY);
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(leftX, leftY);
+        ctx.lineTo(rightX, rightY);
+        ctx.stroke();
+
+        // Chaînes et plateaux
+        const chainLen = 84;
+        [
+          { x: leftX, y: leftY, hot: tipped },
+          { x: rightX, y: rightY, hot: !tipped }
+        ].forEach(pan => {
+          ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pan.x, pan.y);
+          ctx.lineTo(pan.x - 24, pan.y + chainLen);
+          ctx.moveTo(pan.x, pan.y);
+          ctx.lineTo(pan.x + 24, pan.y + chainLen);
+          ctx.moveTo(pan.x, pan.y);
+          ctx.lineTo(pan.x, pan.y + chainLen);
+          ctx.stroke();
+
+          ctx.fillStyle = pan.hot ? '#8f1626' : '#240b0e';
+          ctx.strokeStyle = '#e3a872';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(pan.x, pan.y + chainLen, 36, 9, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        });
+
+        // Médaillon central
+        const pulse = 1 + Math.sin(now * 0.004) * 0.04;
+        ctx.fillStyle = tipped ? '#c91e37' : '#4f2918';
+        ctx.beginPath();
+        ctx.arc(cx, topPivotY, 14 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#f2e4ce';
+        ctx.lineWidth = 1.8;
+        ctx.stroke();
       }
 
-      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); updatePointer(e.clientX); });
-      canvas.addEventListener('pointermove', (e) => { if (dragging) updatePointer(e.clientX); });
-      window.addEventListener('pointerup', () => { dragging = false; });
+      function renderRites() {
+        const rev = resolveRoles();
+        document.getElementById('ritesHead').textContent =
+          `${rev.nowMaster} impose trois ordres à ${rev.formerMaster}`;
 
-      document.getElementById('serveBtn').addEventListener('click', () => {
-        recordAct(ORDERS[orderIdx % ORDERS.length]);
+        const orders = ORDER_SETS[setIdx % ORDER_SETS.length];
+        const list = document.getElementById('ritesList');
+        list.innerHTML = '';
+
+        orders.forEach((txt, i) => {
+          const row = document.createElement('div');
+          row.className = `rite-row ${doneFlags[i] ? 'done' : ''}`;
+
+          const span = document.createElement('div');
+          span.textContent = txt;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn-rite';
+          btn.disabled = sealed || doneFlags[i];
+          btn.textContent = doneFlags[i] ? 'Accompli' : 'Accomplir';
+          btn.addEventListener('click', () => {
+            if (sealed) return;
+            doneFlags[i] = true;
+            renderRites();
+            syncSeal();
+          });
+
+          row.appendChild(span);
+          row.appendChild(btn);
+          list.appendChild(row);
+        });
+      }
+
+      function syncSeal() {
+        const allDone = doneFlags.every(Boolean);
+        document.getElementById('sealBtn').disabled = sealed || !allDone;
+      }
+
+      document.getElementById('scaleStage').addEventListener('click', () => {
+        if (tipped) return;
+        tipped = true;
+        targetTilt = 0.34;
+
+        const rev = resolveRoles();
+        const banner = document.getElementById('reversalBanner');
+        banner.textContent =
+          `Le péché d’orgueil a leurré ${rev.formerMaster} : tout ce qui semblait dominer n’était qu’un mirage. ${rev.nowMaster} prend la main et ${rev.formerMaster} passe au service.`;
+        banner.classList.remove('hidden');
+
+        document.getElementById('ritesPanel').classList.remove('hidden');
+        renderRites();
+        syncSeal();
       });
 
-      document.getElementById('swapOrderBtn').addEventListener('click', () => {
-        if (sealed || actIdx >= TOTAL_ACTS) return;
-        orderIdx++;
-        syncTexts();
+      document.getElementById('cycleRitesBtn').addEventListener('click', () => {
+        if (sealed) return;
+        setIdx++;
+        doneFlags = [false, false, false];
+        renderRites();
+        syncSeal();
       });
 
       document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || actIdx < TOTAL_ACTS) return;
+        if (sealed || !doneFlags.every(Boolean)) return;
         sealed = true;
         const btn = document.getElementById('sealBtn');
         btn.disabled = true;
-        btn.textContent = 'Dernier sceau posé';
+        btn.textContent = 'Sceau posé';
 
-        const rev = computeReversal();
-        const summary = `Renversement : ${rev.formerMaster} au service de ${rev.nowMaster} (${completedActs.length} actes).`;
+        const rev = resolveRoles();
+        const orders = ORDER_SETS[setIdx % ORDER_SETS.length];
+        const summary = `${rev.formerMaster} au service de ${rev.nowMaster} — ${orders.join(' · ')}`;
+
         const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Le septième sceau est posé. L’Absolution peut s’ouvrir dans l’entonnoir.';
+        banner.textContent = 'L’orgueil est plié sous le sceau final.';
         banner.classList.add('visible');
 
         try {
@@ -415,74 +482,26 @@
           }, '*');
         } catch (_) {}
 
-        syncHud();
+        renderRites();
+        syncSeal();
       });
-
-      function tick(now) {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        if (!sealed && actIdx < TOTAL_ACTS) {
-          const pull = Math.sin(now * 0.0022) * 0.35 + 0.25;
-          const target = dragging ? (pointerX - 0.5) * 1.4 : pull;
-          beamTilt += (target - beamTilt) * 0.08;
-
-          if (Math.abs(beamTilt) < 0.22) {
-            yokeProgress = Math.min(100, yokeProgress + 0.55);
-            if (yokeProgress >= 100) {
-              recordAct('joug tenu sans fléchir');
-            }
-          } else {
-            yokeProgress = Math.max(0, yokeProgress - 0.14);
-          }
-          syncHud();
-        }
-
-        const cx = w * 0.5, cy = h * 0.56;
-        const angle = Math.max(-0.42, Math.min(0.42, beamTilt));
-
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(angle);
-
-        ctx.strokeStyle = '#e3a872';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(-w * 0.36, 0);
-        ctx.lineTo(w * 0.36, 0);
-        ctx.stroke();
-
-        ctx.fillStyle = '#8f1626';
-        ctx.beginPath();
-        ctx.arc(-w * 0.34, 0, 10, 0, Math.PI * 2);
-        ctx.arc(w * 0.34, 0, 10, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Pivot
-        ctx.fillStyle = '#f2e4ce';
-        ctx.beginPath();
-        ctx.moveTo(cx, cy - 8);
-        ctx.lineTo(cx - 14, h * 0.92);
-        ctx.lineTo(cx + 14, h * 0.92);
-        ctx.closePath();
-        ctx.fill();
-
-        requestAnimationFrame(tick);
-      }
 
       window.addEventListener('message', (event) => {
         const data = event?.data;
         if (!data || data.type !== 'PURGATORY_CONFIG') return;
-        if (data.pact) pact = data.pact;
-        syncTexts();
-        syncHud();
+        if (data.pact) {
+          pact = data.pact;
+          if (tipped) renderRites();
+        }
       });
+
+      function tick(now) {
+        drawScale(now);
+        requestAnimationFrame(tick);
+      }
 
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
-      syncTexts();
-      syncHud();
       requestAnimationFrame(tick);
     });
   </script>
