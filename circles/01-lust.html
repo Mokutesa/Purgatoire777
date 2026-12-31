@@ -106,22 +106,22 @@
   </main>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // Scénario fixe : Joueur 1 (homme dominant), Joueur 2 (femme dominée)
+      // Scénario fixe : Joueur 1 (homme dominant), Joueur 2 (femme dominée) — garde-robe XXIe siècle
       const POOL_P1 = [
-        'le harnais de cuir noir', 'le collier à boucle', 'les gants longs vernis',
-        'le lacet dorsal', 'la ceinture de hanches', 'le ruban de soie',
-        'les manchettes rivetées', 'la cape d’ombre', 'l’anneau de cheville',
-        'la cravate de satin noir', 'la montre à gousset', 'le plastron ajouré',
-        'le bracelet de cuivre', 'la chemise déboutonnée', 'le lacet de poignet',
-        'le masque de cuir', 'la sangle d’épaule', 'le cordon carmin'
+        'la chemise déboutonnée', 'le t-shirt sombre', 'le pull jeté à terre',
+        'la veste abandonnée', 'la ceinture en cuir', 'le jean ouvert',
+        'le pantalon tombé aux chevilles', 'le boxer abaissé', 'les chaussettes noires',
+        'la montre retirée', 'les boutons de manche', 'le col grand ouvert',
+        'le débardeur arraché du torse', 'les chaussures écartées', 'le bracelet de cuir',
+        'la bague posée sur la table', 'le polo soulevé', 'la cravate dénouée'
       ];
       const POOL_P2 = [
-        'les bas porte-jarretelles', 'la dentelle carmin', 'les gants longs vernis',
-        'le body ajouré', 'la jupe fendue', 'le ras-de-cou de velours',
-        'les jarretières croisées', 'les parures dorées', 'le corset lacé',
-        'la résille sombre', 'le collier à boucle', 'le ruban de soie',
-        'les manchettes rivetées', 'la cape d’ombre', 'l’anneau de cheville',
-        'la nuisette de soie', 'le lacet dorsal', 'le masque de dentelle'
+        'la robe glissée au sol', 'la jupe relevée ou tombée', 'le jean quitté sans hâte',
+        'le haut retiré', 'le chemisier dégrafé', 'le pull abandonné',
+        'le soutien-gorge dégrafé', 'la culotte glissée le long des cuisses', 'les collants filés ou ôtés',
+        'les bas noirs descendus', 'le body déboutonné', 'la brassière retirée',
+        'le string tiré vers le bas', 'les chaussettes quittées', 'les talons posés de côté',
+        'le collier retiré de la nuque', 'le décolleté grand ouvert', 'le short quitté'
       ];
       const SIGILS = [
         '<path d="M18 18 46 46M46 18 18 46"/><circle cx="32" cy="32" r="7"/>',
@@ -129,7 +129,7 @@
         '<path d="M22 14v36M42 14v36M16 24h32M16 40h32"/>'
       ];
 
-      let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Joueuse II' } };
       let decks = { p1: [], p2: [] };
       let picks = { p1: [], p2: [] };
       let scratched = { p1: new Set(), p2: new Set() };
@@ -137,7 +137,7 @@
       let turn = 'p1';   // 'p1' | 'p2'
       let sealed = false;
 
-      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Joueuse II');
       const shuffle = arr => {
         const a = arr.slice();
         for (let i = a.length - 1; i > 0; i--) {
@@ -165,11 +165,11 @@
         const lines = [];
         if (scratched.p1.size === 3) {
           const items = picks.p1.map(i => decks.p1[i]).join(', ');
-          lines.push(`<div>${nameOf('p1')} accepte de délaisser ${items} afin que sa présence s’impose sans réserve.</div>`);
+          lines.push(`<div><strong>${nameOf('p1')}</strong> se dépouille sans hâte de ${items}. Nulle faiblesse dans ce geste : il met sa chair à nu pour que son impudence impose silence et obéissance à qui le contemple d’en bas.</div>`);
         }
         if (scratched.p2.size === 3) {
           const items = picks.p2.map(i => decks.p2[i]).join(', ');
-          lines.push(`<div>${nameOf('p2')} se défait de ${items} sous le regard souverain de ${nameOf('p1')}.</div>`);
+          lines.push(`<div><strong>${nameOf('p2')}</strong> sacrifie ${items} à l’impatience souveraine de <strong>${nameOf('p1')}</strong>. Qu’elle demeure offerte sous la lumière crue, sans un geste de pudeur ni un mot d’excuse.</div>`);
         }
         box.innerHTML = lines.length ? lines.join('') : '<div style="font-style:italic;color:var(--ash);">En attente des plis scellés.</div>';
       }
