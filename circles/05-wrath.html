@@ -2,470 +2,125 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>V · Colère — Le Purgatoire</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --obsidian: #070404;
-      --leather: #140909;
-      --oxblood: #4a0d16;
-      --crimson: #8f1626;
-      --magma: #c91e37;
-      --brass-dark: #4f2918;
-      --brass: #b86b3d;
-      --brass-light: #e3a872;
-      --bone: #f2e4ce;
-      --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --bg-void: #050203; --bg-salon: #120408; --velvet-deep: #1a0309; --velvet-crimson: #540f21; --velvet-glow: #7a142e;
+      --gold-ivory: #fff3cf; --gold-bright: #f0d799; --gold-champagne: #c9a24b; --gold-dark: #7a5c1d; --gold-shadow: #2b1d07;
+      --font-serif: "Didot", "Bodoni MT", "Cinzel", Georgia, serif; --die-size: 98px; --die-half: 49px;
     }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
-
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--bone);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
-        ),
-        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+      margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 22px 14px 36px; color: var(--gold-bright); font-family: var(--font-serif); overflow-x: hidden;
+      background: radial-gradient(ellipse 76% 48% at 50% 22%, rgba(168, 92, 36, 0.14) 0%, rgba(84, 15, 33, 0.28) 42%, transparent 74%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-salon) 52%, var(--bg-void) 100%);
     }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20vmax;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.2;
-      background: repeating-radial-gradient(
-        circle at 50% 50%,
-        transparent 0 46px,
-        rgba(227, 168, 114, 0.18) 47px 48px,
-        transparent 49px 96px
-      );
-      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    #dustCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .scene { position: relative; z-index: 5; width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; }
+    header { text-align: center; margin-bottom: 12px; }
+    .arcana-num { display: block; font-size: 0.88rem; letter-spacing: 0.46em; color: var(--gold-champagne); margin-bottom: 4px; }
+    h1 { margin: 0; font-size: clamp(1.35rem, 5vw, 1.85rem); font-weight: 400; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-ivory); }
+    .remaining-pill { padding: 5px 16px; margin-bottom: 14px; border-radius: 999px; border: 1px solid rgba(201,162,75,0.42); background: rgba(14,4,8,0.82); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+    .tray-wrapper { position: relative; width: min(348px, 92vw); height: min(304px, 80vw); cursor: pointer; z-index: 10; }
+    .tray-brass-rim { width: 100%; height: 100%; clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%); background: linear-gradient(155deg, var(--gold-ivory), var(--gold-champagne), var(--gold-shadow)); padding: 4px; }
+    .tray-obsidian-frame { width: 100%; height: 100%; clip-path: polygon(16% 0%, 84% 0%, 100% 20%, 100% 80%, 84% 100%, 16% 100%, 0% 80%, 0% 20%); background: #0d0407; padding: 12px; }
+    .tray-velvet {
+      width: 100%; height: 100%; clip-path: polygon(15% 0%, 85% 0%, 100% 19%, 100% 81%, 85% 100%, 15% 100%, 0% 81%, 0% 19%);
+      background: radial-gradient(ellipse 68% 60% at 50% 42%, var(--velvet-glow), var(--velvet-crimson) 48%, var(--velvet-deep) 92%);
+      display: flex; align-items: center; justify-content: center; gap: 32px;
     }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 740px;
-      margin: 0 auto;
-      padding: 20px 14px 48px;
+    .die-anchor { position: relative; width: var(--die-size); height: var(--die-size); perspective: 760px; }
+    .die-lift { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.35s ease; }
+    .die-anchor.lifted .die-lift { transform: translateY(-26px) scale(1.14); }
+    .cube { width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-14deg) rotateY(18deg); }
+    .face {
+      position: absolute; width: var(--die-size); height: var(--die-size); border-radius: 14px;
+      background: radial-gradient(circle at 30% 26%, #260a13, #0d0407 68%, #050203 100%);
+      border: 1.5px solid var(--gold-champagne); display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 8px; font-size: 0.84rem; color: var(--gold-ivory); backface-visibility: hidden;
     }
-
-    .sheet {
-      position: relative;
-      padding: 24px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.42);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
-        rgba(10, 5, 6, 0.96);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.88),
-        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
-      text-align: center;
-    }
-
-    .kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    h1 {
-      margin: 6px 0 4px;
-      font-family: var(--font-display);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
-    }
-
-    .hud {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0 16px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.6);
-      background: rgba(74, 13, 22, 0.3);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    .dice-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 540px) { .dice-grid { grid-template-columns: 1fr; } }
-
-    .die-card {
-      height: 158px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(227, 168, 114, 0.52);
-      background:
-        radial-gradient(circle at 50% 40%, rgba(143, 22, 38, 0.32), #090506 80%);
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .die-art {
-      width: 96px;
-      height: 96px;
-      stroke: var(--brass-light);
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 0 12px rgba(201, 30, 55, 0.45));
-    }
-
-    .die-card.rolling .die-art {
-      animation: die-tumble 0.42s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }
-
-    @keyframes die-tumble {
-      0%   { transform: rotate(0deg) scale(0.92); filter: blur(0.8px); }
-      33%  { transform: rotate(125deg) scale(1.08); filter: blur(1.2px); }
-      66%  { transform: rotate(245deg) scale(0.95); filter: blur(0.8px); }
-      100% { transform: rotate(360deg) scale(1); filter: blur(0); }
-    }
-
-    /* Encart unique de lancer */
-    .caster-box {
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.48);
-      background: linear-gradient(165deg, rgba(44, 11, 16, 0.76), rgba(10, 5, 6, 0.96));
-      margin-bottom: 14px;
-      display: grid;
-      gap: 12px;
-    }
-    .caster-label {
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--bone);
-    }
-    .caster-actions {
-      display: flex;
-      gap: 9px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .btn-action {
-      padding: 12px 18px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.56);
-      background: rgba(18, 8, 9, 0.94);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    .btn-action.primary {
-      border-color: var(--brass-light);
-      background: linear-gradient(135deg, #6e101d 0%, #2c080e 58%, #4f2918 100%);
-    }
-    .btn-action:disabled { opacity: 0.36; cursor: default; }
-
-    .verdicts-box {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.3);
-      background: rgba(6, 3, 4, 0.86);
-      font-size: 16px;
-      color: var(--bone);
-      min-height: 82px;
-      display: grid;
-      gap: 8px;
-    }
-    .verdicts-head {
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-    .verdict-who {
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-      margin-right: 6px;
-    }
-
-    .seal-banner {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      background: rgba(143, 22, 38, 0.22);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
-    }
-    .seal-banner.visible { display: block; }
-
-    .btn-seal {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
-      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
-    }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+    .f-front { transform: rotateY(0deg) translateZ(var(--die-half)); }
+    .f-back { transform: rotateY(180deg) translateZ(var(--die-half)); }
+    .f-right { transform: rotateY(90deg) translateZ(var(--die-half)); }
+    .f-left { transform: rotateY(-90deg) translateZ(var(--die-half)); }
+    .f-top { transform: rotateX(90deg) translateZ(var(--die-half)); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(var(--die-half)); }
+    .controls { width: 100%; max-width: 368px; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 20; }
+    .result-plaque { width: 100%; min-height: 68px; padding: 12px 16px; border-radius: 6px; background: #120609; border: 1.5px solid var(--gold-champagne); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 4px; }
+    .btn-roll { padding: 13px 44px; border-radius: 999px; border: 1px solid var(--gold-champagne); background: linear-gradient(135deg, rgba(240,215,153,0.16), rgba(84,15,33,0.42)); color: var(--gold-bright); font-family: var(--font-serif); font-size: 0.86rem; letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer; }
+    .btn-roll:disabled { opacity: 0.42; cursor: default; }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <section class="sheet">
-      <div class="kicker">Corniche V</div>
-      <h1>Colère</h1>
-
-      <div class="hud">
-        <span class="pill" id="roundPill">Décision 1 / 2</span>
-        <span class="pill" id="rerollPill">Relance : 1</span>
-      </div>
-
-      <section class="dice-grid" aria-label="Dés">
-        <div class="die-card" id="dieCardAct">
-          <svg class="die-art" id="dieArtAct" viewBox="0 0 64 64"></svg>
-        </div>
-        <div class="die-card" id="dieCardZone">
-          <svg class="die-art" id="dieArtZone" viewBox="0 0 64 64"></svg>
-        </div>
-      </section>
-
-      <section class="caster-box">
-        <div class="caster-label" id="casterLabel">Joueur II lance les dés</div>
-        <div class="caster-actions">
-          <button id="rollBtn" class="btn-action primary" type="button">Lancer</button>
-          <button id="rerollBtn" class="btn-action" type="button" disabled>Relancer</button>
-          <button id="imposeBtn" class="btn-action" type="button" disabled>Imposer</button>
-        </div>
-      </section>
-
-      <section class="verdicts-box">
-        <div class="verdicts-head">Résultat</div>
-        <div id="verdictsLines" style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>
-      </section>
-
-      <div id="sealBanner" class="seal-banner"></div>
-      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
-    </section>
+  <canvas id="dustCanvas"></canvas>
+  <main class="scene">
+    <header><span class="arcana-num">V</span><h1>Colère</h1></header>
+    <div class="remaining-pill" id="remainingPill">2 restants</div>
+    <div class="tray-wrapper" id="trayTrigger">
+      <div class="tray-brass-rim"><div class="tray-obsidian-frame"><div class="tray-velvet">
+        <div class="die-anchor" id="anchor1"><div class="die-lift"><div class="cube" id="cube1"></div></div></div>
+        <div class="die-anchor" id="anchor2"><div class="die-lift"><div class="cube" id="cube2"></div></div></div>
+      </div></div></div>
+    </div>
+    <div class="controls">
+      <div class="result-plaque" id="resultPlaque">✦ · ✦</div>
+      <button class="btn-roll" id="rollBtn" type="button">Lancer</button>
+    </div>
   </main>
-
   <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      const TOTAL_DECISIONS = 2;
+    const ACTS = ['Frapper', 'Retenir', 'Presser', 'Immobiliser', 'Décharger', 'Imposer'];
+    const ZONES = ['Nuque', 'Épaule', 'Poignet', 'Flanc', 'Mâchoire', 'Reins'];
+    const CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
+    const ROT = [{rx:0,ry:0},{rx:0,ry:180},{rx:0,ry:-90},{rx:0,ry:90},{rx:-90,ry:0},{rx:90,ry:0}];
+    let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
+    let rolls = 0, rolling = false, sealed = false, st = [{rx:-14,ry:18},{rx:-14,ry:-16}], audioCtx = null;
 
-      const ACTS = [
-        { text: 'Frappe sèche',        svg: '<path d="M16 48 48 16"/><path d="M34 14h16v16"/><path d="M18 32l14 14"/>' },
-        { text: 'Retenue du souffle',  svg: '<circle cx="32" cy="32" r="18"/><path d="M22 32h20"/><path d="M32 22v20"/>' },
-        { text: 'Pression des doigts', svg: '<path d="M20 42V22a4 4 0 0 1 8 0v14M28 36V18a4 4 0 0 1 8 0v18M36 36V22a4 4 0 0 1 8 0v20c0 8-6 14-14 14h-4c-7 0-12-5-14-12"/>' },
-        { text: 'Immobilisation',      svg: '<rect x="16" y="20" width="32" height="24" rx="5"/><path d="M24 20v24M40 20v24"/>' },
-        { text: 'Décharge courte',     svg: '<path d="M36 10 18 36h14l-4 18 18-26H32Z"/>' },
-        { text: 'Silence imposé',      svg: '<path d="M16 32h32"/><path d="M24 20c5 4 11 4 16 0"/><path d="M24 44c5-4 11-4 16 0"/>' }
-      ];
-
-      const ZONES = [
-        { text: 'sur la nuque',        svg: '<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4"/>' },
-        { text: 'sur l’épaule',        svg: '<path d="M14 44c4-18 16-26 36-26"/><path d="M22 50c4-12 12-18 26-18"/>' },
-        { text: 'au poignet',          svg: '<rect x="16" y="24" width="32" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
-        { text: 'sur le flanc',        svg: '<path d="M20 16c14 5 14 10 24 14M20 32c14 5 14 10 24 14M20 48c14 3 14 5 24 6"/>' },
-        { text: 'à la mâchoire',       svg: '<path d="M18 20h28v10c0 12-9 20-14 22-5-2-14-10-14-22Z"/>' },
-        { text: 'au creux des reins',  svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' }
-      ];
-
-      let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
-      let step = 0;
-      let current = null;
-      let rerollsLeft = 1;
-      let rolling = false;
-      let sealed = false;
-      let decisions = [];
-
-      function nameOf(k) {
-        return pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
-      }
-
-      function pairForStep(s) {
-        if (s === 0) return { decider: nameOf('p2'), subject: nameOf('p1') };
-        return { decider: nameOf('p1'), subject: nameOf('p2') };
-      }
-
-      function pick(arr) {
-        return arr[Math.floor(Math.random() * arr.length)];
-      }
-
-      function setDieSvg(id, svg) {
-        document.getElementById(id).innerHTML = svg;
-      }
-
-      function syncHud() {
-        const active = !sealed && step < TOTAL_DECISIONS;
-        const pair = pairForStep(Math.min(step, TOTAL_DECISIONS - 1));
-        document.getElementById('roundPill').textContent = `Décision ${Math.min(step + 1, TOTAL_DECISIONS)} / ${TOTAL_DECISIONS}`;
-        document.getElementById('rerollPill').textContent = rerollsLeft <= 1 ? `Relance : ${rerollsLeft}` : `Relances : ${rerollsLeft}`;
-        document.getElementById('casterLabel').textContent = active
-          ? `${pair.decider} lance les dés`
-          : 'Décisions posées';
-
-        document.getElementById('rollBtn').disabled = !active || rolling || Boolean(current);
-        document.getElementById('rerollBtn').disabled = !active || rolling || !current || rerollsLeft <= 0;
-        document.getElementById('imposeBtn').disabled = !active || rolling || !current;
-        document.getElementById('sealBtn').disabled = sealed || step < TOTAL_DECISIONS;
-      }
-
-      function rollCurrent() {
-        if (sealed || rolling || step >= TOTAL_DECISIONS) return;
-        rolling = true;
-        syncHud();
-
-        const cardAct = document.getElementById('dieCardAct');
-        const cardZone = document.getElementById('dieCardZone');
-        cardAct.classList.add('rolling');
-        cardZone.classList.add('rolling');
-
-        const animTimer = setInterval(() => {
-          setDieSvg('dieArtAct', pick(ACTS).svg);
-          setDieSvg('dieArtZone', pick(ZONES).svg);
-        }, 85);
-
-        setTimeout(() => {
-          clearInterval(animTimer);
-          const act = pick(ACTS);
-          const zone = pick(ZONES);
-          current = { act: act.text, zone: zone.text };
-          setDieSvg('dieArtAct', act.svg);
-          setDieSvg('dieArtZone', zone.svg);
-          cardAct.classList.remove('rolling');
-          cardZone.classList.remove('rolling');
-          rolling = false;
-          syncHud();
-        }, 620);
-      }
-
-      function renderVerdicts() {
-        const box = document.getElementById('verdictsLines');
-        if (!decisions.length) {
-          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>';
-          return;
-        }
-        box.innerHTML = decisions.map(d =>
-          `<div><span class="verdict-who">${d.decider} → ${d.subject}</span>${d.act} ${d.zone}</div>`
-        ).join('');
-      }
-
-      document.getElementById('rollBtn').addEventListener('click', rollCurrent);
-
-      document.getElementById('rerollBtn').addEventListener('click', () => {
-        if (sealed || rolling || step >= TOTAL_DECISIONS || !current || rerollsLeft <= 0) return;
-        rerollsLeft--;
-        current = null;
-        rollCurrent();
-      });
-
-      document.getElementById('imposeBtn').addEventListener('click', () => {
-        if (sealed || rolling || step >= TOTAL_DECISIONS || !current) return;
-        const pair = pairForStep(step);
-        decisions.push({ ...pair, ...current });
-        renderVerdicts();
-
-        step++;
-        current = null;
-        rerollsLeft = 1;
-        setDieSvg('dieArtAct', '');
-        setDieSvg('dieArtZone', '');
-        syncHud();
-      });
-
-      document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || step < TOTAL_DECISIONS) return;
-        sealed = true;
-        const btn = document.getElementById('sealBtn');
-        btn.disabled = true;
-        btn.textContent = 'Sceau posé';
-
-        const summary = decisions.map(d => `${d.decider} → ${d.subject}: ${d.act} ${d.zone}`).join(' · ');
-        const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Sceau de cire posé sur la corniche V.';
-        banner.classList.add('visible');
-
-        try {
-          window.parent.postMessage({
-            type: 'SALON_DOOR_COMPLETE',
-            circleId: 'wrath',
-            doorNum: 'V',
-            finality: { type: 'proxy', summary }
-          }, '*');
-        } catch (_) {}
-
-        syncHud();
-      });
-
-      window.addEventListener('message', (event) => {
-        const data = event?.data;
-        if (!data || data.type !== 'PURGATORY_CONFIG') return;
-        if (data.pact) {
-          pact = data.pact;
-          syncHud();
-        }
-      });
-
-      setDieSvg('dieArtAct', ACTS[0].svg);
-      setDieSvg('dieArtZone', ZONES[0].svg);
-      syncHud();
-    });
+    function build(id, list) {
+      const el = document.getElementById(id); el.innerHTML = '';
+      list.slice(0, 6).forEach((t, i) => { const d = document.createElement('div'); d.className = `face ${CLASSES[i]}`; d.textContent = t; el.appendChild(d); });
+    }
+    function clack() {
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const t = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = 'triangle'; o.frequency.setValueAtTime(640, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.06);
+        g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+        o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + 0.08);
+      } catch (_) {}
+    }
+    function syncPill() {
+      const rem = Math.max(0, 2 - rolls);
+      document.getElementById('remainingPill').textContent = rem === 0 ? 'Sceau posé' : `${rem} restant${rem > 1 ? 's' : ''}`;
+    }
+    function roll() {
+      if (rolling || sealed) return;
+      rolling = true; document.getElementById('rollBtn').disabled = true;
+      const i1 = Math.floor(Math.random() * 6), i2 = Math.floor(Math.random() * 6);
+      const spin = (idx, cId, aId, tIdx, dur, delay) => setTimeout(() => {
+        const a = document.getElementById(aId), c = document.getElementById(cId), r = ROT[tIdx];
+        st[idx] = { rx: Math.round(st[idx].rx / 360) * 360 + 1080 + r.rx, ry: Math.round(st[idx].ry / 360) * 360 + 1080 + r.ry };
+        a.classList.add('lifted'); c.style.transition = `transform ${dur}ms cubic-bezier(0.14,0.88,0.22,1.04)`;
+        c.style.transform = `rotateX(${st[idx].rx}deg) rotateY(${st[idx].ry}deg)`;
+        setTimeout(() => { a.classList.remove('lifted'); clack(); }, Math.round(dur * 0.55));
+      }, delay);
+      spin(0, 'cube1', 'anchor1', i1, 1700, 0); spin(1, 'cube2', 'anchor2', i2, 1820, 140);
+      setTimeout(() => {
+        const actor = rolls === 0 ? (pact.p2?.name || 'Joueur II') : (pact.p1?.name || 'Joueur I');
+        const target = rolls === 0 ? (pact.p1?.name || 'Joueur I') : (pact.p2?.name || 'Joueur II');
+        document.getElementById('resultPlaque').innerHTML = `<span style="font-size:0.76rem;letter-spacing:0.18em;color:var(--gold-champagne);">${actor} · ${target}</span><span>${ACTS[i1]} · ${ZONES[i2]}</span>`;
+        rolls++; rolling = false; syncPill();
+        if (rolls >= 2) {
+          sealed = true; document.getElementById('rollBtn').textContent = 'Sceau posé';
+          try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'wrath', doorNum: 'V', finality: { type: 'proxy', summary: `${actor} · ${ACTS[i1]} ${ZONES[i2]}` } }, '*'); } catch (_) {}
+        } else document.getElementById('rollBtn').disabled = false;
+      }, 2050);
+    }
+    document.getElementById('rollBtn').addEventListener('click', roll);
+    document.getElementById('trayTrigger').addEventListener('click', roll);
+    window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) pact = e.data.pact; });
+    build('cube1', ACTS); build('cube2', ZONES); syncPill();
   </script>
 </body>
 </html>
