@@ -31,14 +31,9 @@
       min-height: 100dvh;
       color: var(--bone);
       font-family: var(--font-serif);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px 12px;
-      touch-action: none;
       overflow-x: hidden;
       background:
-        radial-gradient(circle at 50% 22%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.32) 0%, transparent 52%),
         repeating-linear-gradient(
           135deg,
           rgba(255, 255, 255, 0.014) 0px,
@@ -65,12 +60,18 @@
       mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
     }
 
-    .sheet {
+    .wrap {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 660px;
-      padding: 24px 18px 20px;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .sheet {
+      position: relative;
+      padding: 24px 18px 22px;
       border-radius: 18px;
       border: 1px solid rgba(227, 168, 114, 0.42);
       background:
@@ -81,17 +82,6 @@
         inset 0 0 0 1px rgba(143, 22, 38, 0.3);
       text-align: center;
     }
-
-    .sheet::before, .sheet::after {
-      content: "✦";
-      position: absolute;
-      top: 12px;
-      font-size: 12px;
-      color: var(--brass-light);
-      opacity: 0.72;
-    }
-    .sheet::before { left: 16px; }
-    .sheet::after { right: 16px; }
 
     .kicker {
       font-family: var(--font-display);
@@ -107,24 +97,30 @@
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
       text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
 
     .sub {
       font-style: italic;
       color: var(--ash);
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       font-size: 16px;
     }
 
     .hud {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
+      justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3);
       font-family: var(--font-display);
       font-size: 10px;
       letter-spacing: 0.2em;
@@ -132,65 +128,127 @@
       color: var(--brass-light);
     }
 
-    .hud-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.55);
-      background: rgba(74, 13, 22, 0.3);
+    .hidden { display: none !important; }
+
+    /* Grille de sélection des 3 tickets */
+    .ticket-pool {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 9px;
+      margin-bottom: 18px;
     }
 
-    .stage-wrap {
+    .pool-card {
+      padding: 14px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.36);
+      background:
+        repeating-linear-gradient(135deg, rgba(227,168,114,0.06) 0 2px, transparent 2px 9px),
+        linear-gradient(165deg, rgba(46, 13, 18, 0.92), rgba(10, 5, 6, 0.98));
+      color: var(--brass-light);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .pool-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--bone);
+    }
+    .pool-card.taken {
+      opacity: 0.24;
+      cursor: default;
+      text-decoration: line-through;
+    }
+    .pool-card.picked-now {
+      border-color: var(--bone);
+      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
+      color: var(--bone);
+    }
+
+    /* Phase de grattage */
+    .scratch-stage {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .ticket-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
-      max-height: 360px;
+      max-width: 520px;
+      height: 180px;
+      margin: 0 auto;
       border-radius: 14px;
       overflow: hidden;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(143, 22, 38, 0.22);
-      background: radial-gradient(circle at 50% 48%, rgba(143, 22, 38, 0.38), #070404 78%);
-      margin-bottom: 12px;
+      border: 1.5px solid rgba(227, 168, 114, 0.65);
+      background: radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.32), #090405 85%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8), inset 0 0 24px rgba(0, 0, 0, 0.8);
+      touch-action: none;
     }
-    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
+    .ticket-truth {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 20px;
+      text-align: center;
     }
-    @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
-
-    .btn-ritual {
-      padding: 10px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.52);
-      background: linear-gradient(180deg, rgba(143, 22, 38, 0.28), rgba(18, 8, 9, 0.94));
-      color: var(--bone);
+    .truth-cat {
       font-family: var(--font-display);
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
-      cursor: pointer;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      color: var(--brass-light);
+      margin-bottom: 6px;
     }
-    .btn-ritual:hover:not(:disabled) {
-      border-color: var(--bone);
-      box-shadow: 0 0 16px rgba(143, 22, 38, 0.45);
+    .truth-text {
+      font-size: clamp(18px, 4vw, 22px);
+      line-height: 1.3;
+      color: var(--bone);
     }
-    .btn-ritual:disabled { opacity: 0.38; cursor: default; }
 
-    .trace-log {
+    .ticket-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
       text-align: left;
-      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+    .result-col {
+      padding: 14px;
       border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.26);
+      border: 1px solid rgba(227, 168, 114, 0.28);
       background: rgba(6, 3, 4, 0.82);
+    }
+    .result-col h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .result-col ul {
+      margin: 0;
+      padding-left: 16px;
+      display: grid;
+      gap: 6px;
       font-size: 15px;
-      font-style: italic;
-      color: var(--ash);
-      min-height: 54px;
+      color: var(--bone);
     }
 
     .btn-seal {
@@ -202,7 +260,7 @@
       color: var(--bone);
       font-family: var(--font-display);
       font-size: 12px;
-      letter-spacing: 0.28em;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
@@ -211,257 +269,287 @@
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="kicker">Corniche I · The Lovers</div>
-    <h1>Luxure</h1>
-    <p class="sub">Frotte la plaque de cuir et de cire — trois couches cèdent avant l’aveu.</p>
+  <main class="wrap">
+    <section class="sheet">
+      <div class="kicker">Corniche I · The Lovers</div>
+      <h1>Luxure</h1>
+      <p class="sub" id="phaseSub">Chaque joueur choisit trois tickets scellés, puis les gratte pour affronter la vérité.</p>
 
-    <div class="hud">
-      <span id="layerLabel" class="hud-pill">Couche I · Corset</span>
-      <span id="revealPct" class="hud-pill">0 % délacé</span>
-      <span id="turnActor" class="hud-pill">Main : Âme I</span>
-    </div>
+      <div class="hud">
+        <span class="pill" id="actorPill">Tour : Âme I</span>
+        <span class="pill" id="counterPill">0 / 3 choisis</span>
+      </div>
 
-    <div class="stage-wrap">
-      <canvas id="veilCanvas"></canvas>
-    </div>
+      <!-- PHASE 1 : CHOIX DES 3 TICKETS -->
+      <div id="pickPhase">
+        <div class="ticket-pool" id="ticketPool"></div>
+        <button id="confirmPickBtn" class="btn-seal" type="button" disabled>Passer au grattage</button>
+      </div>
 
-    <div class="controls">
-      <button id="breathBtn" class="btn-ritual" type="button">Souffle brûlant (2)</button>
-      <button id="keepFoldBtn" class="btn-ritual" type="button">Garder un lacet</button>
-      <button id="dropAllBtn" class="btn-ritual" type="button">Rompre l’agrafe</button>
-    </div>
+      <!-- PHASE 2 : GRATTAGE DES TICKETS -->
+      <div id="scratchPhase" class="hidden">
+        <div class="scratch-stage">
+          <div class="ticket-frame">
+            <div class="ticket-truth">
+              <div class="truth-cat" id="truthCat">Lingerie</div>
+              <div class="truth-text" id="truthText"></div>
+            </div>
+            <canvas id="scratchCanvas" class="ticket-canvas"></canvas>
+          </div>
+          <div style="font-style:italic;color:var(--ash);font-size:15px;" id="scratchHint">
+            Gratte la pellicule de cuivre et de cire pour révéler la vérité.
+          </div>
+        </div>
+        <button id="nextTicketBtn" class="btn-seal" type="button" disabled>Ticket suivant</button>
+      </div>
 
-    <div class="trace-log" id="traceLog">
-      Glisse le doigt sur l’obsidienne pour faire céder le premier laçage.
-    </div>
-
-    <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
+      <!-- PHASE 3 : BILAN & SCELLEMENT -->
+      <div id="finalPhase" class="hidden">
+        <div class="results-grid" id="resultsGrid"></div>
+        <button id="sealBtn" class="btn-seal" type="button">Poser le sceau de cire</button>
+      </div>
+    </section>
   </main>
 
   <script>
-    const LAYERS = [
-      { name: 'Couche I · Corset',   under: 'Le buscle cède sous la paume',       color: '#2c0b10', lacing: 'rgba(227, 168, 114, 0.42)', threshold: 0.58 },
-      { name: 'Couche II · Laçage',  under: 'Le ruban carmin glisse hors des œillets', color: '#4d0f1a', lacing: 'rgba(242, 228, 206, 0.36)', threshold: 0.62 },
-      { name: 'Couche III · Étole',  under: 'La peau nue prise dans la lueur de cuivre', color: '#160809', lacing: 'rgba(184, 107, 61, 0.48)', threshold: 0.65 }
+    // 36 vérités autour du vêtement, de la lingerie et du dévoilement
+    const DECK = [
+      { cat: 'Lingerie', text: 'Garde uniquement la dentelle, sans rien par-dessus jusqu’à la fin du cercle.' },
+      { cat: 'Lingerie', text: 'Change de bas ou de sous-vêtement pour quelque chose de noir ou de carmin.' },
+      { cat: 'Lingerie', text: 'Retire le soutien-gorge (ou le haut intérieur) et laisse-le posé en évidence.' },
+      { cat: 'Lingerie', text: 'Laisse une bretelle glissée sur l’épaule sans la remonter.' },
+      { cat: 'Lingerie', text: 'Dévoile la ceinture ou l’élastique de lingerie pendant tout le reste de l’épreuve.' },
+      { cat: 'Lingerie', text: 'Choisis un ensemble assorti pour l’autre — ou désigne ce qu’il retire.' },
+      { cat: 'Vêtement', text: 'Retire la couche extérieure (veste, pull ou chemise) d’un seul geste lent.' },
+      { cat: 'Vêtement', text: 'Déboutonne les trois premiers boutons du haut et garde-les ainsi.' },
+      { cat: 'Vêtement', text: 'Remonte ou retrousse les manches au-dessus des coudes.' },
+      { cat: 'Vêtement', text: 'Enlève tes chaussures et chaussettes : pieds nus sur le sol.' },
+      { cat: 'Vêtement', text: 'Dénoue ta ceinture ou laisse-la ouverte pendant les trois prochains tours.' },
+      { cat: 'Vêtement', text: 'Passe un vêtement de l’autre par-dessus toi pendant deux minutes.' },
+      { cat: 'Lingerie', text: 'Reste en sous-vêtements seulement, recouvert d’un seul tissu léger.' },
+      { cat: 'Lingerie', text: 'Laisse l’autre ajuster — ou défaire — le fermoir dans ton dos.' },
+      { cat: 'Lingerie', text: 'Choisis une pièce de lingerie à garder jusqu’au dernier cercle.' },
+      { cat: 'Vêtement', text: 'Retire le bas principal (pantalon ou jupe) et pose-le hors de portée.' },
+      { cat: 'Vêtement', text: 'Laisse le col complètement ouvert et la nuque découverte.' },
+      { cat: 'Vêtement', text: 'Échange un vêtement avec l’autre sans parler.' },
+      { cat: 'Accessoire', text: 'Garde un foulard, une cravate ou un ruban noué autour du poignet.' },
+      { cat: 'Accessoire', text: 'Retire tous les bijoux ou montres, sauf une seule pièce.' },
+      { cat: 'Accessoire', text: 'Attache tes cheveux — ou défais-les entièrement devant l’autre.' },
+      { cat: 'Accessoire', text: 'Porte un accessoire de cuir ou de métal choisi par l’autre.' },
+      { cat: 'Accessoire', text: 'Garde un bandeau ou un tissu plié posé sur les yeux pendant un tour.' },
+      { cat: 'Accessoire', text: 'Offre un lacet ou un ruban à l’autre comme gage de ce cercle.' },
+      { cat: 'Vérité', text: 'Avoue la pièce de lingerie ou le vêtement que tu préfères voir sur l’autre.' },
+      { cat: 'Vérité', text: 'Décris à voix basse ce que tu aurais retiré en premier ce soir.' },
+      { cat: 'Vérité', text: 'Nomme une matière (soie, cuir, dentelle, résille) qui t’attire immédiatement.' },
+      { cat: 'Vérité', text: 'Dis quelle tenue de l’autre te fait perdre le fil le plus vite.' },
+      { cat: 'Vérité', text: 'Avoue si tu préfères déshabiller lentement ou tout faire tomber d’un coup.' },
+      { cat: 'Vérité', text: 'Révèle un détail vestimentaire que tu caches d’habitude.' },
+      { cat: 'Geste', text: 'Laisse l’autre retirer une seule pièce de son choix, sans l’aider.' },
+      { cat: 'Geste', text: 'Reste immobile pendant que l’autre replace un pli ou une bretelle.' },
+      { cat: 'Geste', text: 'Déshabille une pièce en tournant le dos, puis reviens face à l’autre.' },
+      { cat: 'Geste', text: 'Garde les mains dans le dos pendant que l’autre choisit ce qui reste.' },
+      { cat: 'Geste', text: 'Replie lentement une pièce retirée et pose-la aux pieds de l’autre.' },
+      { cat: 'Geste', text: 'Termine ce cercle en ne gardant qu’une seule pièce que tu n’as pas choisie.' }
     ];
 
+    // Mélange Fisher-Yates
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
     let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
-    let layerIdx = 0;
-    let brushRadius = 26;
-    let breathCharges = 2;
-    let keptFolds = [];
-    let drawing = false;
+    let pool = shuffle(DECK).slice(0, 18); // 18 tickets tirés parmi les 36 à chaque partie
+    let taken = new Set();
+    let picks = { p1: [], p2: [] };
+    let currentPicker = 'p1';
+
+    let scratchQueue = [];
+    let scratchIndex = 0;
+    let isDrawing = false;
+    let revealed = false;
+    let strokeCount = 0;
     let sealed = false;
-    let sampleCounter = 0;
 
-    const canvas = document.getElementById('veilCanvas');
+    const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
-    const maskCanvas = document.createElement('canvas');
-    const maskCtx = maskCanvas.getContext('2d');
 
-    function resizeCanvases() {
+    function nameOf(key) {
+      return pact?.[key]?.name || (key === 'p1' ? 'Âme I' : 'Âme II');
+    }
+
+    function renderPool() {
+      const box = document.getElementById('ticketPool');
+      box.innerHTML = '';
+      pool.forEach((_, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isPickedNow = picks[currentPicker].includes(idx);
+        const isTakenOther = taken.has(idx) && !isPickedNow;
+        btn.className = `pool-card ${isPickedNow ? 'picked-now' : ''} ${isTakenOther ? 'taken' : ''}`;
+        btn.textContent = `Ticket ${idx + 1}`;
+        btn.disabled = isTakenOther;
+        btn.addEventListener('click', () => togglePick(idx));
+        box.appendChild(btn);
+      });
+
+      document.getElementById('actorPill').textContent = `Choix : ${nameOf(currentPicker)}`;
+      document.getElementById('counterPill').textContent = `${picks[currentPicker].length} / 3 choisis`;
+      document.getElementById('confirmPickBtn').disabled = picks[currentPicker].length !== 3;
+      document.getElementById('confirmPickBtn').textContent =
+        currentPicker === 'p1' ? `Valider pour ${nameOf('p1')} → ${nameOf('p2')}` : 'Affronter la vérité (gratter)';
+    }
+
+    function togglePick(idx) {
+      const list = picks[currentPicker];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) {
+        list.splice(pos, 1);
+        taken.delete(idx);
+      } else if (list.length < 3 && !taken.has(idx)) {
+        list.push(idx);
+        taken.add(idx);
+      }
+      renderPool();
+    }
+
+    document.getElementById('confirmPickBtn').addEventListener('click', () => {
+      if (picks[currentPicker].length !== 3) return;
+      if (currentPicker === 'p1') {
+        currentPicker = 'p2';
+        renderPool();
+      } else {
+        startScratchPhase();
+      }
+    });
+
+    function startScratchPhase() {
+      document.getElementById('pickPhase').classList.add('hidden');
+      document.getElementById('scratchPhase').classList.remove('hidden');
+      document.getElementById('phaseSub').textContent = 'Gratte chaque ticket au doigt pour découvrir ce qu’il impose.';
+
+      scratchQueue = [];
+      for (let i = 0; i < 3; i++) {
+        scratchQueue.push({ owner: 'p1', card: pool[picks.p1[i]] });
+        scratchQueue.push({ owner: 'p2', card: pool[picks.p2[i]] });
+      }
+      scratchIndex = 0;
+      loadTicket(0);
+    }
+
+    function paintFoil() {
       const rect = canvas.getBoundingClientRect();
-      const w = Math.max(300, Math.round(rect.width));
-      const h = Math.max(220, Math.round(rect.height));
-      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = Math.max(280, Math.round(rect.width));
+      canvas.height = Math.max(150, Math.round(rect.height));
 
-      const prevMask = document.createElement('canvas');
-      prevMask.width = maskCanvas.width;
-      prevMask.height = maskCanvas.height;
-      if (maskCanvas.width && maskCanvas.height) {
-        prevMask.getContext('2d').drawImage(maskCanvas, 0, 0);
-      }
-
-      canvas.width = w;
-      canvas.height = h;
-      maskCanvas.width = w;
-      maskCanvas.height = h;
-
-      paintLayerMask(LAYERS[Math.min(layerIdx, LAYERS.length - 1)]);
-      if (prevMask.width && prevMask.height && layerIdx < LAYERS.length) {
-        maskCtx.globalCompositeOperation = 'destination-out';
-        maskCtx.drawImage(prevMask, 0, 0, w, h);
-        maskCtx.globalCompositeOperation = 'source-over';
-      }
-      renderScene(computeClearedRatio());
-    }
-
-    function paintLayerMask(layer) {
-      maskCtx.globalCompositeOperation = 'source-over';
-      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-      maskCtx.fillStyle = layer.color;
-      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
-
-      // Laçage croisé en diagonale
-      maskCtx.strokeStyle = layer.lacing;
-      maskCtx.lineWidth = 1.4;
-      const step = 28;
-      for (let i = -maskCanvas.height; i < maskCanvas.width + maskCanvas.height; i += step) {
-        maskCtx.beginPath();
-        maskCtx.moveTo(i, 0);
-        maskCtx.lineTo(i - maskCanvas.height, maskCanvas.height);
-        maskCtx.stroke();
-
-        maskCtx.beginPath();
-        maskCtx.moveTo(i, 0);
-        maskCtx.lineTo(i + maskCanvas.height, maskCanvas.height);
-        maskCtx.stroke();
-      }
-    }
-
-    function drawUnderArt(ratio) {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.64);
-      grad.addColorStop(0, 'rgba(143, 22, 38, 0.45)');
-      grad.addColorStop(0.55, 'rgba(74, 13, 22, 0.3)');
-      grad.addColorStop(1, '#060304');
+      ctx.globalCompositeOperation = 'source-over';
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#4f2918');
+      grad.addColorStop(0.5, '#7a1c24');
+      grad.addColorStop(1, '#2a0d11');
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Anneaux rituels & axe de symétrie
-      ctx.save();
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.58)';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.5, w * 0.25, h * 0.33, 0, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.35)';
+      ctx.lineWidth = 1;
+      for (let i = -canvas.height; i < canvas.width + canvas.height; i += 24) {
+        ctx.beginPath();
+        ctx.moveTo(i, 0);
+        ctx.lineTo(i + canvas.height, canvas.height);
+        ctx.stroke();
+      }
 
-      ctx.strokeStyle = 'rgba(143, 22, 38, 0.72)';
-      ctx.beginPath();
-      ctx.moveTo(w * 0.5, h * 0.12);
-      ctx.lineTo(w * 0.5, h * 0.88);
-      ctx.stroke();
-
-      const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
       ctx.fillStyle = '#f2e4ce';
-      ctx.font = '600 18px "Cinzel", serif';
+      ctx.font = '600 15px "Cinzel", serif';
       ctx.textAlign = 'center';
-      ctx.fillText(layer.under, w * 0.5, h * 0.5);
-
-      ctx.fillStyle = '#e3a872';
-      ctx.font = 'italic 15px "Cormorant Garamond", serif';
-      ctx.fillText(`Délacé à ${Math.round(ratio * 100)} %`, w * 0.5, h * 0.61);
-      ctx.restore();
+      ctx.fillText('GRATTEZ POUR AFFRONTER LA VÉRITÉ', canvas.width / 2, canvas.height / 2 + 5);
     }
 
-    function computeClearedRatio() {
-      const data = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
-      let transparent = 0;
-      const step = 16;
-      let total = 0;
-      for (let i = 3; i < data.length; i += 4 * step) {
-        total++;
-        if (data[i] < 90) transparent++;
-      }
-      return total ? transparent / total : 0;
-    }
-
-    function renderScene(ratio) {
-      drawUnderArt(ratio);
-      if (layerIdx < LAYERS.length) {
-        ctx.drawImage(maskCanvas, 0, 0);
-      }
-      updateHud(ratio);
-    }
-
-    function currentActor() {
-      return layerIdx % 2 === 0 ? pact.p1.name : pact.p2.name;
-    }
-
-    function updateHud(ratio) {
-      const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
-      document.getElementById('layerLabel').textContent = sealed ? 'Trois couches cédées' : layer.name;
-      document.getElementById('revealPct').textContent = `${Math.min(100, Math.round(ratio * 100))} % délacé`;
-      document.getElementById('turnActor').textContent = `Main : ${currentActor()}`;
+    function loadTicket(index) {
+      const item = scratchQueue[index];
+      revealed = false;
+      strokeCount = 0;
+      document.getElementById('actorPill').textContent = `Pour : ${nameOf(item.owner)}`;
+      document.getElementById('counterPill').textContent = `Ticket ${index + 1} / ${scratchQueue.length}`;
+      document.getElementById('truthCat').textContent = `${item.card.cat} · ${nameOf(item.owner)}`;
+      document.getElementById('truthText').textContent = item.card.text;
+      document.getElementById('nextTicketBtn').disabled = true;
+      document.getElementById('nextTicketBtn').textContent =
+        index === scratchQueue.length - 1 ? 'Voir le bilan' : 'Ticket suivant';
+      document.getElementById('scratchHint').textContent = 'Gratte la pellicule de cuivre et de cire.';
+      paintFoil();
     }
 
     function scratchAt(clientX, clientY) {
-      if (sealed || layerIdx >= LAYERS.length) return;
+      if (revealed) return;
       const rect = canvas.getBoundingClientRect();
       const x = (clientX - rect.left) * (canvas.width / rect.width);
       const y = (clientY - rect.top) * (canvas.height / rect.height);
 
-      maskCtx.globalCompositeOperation = 'destination-out';
-      const grad = maskCtx.createRadialGradient(x, y, 2, x, y, brushRadius);
-      grad.addColorStop(0, 'rgba(0,0,0,1)');
-      grad.addColorStop(1, 'rgba(0,0,0,0)');
-      maskCtx.fillStyle = grad;
-      maskCtx.beginPath();
-      maskCtx.arc(x, y, brushRadius, 0, Math.PI * 2);
-      maskCtx.fill();
-      maskCtx.globalCompositeOperation = 'source-over';
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalCompositeOperation = 'source-over';
 
-      sampleCounter++;
-      const ratio = sampleCounter % 3 === 0 ? computeClearedRatio() : undefined;
-      if (ratio !== undefined) {
-        renderScene(ratio);
-        const layer = LAYERS[layerIdx];
-        if (ratio >= layer.threshold) {
-          advanceLayer(`${currentActor()} a fait céder ${layer.name.toLowerCase()}.`);
+      strokeCount++;
+      if (strokeCount % 5 === 0) {
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let clear = 0;
+        let total = 0;
+        for (let i = 3; i < data.length; i += 4 * 20) {
+          total++;
+          if (data[i] < 100) clear++;
         }
-      } else {
-        ctx.drawImage(maskCanvas, 0, 0);
+        if (total && clear / total >= 0.45) {
+          revealed = true;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          document.getElementById('scratchHint').textContent = 'Vérité révélée.';
+          document.getElementById('nextTicketBtn').disabled = false;
+        }
       }
     }
 
-    function advanceLayer(note) {
-      document.getElementById('traceLog').textContent = note;
-      layerIdx++;
-      brushRadius = 26;
-      if (layerIdx >= LAYERS.length) {
-        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
-        renderScene(1);
-        document.getElementById('breathBtn').disabled = true;
-        document.getElementById('keepFoldBtn').disabled = true;
-        document.getElementById('dropAllBtn').disabled = true;
-        document.getElementById('sealBtn').disabled = false;
-        document.getElementById('traceLog').textContent = 'Les trois couches sont tombées. Pose le sceau pour remonter.';
+    canvas.addEventListener('pointerdown', (e) => { isDrawing = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointermove', (e) => { if (isDrawing) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { isDrawing = false; });
+
+    document.getElementById('nextTicketBtn').addEventListener('click', () => {
+      if (!revealed) return;
+      scratchIndex++;
+      if (scratchIndex >= scratchQueue.length) {
+        showFinal();
       } else {
-        paintLayerMask(LAYERS[layerIdx]);
-        renderScene(0);
+        loadTicket(scratchIndex);
       }
+    });
+
+    function showFinal() {
+      document.getElementById('scratchPhase').classList.add('hidden');
+      document.getElementById('finalPhase').classList.remove('hidden');
+      document.getElementById('actorPill').textContent = 'Six vérités révélées';
+      document.getElementById('counterPill').textContent = 'Corniche I';
+      document.getElementById('phaseSub').textContent = 'Tout ce qui a été découvert doit être assumé avant de sceller.';
+
+      const grid = document.getElementById('resultsGrid');
+      grid.innerHTML = ['p1', 'p2'].map(k => {
+        const items = scratchQueue.filter(q => q.owner === k).map(q => `<li><strong>${q.card.cat}</strong> — ${q.card.text}</li>`).join('');
+        return `<div class="result-col"><h3>${nameOf(k)}</h3><ul>${items}</ul></div>`;
+      }).join('');
     }
-
-    canvas.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
-    window.addEventListener('pointerup', () => { drawing = false; });
-
-    document.getElementById('breathBtn').addEventListener('click', () => {
-      if (sealed || breathCharges <= 0 || layerIdx >= LAYERS.length) return;
-      breathCharges--;
-      brushRadius = 46;
-      document.getElementById('breathBtn').textContent = `Souffle brûlant (${breathCharges})`;
-      document.getElementById('traceLog').textContent = 'La chaleur élargit l’empreinte ; le cuir cède plus vite.';
-      if (breathCharges === 0) document.getElementById('breathBtn').disabled = true;
-    });
-
-    document.getElementById('keepFoldBtn').addEventListener('click', () => {
-      if (sealed || layerIdx >= LAYERS.length) return;
-      const layer = LAYERS[layerIdx];
-      keptFolds.push(layer.name);
-      advanceLayer(`${currentActor()} garde un lacet de ${layer.name.toLowerCase()} noué au poignet.`);
-    });
-
-    document.getElementById('dropAllBtn').addEventListener('click', () => {
-      if (sealed || layerIdx >= LAYERS.length) return;
-      const layer = LAYERS[layerIdx];
-      advanceLayer(`${currentActor()} rompt l’agrafe de ${layer.name.toLowerCase()} d’un seul geste.`);
-    });
 
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || layerIdx < LAYERS.length) return;
+      if (sealed) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
       btn.textContent = 'Sceau posé';
 
-      const foldsNote = keptFolds.length ? ` ; lacets gardés : ${keptFolds.join(', ').toLowerCase()}` : ' ; rien retenu';
-      const summary = `Trois couches délacées au toucher${foldsNote}.`;
-
+      const summary = `${nameOf('p1')} et ${nameOf('p2')} ont gratté et assumé 6 tickets (vêtements, lingerie & vérités).`;
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
@@ -477,12 +565,11 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        updateHud(computeClearedRatio());
+        renderPool();
       }
     });
 
-    window.addEventListener('resize', resizeCanvases);
-    resizeCanvases();
+    renderPool();
   </script>
 </body>
 </html>
