@@ -120,6 +120,25 @@
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--brass-light);
+      transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+    }
+
+    .pill.timer-running {
+      border-color: var(--brass-light);
+      background: rgba(184, 107, 61, 0.18);
+      color: var(--bone);
+    }
+
+    .pill.timer-urgent {
+      border-color: var(--magma);
+      background: rgba(201, 30, 55, 0.28);
+      color: #ffd6dc;
+      animation: timer-pulse 1s infinite ease-in-out;
+    }
+
+    @keyframes timer-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 30, 55, 0.35); }
+      50% { box-shadow: 0 0 12px 2px rgba(201, 30, 55, 0.65); }
     }
 
     .slot-machine {
@@ -185,9 +204,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
+
+    .timer-controls {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
 
     .btn-spin {
       padding: 14px 16px;
@@ -213,7 +238,41 @@
       text-transform: uppercase;
       cursor: pointer;
     }
-    .btn-spin:disabled, .btn-bank:disabled { opacity: 0.36; cursor: default; }
+    .btn-timer {
+      flex: 1;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.45);
+      background: rgba(74, 13, 22, 0.22);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-timer:hover:not(:disabled) {
+      border-color: var(--brass-light);
+      background: rgba(143, 22, 38, 0.35);
+    }
+    .btn-timer-reset {
+      flex: 0 0 auto;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.28);
+      background: transparent;
+      color: var(--ash);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-spin:disabled, .btn-bank:disabled, .btn-timer:disabled, .btn-timer-reset:disabled {
+      opacity: 0.36;
+      cursor: default;
+    }
 
     .result-panel {
       text-align: left;
@@ -284,6 +343,7 @@
       <div class="hud">
         <span class="pill" id="playerPill">Simon</span>
         <span class="pill" id="spinPill">Tirage 1 / 3</span>
+        <span class="pill" id="timerPill">02:00</span>
       </div>
 
       <section class="slot-machine" aria-label="Cylindres">
@@ -295,6 +355,11 @@
       <div class="controls">
         <button id="spinBtn" class="btn-spin" type="button">Lancer les cylindres</button>
         <button id="bankBtn" class="btn-bank" type="button" disabled>Conserver</button>
+      </div>
+
+      <div class="timer-controls">
+        <button id="timerBtn" class="btn-timer" type="button">Lancer le timer</button>
+        <button id="timerResetBtn" class="btn-timer-reset" type="button" disabled>Réinitialiser</button>
       </div>
 
       <section class="result-panel">
@@ -314,6 +379,7 @@
       const MAX_SPINS = 3;
       const BASE_CHANCES = [1.0, 0.66, 0.33];
       const BIAS = [0.18, -0.14];
+      const TIMER_DURATION = 120; // Durée en secondes (02:00)
 
       const GREED_SIGILS = {
         coin:    '<circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="12" stroke-dasharray="3 3"/><path d="M32 22v20M27 27h10M27 37h10"/>',
@@ -363,8 +429,77 @@
       let locked = [null, null];
       let sealed = false;
 
+      // État du timer
+      let timeLeft = TIMER_DURATION;
+      let timerInterval = null;
+      let timerRunning = false;
+
       const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Stéphanie');
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+      function formatTime(sec) {
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        return `${m}:${s}`;
+      }
+
+      function syncTimerUi() {
+        const pill = document.getElementById('timerPill');
+        const btn = document.getElementById('timerBtn');
+        const resetBtn = document.getElementById('timerResetBtn');
+
+        pill.textContent = timeLeft === 0 ? 'Temps écoulé' : formatTime(timeLeft);
+        pill.classList.toggle('timer-running', timerRunning && timeLeft > 15);
+        pill.classList.toggle('timer-urgent', (timerRunning && timeLeft <= 15) || timeLeft === 0);
+
+        if (timeLeft === 0) {
+          btn.textContent = 'Temps écoulé';
+          btn.disabled = true;
+        } else {
+          btn.disabled = false;
+          btn.textContent = timerRunning
+            ? 'Mettre en pause'
+            : (timeLeft < TIMER_DURATION ? 'Reprendre le timer' : 'Lancer le timer');
+        }
+
+        resetBtn.disabled = timeLeft === TIMER_DURATION && !timerRunning;
+      }
+
+      function stopTimer() {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+        }
+        timerRunning = false;
+        syncTimerUi();
+      }
+
+      function resetTimer() {
+        stopTimer();
+        timeLeft = TIMER_DURATION;
+        syncTimerUi();
+      }
+
+      function toggleTimer() {
+        if (timeLeft === 0) return;
+        if (timerRunning) {
+          stopTimer();
+          return;
+        }
+        timerRunning = true;
+        syncTimerUi();
+        timerInterval = setInterval(() => {
+          timeLeft = Math.max(0, timeLeft - 1);
+          if (timeLeft === 0) {
+            stopTimer();
+          } else {
+            syncTimerUi();
+          }
+        }, 1000);
+      }
+
+      document.getElementById('timerBtn').addEventListener('click', toggleTimer);
+      document.getElementById('timerResetBtn').addEventListener('click', resetTimer);
 
       function renderReel(idx, item) {
         document.getElementById(`reel${idx}`).innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
@@ -390,6 +525,7 @@
         bankBtn.textContent = currentAction ? 'Conserver' : 'Passer la main';
 
         document.getElementById('sealBtn').disabled = sealed || !doneBoth;
+        syncTimerUi();
       }
 
       function spinOnce() {
@@ -432,7 +568,7 @@
             const phrase = `${actor} ${chosen[0].text} : elle glisse ${chosen[1].text} et le conserve ${chosen[2].text} sous l’autorité de ${target}.`;
             currentAction = phrase;
             document.getElementById('resultMain').textContent = phrase;
-            document.getElementById('resultPrompt').textContent = 'Sentence arrêtée : conservez cet ordre.';
+            document.getElementById('resultPrompt').textContent = 'Sentence arrêtée : lisez les consignes, puis lancez le timer quand vous êtes prêts.';
             syncHud();
             return;
           }
@@ -489,6 +625,7 @@
       document.getElementById('sealBtn').addEventListener('click', () => {
         if (sealed || !(locked[0] && locked[1])) return;
         sealed = true;
+        stopTimer();
         const btn = document.getElementById('sealBtn');
         btn.disabled = true;
         btn.textContent = 'Sceau posé';
