@@ -6,229 +6,26 @@
   <title>VII · Orgueil — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --obsidian: #070404;
-      --leather: #140909;
-      --oxblood: #4a0d16;
-      --crimson: #8f1626;
-      --magma: #c91e37;
-      --brass-dark: #4f2918;
-      --brass: #b86b3d;
-      --brass-light: #e3a872;
-      --bone: #f2e4ce;
-      --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--bone);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 22%, rgba(201, 30, 55, 0.36) 0%, transparent 54%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
-        ),
-        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20vmax;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.22;
-      background: repeating-radial-gradient(
-        circle at 50% 50%,
-        transparent 0 46px,
-        rgba(227, 168, 114, 0.18) 47px 48px,
-        transparent 49px 96px
-      );
-      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 20px 14px 48px;
-    }
-
-    .sheet {
-      position: relative;
-      padding: 24px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.46);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.3), transparent 58%),
-        rgba(10, 5, 6, 0.96);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.92),
-        inset 0 0 0 1px rgba(143, 22, 38, 0.36);
-      text-align: center;
-    }
-
-    .kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    h1 {
-      margin: 6px 0 14px;
-      font-family: var(--font-display);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-      text-shadow: 0 4px 24px rgba(201, 30, 55, 0.65);
-    }
-
-    .reversal-banner {
-      padding: 15px 18px;
-      border-radius: 12px;
-      border: 1px solid rgba(227, 168, 114, 0.62);
-      background: linear-gradient(135deg, rgba(143, 22, 38, 0.36), rgba(20, 8, 9, 0.96));
-      margin-bottom: 14px;
-      font-size: 18px;
-      line-height: 1.42;
-      color: var(--bone);
-      animation: fadeDown 0.55s ease;
-    }
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .scale-stage {
-      position: relative;
-      height: 290px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(227, 168, 114, 0.58);
-      background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.28), #060304 82%);
-      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
-      cursor: pointer;
-    }
+    :root { --obsidian: #070404; --leather: #140909; --crimson: #8f1626; --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84; --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); background: radial-gradient(circle at 50% 22%, rgba(201,30,55,0.36) 0%, transparent 54%), linear-gradient(180deg, var(--obsidian), var(--leather)); }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 14px 48px; }
+    .sheet { padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227,168,114,0.46); background: rgba(10,5,6,0.96); text-align: center; }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
+    h1 { margin: 6px 0 14px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem,4.5vw,2.05rem); }
+    .reversal-banner { padding: 15px 18px; border-radius: 12px; border: 1px solid rgba(227,168,114,0.62); background: rgba(143,22,38,0.34); margin-bottom: 14px; font-size: 18px; line-height: 1.45; }
+    .scale-stage { height: 300px; border-radius: 16px; border: 1.5px solid rgba(227,168,114,0.58); background: #060304; overflow: hidden; cursor: pointer; }
     canvas { display: block; width: 100%; height: 100%; }
-
-    .rites-panel {
-      margin-top: 16px;
-      text-align: left;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.36);
-      background: rgba(12, 6, 7, 0.94);
-    }
-    .rites-head {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 10px;
-    }
-    .rites-list {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .rite-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(7, 4, 4, 0.92);
-      font-size: 16px;
-    }
-    .rite-row.done {
-      border-color: var(--crimson);
-      background: rgba(74, 13, 22, 0.36);
-    }
-    .btn-rite {
-      padding: 8px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      background: linear-gradient(135deg, #6e101d, #2c080e);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .btn-rite:disabled { opacity: 0.4; cursor: default; }
-
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .btn-ghost {
-      padding: 10px 15px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.45);
-      background: rgba(12, 6, 7, 0.9);
-      color: var(--brass-light);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .seal-banner {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.62);
-      background: rgba(143, 22, 38, 0.25);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
-    }
+    .sins-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 16px 0 14px; }
+    .sin-btn { padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.35); background: rgba(14,7,8,0.94); color: var(--bone); font-family: var(--font-display); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+    .sin-btn.selected { border-color: var(--bone); background: linear-gradient(135deg, var(--crimson), #4a0d16); }
+    .orders-box { text-align: left; padding: 15px 16px; border-radius: 12px; border: 1px solid rgba(227,168,114,0.32); background: rgba(6,3,4,0.88); margin-bottom: 14px; display: grid; gap: 8px; font-size: 17px; }
+    .seal-banner { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.62); background: rgba(143,22,38,0.25); font-style: italic; display: none; }
     .seal-banner.visible { display: block; }
-
-    .btn-seal {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
-      background: linear-gradient(135deg, #7d1020 0%, #2c080e 55%, #5c2d17 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(143, 22, 38, 0.52);
-    }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
-
+    .btn-seal { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light); background: linear-gradient(135deg, #7d1020, #2c080e); color: var(--bone); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; }
     .hidden { display: none; }
   </style>
 </head>
@@ -237,272 +34,90 @@
     <section class="sheet">
       <div class="kicker">Corniche VII</div>
       <h1>Orgueil</h1>
-
       <div id="reversalBanner" class="reversal-banner hidden"></div>
-
-      <div class="scale-stage" id="scaleStage" title="Cliquer sur la balance">
-        <canvas id="scaleCanvas"></canvas>
-      </div>
-
-      <section id="ritesPanel" class="rites-panel hidden">
-        <div class="rites-head" id="ritesHead">Trois épreuves de servitude</div>
-        <div id="ritesList" class="rites-list"></div>
-        <div class="actions-row">
-          <button id="cycleRitesBtn" class="btn-ghost" type="button">Changer les ordres</button>
-        </div>
+      <div class="scale-stage" id="scaleStage"><canvas id="scaleCanvas"></canvas></div>
+      <div id="ritesWrap" class="hidden">
+        <div id="sinsGrid" class="sins-grid"></div>
+        <div id="ordersBox" class="orders-box">Sélectionne deux des six péchés précédents pour révéler les ordres.</div>
         <div id="sealBanner" class="seal-banner"></div>
         <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le dernier cercle</button>
-      </section>
+      </div>
     </section>
   </main>
-
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const ORDER_SETS = [
-        [
-          'S’agenouiller à ses pieds et laisser poser ses talons sur l’épaule ou la nuque sans bouger.',
-          'Porter le collier ou la laisse en silence et avancer à son rythme sur un ordre bref.',
-          'Maintenir le front contre le cuir ou la botte jusqu’à ce qu’elle accorde le relâchement.'
-        ],
-        [
-          'S’offrir en appui à quatre pattes pendant qu’elle pose un talon sur le milieu du dos.',
-          'Lacer ou dénouer ses chaussures à genoux en gardant les yeux baissés.',
-          'Répéter à voix basse la formule de soumission dictée par l’ancienne dominée.'
-        ],
-        [
-          'Tenir ses poignets ou ses chevilles à découvert selon son caprice, sans réplique.',
-          'Accepter le pincement ou la claque d’avertissement en restant à genoux.',
-          'Présenter la gorge et la nuque à l’inspection jusqu’au sceau final.'
-        ]
+      const SINS = [
+        { id: 'lust', label: 'I · Luxure', order: 'Défaire l’ultime parure devant l’ancienne dominée et demeurer à genoux.' },
+        { id: 'gluttony', label: 'II · Gourmandise', order: 'Présenter la nuque et le poignet au marquage sans esquisser de recul.' },
+        { id: 'greed', label: 'III · Avarice', order: 'Remettre la clef des entraves et accepter le lien serré à double tour.' },
+        { id: 'sloth', label: 'IV · Paresse', order: 'Rester immobile sous le talon posé jusqu’à l’ordre de relèvement.' },
+        { id: 'wrath', label: 'V · Colère', order: 'Recevoir la sentence du fouet ou de la paume en silence absolu.' },
+        { id: 'envy', label: 'VI · Envie', order: 'Soutenir son regard de face pendant qu’elle dicte l’humiliation suivante.' }
       ];
+      let pact = { p1: { name: 'Joueur I', posture: 'mastery' }, p2: { name: 'Joueur II', posture: 'submission' } };
+      let tipped = false, tilt = 0, target = 0, picked = [], sealed = false;
+      const canvas = document.getElementById('scaleCanvas'), ctx = canvas.getContext('2d');
+      const roles = () => pact?.p2?.posture === 'mastery'
+        ? { former: pact.p2.name || 'Joueur II', now: pact.p1.name || 'Joueur I' }
+        : { former: pact?.p1?.name || 'Joueur I', now: pact?.p2?.name || 'Joueur II' };
 
-      let pact = {
-        p1: { name: 'Joueur I', posture: 'mastery' },
-        p2: { name: 'Joueur II', posture: 'submission' }
-      };
-      let tipped = false;
-      let setIdx = 0;
-      let doneFlags = [false, false, false];
-      let sealed = false;
-      let currentTilt = 0;
-      let targetTilt = 0;
-
-      const canvas = document.getElementById('scaleCanvas');
-      const ctx = canvas.getContext('2d');
-
-      function resolveRoles() {
-        const p1Master = pact?.p1?.posture === 'mastery';
-        const p2Master = pact?.p2?.posture === 'mastery';
-        if (p1Master && !p2Master) {
-          return { formerMaster: pact.p1.name || 'Joueur I', nowMaster: pact.p2.name || 'Joueur II' };
-        }
-        if (p2Master && !p1Master) {
-          return { formerMaster: pact.p2.name || 'Joueur II', nowMaster: pact.p1.name || 'Joueur I' };
-        }
-        return { formerMaster: pact?.p1?.name || 'Joueur I', nowMaster: pact?.p2?.name || 'Joueur II' };
-      }
-
-      function brassGrad(x0, y0, x1, y1) {
-        const g = ctx.createLinearGradient(x0, y0, x1, y1);
-        g.addColorStop(0, '#4f2918');
-        g.addColorStop(0.3, '#e3a872');
-        g.addColorStop(0.58, '#8f4c27');
-        g.addColorStop(0.85, '#f2e4ce');
-        g.addColorStop(1, '#3b1c10');
-        return g;
-      }
-
-      function resizeCanvas() {
-        const r = canvas.getBoundingClientRect();
-        canvas.width = Math.max(260, Math.round(r.width));
-        canvas.height = Math.max(210, Math.round(r.height));
-      }
-
-      function drawScale(now) {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        currentTilt += (targetTilt - currentTilt) * 0.07;
-        const cx = w * 0.5;
-        const topPivotY = h * 0.25;
-        const baseY = h * 0.9;
-        const armHalf = Math.min(w * 0.34, 185);
-
-        // Colonne centrale sculptée
-        ctx.fillStyle = brassGrad(cx - 26, topPivotY, cx + 26, baseY);
-        ctx.beginPath();
-        ctx.moveTo(cx - 5, topPivotY);
-        ctx.lineTo(cx - 12, baseY - 14);
-        ctx.lineTo(cx + 12, baseY - 14);
-        ctx.lineTo(cx + 5, topPivotY);
-        ctx.closePath();
-        ctx.fill();
-
-        // Socle à degrés
-        ctx.beginPath();
-        ctx.ellipse(cx, baseY - 6, 68, 12, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Fléau incliné
-        const beamY = topPivotY + Math.sin(currentTilt) * 32;
-        const leftX = cx - Math.cos(currentTilt) * armHalf;
-        const leftY = beamY - Math.sin(currentTilt) * armHalf;
-        const rightX = cx + Math.cos(currentTilt) * armHalf;
-        const rightY = beamY + Math.sin(currentTilt) * armHalf;
-
-        ctx.strokeStyle = brassGrad(leftX, leftY, rightX, rightY);
-        ctx.lineWidth = 6;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(leftX, leftY);
-        ctx.lineTo(rightX, rightY);
-        ctx.stroke();
-
-        // Chaînes et plateaux
-        const chainLen = 84;
-        [
-          { x: leftX, y: leftY, hot: tipped },
-          { x: rightX, y: rightY, hot: !tipped }
-        ].forEach(pan => {
-          ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(pan.x, pan.y);
-          ctx.lineTo(pan.x - 24, pan.y + chainLen);
-          ctx.moveTo(pan.x, pan.y);
-          ctx.lineTo(pan.x + 24, pan.y + chainLen);
-          ctx.moveTo(pan.x, pan.y);
-          ctx.lineTo(pan.x, pan.y + chainLen);
-          ctx.stroke();
-
-          ctx.fillStyle = pan.hot ? '#8f1626' : '#240b0e';
-          ctx.strokeStyle = '#e3a872';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.ellipse(pan.x, pan.y + chainLen, 36, 9, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
+      const grid = document.getElementById('sinsGrid');
+      SINS.forEach((s, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'sin-btn'; b.textContent = s.label;
+        b.addEventListener('click', () => {
+          if (sealed) return;
+          if (picked.includes(i)) picked = picked.filter(x => x !== i);
+          else if (picked.length < 2) picked.push(i);
+          grid.querySelectorAll('.sin-btn').forEach((el, k) => el.classList.toggle('selected', picked.includes(k)));
+          const r = roles();
+          document.getElementById('ordersBox').innerHTML = picked.length === 2
+            ? picked.map(k => `<div><strong>${r.now} → ${r.former} :</strong> ${SINS[k].order}</div>`).join('')
+            : 'Sélectionne deux des six péchés précédents pour révéler les ordres.';
+          document.getElementById('sealBtn').disabled = picked.length !== 2 || sealed;
         });
-
-        // Médaillon central
-        const pulse = 1 + Math.sin(now * 0.004) * 0.04;
-        ctx.fillStyle = tipped ? '#c91e37' : '#4f2918';
-        ctx.beginPath();
-        ctx.arc(cx, topPivotY, 14 * pulse, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#f2e4ce';
-        ctx.lineWidth = 1.8;
-        ctx.stroke();
-      }
-
-      function renderRites() {
-        const rev = resolveRoles();
-        document.getElementById('ritesHead').textContent =
-          `${rev.nowMaster} impose trois ordres à ${rev.formerMaster}`;
-
-        const orders = ORDER_SETS[setIdx % ORDER_SETS.length];
-        const list = document.getElementById('ritesList');
-        list.innerHTML = '';
-
-        orders.forEach((txt, i) => {
-          const row = document.createElement('div');
-          row.className = `rite-row ${doneFlags[i] ? 'done' : ''}`;
-
-          const span = document.createElement('div');
-          span.textContent = txt;
-
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'btn-rite';
-          btn.disabled = sealed || doneFlags[i];
-          btn.textContent = doneFlags[i] ? 'Accompli' : 'Accomplir';
-          btn.addEventListener('click', () => {
-            if (sealed) return;
-            doneFlags[i] = true;
-            renderRites();
-            syncSeal();
-          });
-
-          row.appendChild(span);
-          row.appendChild(btn);
-          list.appendChild(row);
-        });
-      }
-
-      function syncSeal() {
-        const allDone = doneFlags.every(Boolean);
-        document.getElementById('sealBtn').disabled = sealed || !allDone;
-      }
-
-      document.getElementById('scaleStage').addEventListener('click', () => {
-        if (tipped) return;
-        tipped = true;
-        targetTilt = 0.34;
-
-        const rev = resolveRoles();
-        const banner = document.getElementById('reversalBanner');
-        banner.textContent =
-          `Le péché d’orgueil a leurré ${rev.formerMaster} : tout ce qui semblait dominer n’était qu’un mirage. ${rev.nowMaster} prend la main et ${rev.formerMaster} passe au service.`;
-        banner.classList.remove('hidden');
-
-        document.getElementById('ritesPanel').classList.remove('hidden');
-        renderRites();
-        syncSeal();
+        grid.appendChild(b);
       });
 
-      document.getElementById('cycleRitesBtn').addEventListener('click', () => {
-        if (sealed) return;
-        setIdx++;
-        doneFlags = [false, false, false];
-        renderRites();
-        syncSeal();
+      document.getElementById('scaleStage').addEventListener('click', () => {
+        if (tipped) return; tipped = true; target = 0.36;
+        const r = roles();
+        const banner = document.getElementById('reversalBanner');
+        banner.textContent = `L’orgueil a leurré ${r.former} : tout ce qu’il croyait tenir n’était qu’un mirage. ${r.now} prend la main et ${r.former} passe au service.`;
+        banner.classList.remove('hidden');
+        document.getElementById('ritesWrap').classList.remove('hidden');
       });
 
       document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || !doneFlags.every(Boolean)) return;
-        sealed = true;
-        const btn = document.getElementById('sealBtn');
-        btn.disabled = true;
-        btn.textContent = 'Sceau posé';
-
-        const rev = resolveRoles();
-        const orders = ORDER_SETS[setIdx % ORDER_SETS.length];
-        const summary = `${rev.formerMaster} au service de ${rev.nowMaster} — ${orders.join(' · ')}`;
-
-        const banner = document.getElementById('sealBanner');
-        banner.textContent = 'L’orgueil est plié sous le sceau final.';
-        banner.classList.add('visible');
-
-        try {
-          window.parent.postMessage({
-            type: 'SALON_DOOR_COMPLETE',
-            circleId: 'pride',
-            doorNum: 'VII',
-            finality: { type: 'compulsion', summary }
-          }, '*');
-        } catch (_) {}
-
-        renderRites();
-        syncSeal();
+        if (sealed || picked.length !== 2) return;
+        sealed = true; const btn = document.getElementById('sealBtn'); btn.disabled = true; btn.textContent = 'Sceau posé';
+        const banner = document.getElementById('sealBanner'); banner.textContent = 'L’orgueil est plié sous le sceau final.'; banner.classList.add('visible');
+        const summary = picked.map(k => SINS[k].order).join(' · ');
+        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'pride', doorNum: 'VII', finality: { type: 'compulsion', summary } }, '*'); } catch (_) {}
       });
 
-      window.addEventListener('message', (event) => {
-        const data = event?.data;
-        if (!data || data.type !== 'PURGATORY_CONFIG') return;
-        if (data.pact) {
-          pact = data.pact;
-          if (tipped) renderRites();
-        }
-      });
-
-      function tick(now) {
-        drawScale(now);
-        requestAnimationFrame(tick);
+      function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(260, Math.round(r.width)); canvas.height = Math.max(220, Math.round(r.height)); }
+      function draw() {
+        tilt += (target - tilt) * 0.07;
+        const w = canvas.width, h = canvas.height, cx = w * 0.5, py = h * 0.24, by = h * 0.91, arm = Math.min(w * 0.34, 185);
+        ctx.clearRect(0, 0, w, h);
+        const g = ctx.createLinearGradient(cx - arm, py, cx + arm, by);
+        g.addColorStop(0, '#4f2918'); g.addColorStop(0.35, '#e3a872'); g.addColorStop(0.7, '#8f4c27'); g.addColorStop(1, '#f2e4ce');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.moveTo(cx - 5, py); ctx.lineTo(cx - 14, by - 14); ctx.lineTo(cx + 14, by - 14); ctx.lineTo(cx + 5, py); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(cx, by - 6, 76, 13, 0, 0, Math.PI * 2); ctx.fill();
+        const lx = cx - Math.cos(tilt) * arm, ly = py + Math.sin(tilt) * arm, rx = cx + Math.cos(tilt) * arm, ry = py - Math.sin(tilt) * arm;
+        ctx.strokeStyle = g; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(rx, ry); ctx.stroke();
+        [[lx, ly, tipped], [rx, ry, !tipped]].forEach(([x, y, hot]) => {
+          ctx.strokeStyle = 'rgba(227,168,114,0.72)'; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 28, y + 96); ctx.moveTo(x, y); ctx.lineTo(x + 28, y + 96); ctx.moveTo(x, y); ctx.lineTo(x, y + 96); ctx.stroke();
+          ctx.fillStyle = hot ? '#8f1626' : '#1b080b'; ctx.strokeStyle = '#e3a872'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(x, y + 96, 40, 10, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        });
+        ctx.fillStyle = tipped ? '#c91e37' : '#e3a872'; ctx.beginPath(); ctx.arc(cx, py, 14, 0, Math.PI * 2); ctx.fill();
+        requestAnimationFrame(draw);
       }
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      requestAnimationFrame(tick);
+      window.addEventListener('message', e => { if (e?.data?.type === 'PURGATORY_CONFIG' && e.data.pact) pact = e.data.pact; });
+      window.addEventListener('resize', resize); resize(); draw();
     });
   </script>
 </body>
