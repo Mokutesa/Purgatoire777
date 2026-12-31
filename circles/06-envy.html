@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VI · Envie — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1a110d;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.2) 0%, transparent 66%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .sheet {
+      width: 100%; max-width: 660px; padding: 26px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(18, 11, 9, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
+    .tilt-note {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
+      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    }
+
+    .triptych {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 540px) { .triptych { grid-template-columns: 1fr; } }
+
+    .blade {
+      padding: 18px 12px; border-radius: 14px;
+      border: 1px solid rgba(217, 155, 102, 0.4);
+      background: linear-gradient(175deg, rgba(44, 24, 17, 0.85), rgba(12, 7, 5, 0.96));
+      color: var(--ink-ivory); cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; gap: 8px; min-height: 146px; justify-content: space-between;
+    }
+    .blade.revealed { border-color: var(--ink-ivory); box-shadow: inset 0 0 18px rgba(217, 155, 102, 0.14); }
+    .blade-role { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--copper-bright); }
+    .blade-title { font-family: var(--font-display); font-size: 15px; letter-spacing: 0.12em; }
+    .blade-line { font-style: italic; font-size: 14px; color: var(--ink-sepia); }
+
+    .gaze-note {
+      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
+      font-size: 15px;
+    }
+
+    .btn-seal {
+      width: 100%; padding: 14px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.75);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">Sixième Cercle · Le Tarot de l’Ombre</div>
+    <h1>Envie</h1>
+    <p class="sub">La glace qui ne détourne pas — le regard tenu jusqu’à l’aveu.</p>
+    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+
+    <section class="triptych" id="triptych"></section>
+
+    <div class="gaze-note" id="gazeNote">
+      Retournez les trois lames en maintenant les yeux fixés sur l’autre sans détourner le visage.
+    </div>
+
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le sixième cercle</button>
+  </main>
+
+  <script>
+    const SLOTS = [
+      { role: 'L’Ombre',  lines: ['Ce que l’on convoite sans l’avouer', 'La part qui reste hors d’atteinte'] },
+      { role: 'Le Miroir', lines: ['Ce que l’autre renvoie de plus net', 'La ligne tenue sans paupière baissée'] },
+      { role: 'Le Seuil',  lines: ['L’instant où l’on cesse de se dérober', 'Le consentement muet de l’autre rive'] }
+    ];
+
+    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let revealed = [null, null, null];
+    let sealed = false;
+
+    function computeTiltText() {
+      const p1 = pact?.p1;
+      const p2 = pact?.p2;
+      if (!p1 || !p2) return 'Équilibre de la corniche';
+      if (p1.favored === 'envy' && p2.favored !== 'envy') return `La pente penche vers ${p1.name}`;
+      if (p2.favored === 'envy' && p1.favored !== 'envy') return `La pente penche vers ${p2.name}`;
+      if (p1.strained === 'envy' && p2.strained !== 'envy') return `Plus lourde pour ${p1.name}`;
+      if (p2.strained === 'envy' && p1.strained !== 'envy') return `Plus lourde pour ${p2.name}`;
+      return `${p1.name} & ${p2.name} · Équilibre`;
+    }
+
+    function renderTriptych() {
+      const box = document.getElementById('triptych');
+      box.innerHTML = '';
+      SLOTS.forEach((slot, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `blade ${revealed[idx] ? 'revealed' : ''}`;
+        const content = revealed[idx];
+        btn.innerHTML = `
+          <div class="blade-role">${slot.role}</div>
+          <div class="blade-title">${content ? 'Découverte' : 'Face cachée'}</div>
+          <div class="blade-line">${content || 'Appuyer pour soutenir le regard'}</div>
+        `;
+        btn.disabled = sealed || Boolean(content);
+        btn.addEventListener('click', () => flipBlade(idx));
+        box.appendChild(btn);
+      });
+    }
+
+    function flipBlade(idx) {
+      if (sealed || revealed[idx]) return;
+      const pool = SLOTS[idx].lines;
+      revealed[idx] = pool[Math.floor(Math.random() * pool.length)];
+      renderTriptych();
+
+      if (revealed.every(Boolean)) {
+        document.getElementById('gazeNote').textContent =
+          `Les trois lames sont à découvert : ${pact.p1.name} et ${pact.p2.name} ont soutenu le face-à-face jusqu’au bout.`;
+        document.getElementById('sealBtn').disabled = false;
+      }
+    }
+
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      if (sealed || !revealed.every(Boolean)) return;
+      sealed = true;
+      const btn = document.getElementById('sealBtn');
+      btn.disabled = true;
+      btn.textContent = 'Cercle scellé';
+
+      const summary = `Regard soutenu sur ${revealed.map(r => r.toLowerCase()).join(' · ')}.`;
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          circleId: 'envy',
+          doorNum: 'VI',
+          finality: {
+            type: 'gaze',
+            summary
+          }
+        }, '*');
+      } catch (_) {}
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'PURGATORY_CONFIG') return;
+      if (data.pact) {
+        pact = data.pact;
+        document.getElementById('tiltNote').textContent = computeTiltText();
+      }
+    });
+
+    renderTriptych();
+  </script>
+</body>
+</html>
