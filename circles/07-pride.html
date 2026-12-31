@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VII · Orgueil — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1c100c;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(122, 28, 36, 0.28) 0%, transparent 66%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .sheet {
+      width: 100%; max-width: 660px; padding: 26px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(18, 11, 9, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
+    .tilt-note {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
+      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    }
+
+    .yoke-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 540px) { .yoke-grid { grid-template-columns: 1fr; } }
+
+    .yoke-btn {
+      padding: 15px 12px; border-radius: 12px;
+      border: 1px solid rgba(217, 155, 102, 0.38);
+      background: linear-gradient(170deg, rgba(48, 23, 16, 0.86), rgba(13, 8, 6, 0.96));
+      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 15px; cursor: pointer;
+    }
+    .yoke-btn.selected {
+      border-color: var(--ink-ivory);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.62), rgba(75, 38, 23, 0.55));
+    }
+
+    .passes-box {
+      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
+      min-height: 98px; display: grid; gap: 6px; font-size: 15px;
+    }
+
+    .controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 16px; }
+    .btn-brass {
+      padding: 11px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.65);
+      background: rgba(75, 38, 23, 0.48);
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 11px;
+      letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-brass:disabled { opacity: 0.4; cursor: default; }
+
+    .btn-seal {
+      width: 100%; padding: 14px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.75);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">Septième Cercle · La Force</div>
+    <h1>Orgueil</h1>
+    <p class="sub">Le joug au sommet de la pente — la tenue imposée à celui qui mène.</p>
+    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+
+    <section class="yoke-grid" id="yokeGrid"></section>
+
+    <div class="controls">
+      <button id="passBtn" class="btn-brass" type="button" disabled>Soutenir une passe (0 / 3)</button>
+    </div>
+
+    <div class="passes-box" id="passesBox">
+      <div style="font-style:italic;color:var(--ink-sepia);">Choisissez d’abord la contrainte qui pèse sur la main haute, puis soutenez trois passes.</div>
+    </div>
+
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le sommet</button>
+  </main>
+
+  <script>
+    const TARGET_PASSES = 3;
+    const YOKES = [
+      { id: 'reins',     label: 'La bride immobile',   rule: 'celui qui commande ne se déplace plus sans accord' },
+      { id: 'silence', label: 'Le front découvert',    rule: 'celui qui commande parle à voix basse, sans détour' },
+      { id: 'hands',   label: 'Les mains liées',      rule: 'celui qui commande dicte sans toucher le premier' }
+    ];
+
+    let pact = { p1: { name: 'Âme I', posture: 'balanced' }, p2: { name: 'Âme II', posture: 'balanced' } };
+    let selectedYoke = null;
+    let passes = 0;
+    let sealed = false;
+
+    function leaderName() {
+      if (pact?.p1?.posture === 'mastery' && pact?.p2?.posture !== 'mastery') return pact.p1.name;
+      if (pact?.p2?.posture === 'mastery' && pact?.p1?.posture !== 'mastery') return pact.p2.name;
+      return pact?.p1?.name || 'Âme I';
+    }
+
+    function computeTiltText() {
+      const p1 = pact?.p1;
+      const p2 = pact?.p2;
+      if (!p1 || !p2) return 'Équilibre de la corniche';
+      if (p1.favored === 'pride' && p2.favored !== 'pride') return `La pente penche vers ${p1.name}`;
+      if (p2.favored === 'pride' && p1.favored !== 'pride') return `La pente penche vers ${p2.name}`;
+      if (p1.strained === 'pride' && p2.strained !== 'pride') return `Plus lourde pour ${p1.name}`;
+      if (p2.strained === 'pride' && p1.strained !== 'pride') return `Plus lourde pour ${p2.name}`;
+      return `${p1.name} & ${p2.name} · Équilibre`;
+    }
+
+    function renderYokes() {
+      const grid = document.getElementById('yokeGrid');
+      grid.innerHTML = '';
+      YOKES.forEach((y) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `yoke-btn ${selectedYoke?.id === y.id ? 'selected' : ''}`;
+        btn.innerHTML = `<strong>${y.label}</strong><div style="font-size:13px;color:var(--ink-sepia);margin-top:4px;">${y.rule}</div>`;
+        btn.disabled = sealed;
+        btn.addEventListener('click', () => {
+          if (sealed) return;
+          selectedYoke = y;
+          renderYokes();
+          document.getElementById('passBtn').disabled = passes >= TARGET_PASSES;
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById('passBtn').addEventListener('click', () => {
+      if (sealed || !selectedYoke || passes >= TARGET_PASSES) return;
+      passes += 1;
+      const leader = leaderName();
+      const box = document.getElementById('passesBox');
+      if (passes === 1) box.innerHTML = '';
+      const line = document.createElement('div');
+      line.textContent = `Passe ${passes} : ${leader} porte « ${selectedYoke.label.toLowerCase()} » sans rompre la tenue.`;
+      box.appendChild(line);
+
+      const passBtn = document.getElementById('passBtn');
+      passBtn.textContent = `Soutenir une passe (${passes} / ${TARGET_PASSES})`;
+      if (passes >= TARGET_PASSES) {
+        passBtn.disabled = true;
+        document.getElementById('sealBtn').disabled = false;
+      }
+    });
+
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      if (sealed || !selectedYoke || passes < TARGET_PASSES) return;
+      sealed = true;
+      const btn = document.getElementById('sealBtn');
+      btn.disabled = true;
+      btn.textContent = 'Sommet scellé';
+
+      const summary = `${leaderName()} sous « ${selectedYoke.label.toLowerCase()} » (${TARGET_PASSES} passes tenues).`;
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          circleId: 'pride',
+          doorNum: 'VII',
+          finality: {
+            type: 'compulsion',
+            summary
+          }
+        }, '*');
+      } catch (_) {}
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'PURGATORY_CONFIG') return;
+      if (data.pact) {
+        pact = data.pact;
+        document.getElementById('tiltNote').textContent = computeTiltText();
+      }
+    });
+
+    renderYokes();
+  </script>
+</body>
+</html>
