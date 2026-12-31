@@ -2,236 +2,541 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <title>II · Gourmandise — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #0d0806;
-      --bg-parchment: #1a100c;
-      --copper-dark: #4b2617;
-      --copper-mid: #9c5633;
-      --copper-bright: #d99b66;
-      --ink-ivory: #f3e6cf;
-      --ink-sepia: #c8b28e;
-      --crimson-wax: #7a1c24;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
       --font-display: "Cinzel", Georgia, serif;
       --font-serif: "Cormorant Garamond", Georgia, serif;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
-      background:
-        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.24) 0%, transparent 66%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
-      color: var(--ink-ivory);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
       font-family: var(--font-serif);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 14px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
     }
 
     .sheet {
-      width: 100%; max-width: 640px; padding: 26px 20px; border-radius: 16px;
-      border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(18, 11, 9, 0.95);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
       text-align: center;
     }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
-    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
-    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
-    .tilt-note {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
-      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
 
-    .chalice-meter {
-      display: flex; justify-content: center; gap: 10px; margin-bottom: 18px;
-    }
-    .drop {
-      width: 34px; height: 34px; border-radius: 50%;
-      border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(12, 7, 5, 0.9);
-      display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-size: 12px; color: var(--ink-sepia);
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-    .drop.filled {
-      border-color: var(--ink-ivory);
-      background: radial-gradient(circle at 35% 30%, #b51f33, #540f21 75%);
-      color: var(--ink-ivory);
-      transform: scale(1.06);
-      box-shadow: 0 0 14px rgba(181, 31, 51, 0.45);
+    h1 {
+      margin: 6px 0 4px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
 
-    .actions-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-      margin-bottom: 16px;
+    .sub {
+      font-style: italic;
+      color: var(--ash);
+      margin: 0 0 14px;
+      font-size: 16px;
     }
-    @media (max-width: 520px) { .actions-grid { grid-template-columns: 1fr; } }
+
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .arena {
+      display: grid;
+      grid-template-columns: 1fr 78px;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .arena { grid-template-columns: 1fr 64px; }
+    }
+
+    .canvas-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(227, 168, 114, 0.52);
+      background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.3), #070404 82%);
+      min-height: 250px;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .gauge-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .gauge-label {
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .gauge-track {
+      position: relative;
+      flex: 1;
+      width: 34px;
+      min-height: 210px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.5);
+      background: rgba(6, 3, 4, 0.94);
+      overflow: hidden;
+    }
+    .gauge-target {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 58%;
+      height: 22%;
+      background: rgba(227, 168, 114, 0.22);
+      border-top: 1px dashed var(--brass-light);
+      border-bottom: 1px dashed var(--brass-light);
+      pointer-events: none;
+    }
+    .gauge-fill {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 0%;
+      background: linear-gradient(180deg, #c91e37, #5b0c17);
+      transition: height 0.04s linear;
+    }
+
+    .pigments {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 520px) { .pigments { grid-template-columns: 1fr; } }
 
     .pigment-btn {
-      padding: 14px 12px; border-radius: 12px;
-      border: 1px solid rgba(217, 155, 102, 0.38);
-      background: linear-gradient(170deg, rgba(46, 23, 17, 0.85), rgba(14, 9, 7, 0.96));
-      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 16px;
-      cursor: pointer; transition: transform 0.16s ease, border-color 0.2s ease;
-    }
-    .pigment-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--ink-ivory); }
-    .pigment-btn:disabled { opacity: 0.42; cursor: default; }
-
-    .offer-row { margin-bottom: 16px; }
-    .btn-offer {
-      padding: 9px 16px; border-radius: 999px;
-      border: 1px dashed rgba(217, 155, 102, 0.65);
-      background: transparent; color: var(--copper-bright);
-      font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.36);
+      background: rgba(18, 8, 9, 0.92);
+      color: var(--bone);
+      font-family: var(--font-serif);
+      font-size: 15px;
       cursor: pointer;
     }
-    .btn-offer:disabled { opacity: 0.35; cursor: default; }
+    .pigment-btn.active {
+      border-color: var(--bone);
+      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
+    }
+
+    .pour-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .pour-row { grid-template-columns: 1fr; } }
+
+    .btn-pour {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 60%, #4f2918 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+    .btn-pour.secondary {
+      background: linear-gradient(135deg, rgba(79, 41, 24, 0.7), rgba(14, 7, 8, 0.95));
+    }
+    .btn-pour:disabled { opacity: 0.38; cursor: default; }
 
     .log-box {
-      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
-      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
-      min-height: 96px; display: grid; gap: 6px; font-size: 15px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.26);
+      background: rgba(6, 3, 4, 0.82);
+      font-size: 15px;
+      color: var(--ash);
+      min-height: 76px;
+      display: grid;
+      gap: 5px;
     }
 
     .btn-seal {
-      width: 100%; padding: 14px 18px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.75);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
-      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
     }
-    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="kicker">Deuxième Cercle · Le Calice</div>
-    <h1>Gourmandise</h1>
-    <p class="sub">L’encre posée à fleur de peau — chaque gorgée appelle une trace.</p>
-    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+  <main class="wrap">
+    <section class="sheet">
+      <div class="kicker">Corniche II · Le Calice</div>
+      <h1>Gourmandise</h1>
+      <p class="sub">Maintiens le versement dans la bande dorée sans déborder, puis pose l’encre sur l’autre.</p>
 
-    <div class="chalice-meter" id="chaliceMeter" aria-label="Charges de la coupe"></div>
-    <div class="actions-grid" id="actionsGrid"></div>
+      <div class="hud">
+        <span class="pill" id="roundPill">Gorgée 1 / 4</span>
+        <span class="pill" id="actorPill">Verse : Âme I</span>
+        <span class="pill" id="statusPill">En attente</span>
+      </div>
 
-    <div class="offer-row">
-      <button id="offerBtn" class="btn-offer" type="button">Tend la coupe à l’autre</button>
-    </div>
+      <div class="arena">
+        <div class="canvas-box">
+          <canvas id="chaliceCanvas"></canvas>
+        </div>
+        <div class="gauge-col">
+          <div class="gauge-label">Niveau</div>
+          <div class="gauge-track">
+            <div class="gauge-target" title="Zone dorée"></div>
+            <div class="gauge-fill" id="gaugeFill"></div>
+          </div>
+          <div class="gauge-label" id="levelText">0 %</div>
+        </div>
+      </div>
 
-    <div class="log-box" id="logBox">
-      <div style="font-style:italic;color:var(--ink-sepia);">Quatre touches suffisent pour que la coupe rende son glas.</div>
-    </div>
+      <div class="pigments" id="pigmentsGrid"></div>
 
-    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le deuxième cercle</button>
+      <div class="pour-row">
+        <button id="pourBtn" class="btn-pour" type="button">Maintenir pour verser</button>
+        <button id="lockBtn" class="btn-pour secondary" type="button" disabled>Verrouiller la gorgée</button>
+      </div>
+
+      <div class="log-box" id="logBox">
+        <div style="font-style:italic;">Arrête le niveau entre 58 % et 80 % pour sceller la touche de fard.</div>
+      </div>
+
+      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
+    </section>
   </main>
 
   <script>
-    const TARGET_CHARGES = 4;
+    const TARGET_ROUNDS = 4;
+    const TARGET_MIN = 58;
+    const TARGET_MAX = 80;
+
     const PIGMENTS = [
-      { label: 'Trait de khol',     zone: 'le coin de l’œil' },
-      { label: 'Laque carmin',      zone: 'l’arc des lèvres' },
-      { label: 'Poudre d’ambre',    zone: 'la pommette' },
-      { label: 'Filet d’or pâle',   zone: 'la clavicule' }
+      { id: 'kohl',   label: 'Khôl profond',  zone: 'le coin de l’œil' },
+      { id: 'lacquer',label: 'Laque carmin',  zone: 'l’arc des lèvres' },
+      { id: 'amber',  label: 'Poudre d’ambre',zone: 'la pommette' },
+      { id: 'gold',   label: 'Filet d’or',    zone: 'la clavicule' }
     ];
 
     let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
-    let marks = [];
-    let cupOffered = false;
+    let selectedPigment = PIGMENTS[0];
+    let round = 0;
+    let level = 0;
+    let pouring = false;
+    let spilling = false;
     let sealed = false;
+    let history = [];
+    let rafId = null;
 
-    function computeTiltText() {
-      const p1 = pact?.p1;
-      const p2 = pact?.p2;
-      if (!p1 || !p2) return 'Équilibre de la corniche';
-      if (p1.favored === 'gluttony' && p2.favored !== 'gluttony') return `La pente penche vers ${p1.name}`;
-      if (p2.favored === 'gluttony' && p1.favored !== 'gluttony') return `La pente penche vers ${p2.name}`;
-      if (p1.strained === 'gluttony' && p2.strained !== 'gluttony') return `Plus lourde pour ${p1.name}`;
-      if (p2.strained === 'gluttony' && p1.strained !== 'gluttony') return `Plus lourde pour ${p2.name}`;
-      return `${p1.name} & ${p2.name} · Équilibre`;
+    const canvas = document.getElementById('chaliceCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function nameOf(key) {
+      return pact?.[key]?.name || (key === 'p1' ? 'Âme I' : 'Âme II');
     }
 
-    function renderMeter() {
-      const meter = document.getElementById('chaliceMeter');
-      meter.innerHTML = '';
-      for (let i = 0; i < TARGET_CHARGES; i++) {
-        const drop = document.createElement('div');
-        drop.className = `drop ${i < marks.length ? 'filled' : ''}`;
-        drop.textContent = i < marks.length ? '●' : String(i + 1);
-        meter.appendChild(drop);
-      }
+    function currentGiver() {
+      return round % 2 === 0 ? 'p1' : 'p2';
+    }
+
+    function currentReceiver() {
+      return round % 2 === 0 ? 'p2' : 'p1';
     }
 
     function renderPigments() {
-      const grid = document.getElementById('actionsGrid');
+      const grid = document.getElementById('pigmentsGrid');
       grid.innerHTML = '';
       PIGMENTS.forEach((p) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'pigment-btn';
+        btn.className = `pigment-btn ${selectedPigment.id === p.id ? 'active' : ''}`;
         btn.textContent = `${p.label} · ${p.zone}`;
-        btn.disabled = sealed || marks.length >= TARGET_CHARGES;
-        btn.addEventListener('click', () => addMark(p));
+        btn.disabled = sealed || round >= TARGET_ROUNDS;
+        btn.addEventListener('click', () => {
+          selectedPigment = p;
+          renderPigments();
+        });
         grid.appendChild(btn);
       });
     }
 
-    function addMark(pigment) {
-      if (sealed || marks.length >= TARGET_CHARGES) return;
-      const giver = marks.length % 2 === 0 ? pact.p1.name : pact.p2.name;
-      const receiver = marks.length % 2 === 0 ? pact.p2.name : pact.p1.name;
-      marks.push({ giver, receiver, label: pigment.label, zone: pigment.zone });
+    function syncHud(note) {
+      document.getElementById('roundPill').textContent = `Gorgée ${Math.min(round + 1, TARGET_ROUNDS)} / ${TARGET_ROUNDS}`;
+      document.getElementById('actorPill').textContent = `Verse : ${nameOf(currentGiver())}`;
+      if (note) document.getElementById('statusPill').textContent = note;
 
-      const log = document.getElementById('logBox');
-      if (marks.length === 1) log.innerHTML = '';
-      const line = document.createElement('div');
-      line.textContent = `${marks.length}. ${giver} pose ${pigment.label.toLowerCase()} sur ${pigment.zone} de ${receiver}.`;
-      log.appendChild(line);
+      const pct = Math.round(level);
+      document.getElementById('levelText').textContent = `${pct} %`;
+      const fill = document.getElementById('gaugeFill');
+      fill.style.height = `${Math.min(100, pct)}%`;
+      fill.style.background = pct > TARGET_MAX
+        ? 'linear-gradient(180deg, #ff3b30, #7a1c24)'
+        : 'linear-gradient(180deg, #c91e37, #5b0c17)';
 
-      renderMeter();
-      if (marks.length >= TARGET_CHARGES) {
-        document.querySelectorAll('.pigment-btn').forEach(b => { b.disabled = true; });
-        document.getElementById('offerBtn').disabled = true;
-        document.getElementById('sealBtn').disabled = false;
-      }
+      const inZone = pct >= TARGET_MIN && pct <= TARGET_MAX;
+      document.getElementById('lockBtn').disabled = sealed || round >= TARGET_ROUNDS || !inZone;
+      document.getElementById('pourBtn').disabled = sealed || round >= TARGET_ROUNDS || spilling;
     }
 
-    document.getElementById('offerBtn').addEventListener('click', () => {
-      if (sealed || cupOffered || marks.length >= TARGET_CHARGES) return;
-      cupOffered = true;
-      document.getElementById('offerBtn').disabled = true;
-      const log = document.getElementById('logBox');
-      if (marks.length === 0) log.innerHTML = '';
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = Math.max(240, Math.round(rect.width));
+      canvas.height = Math.max(220, Math.round(rect.height));
+    }
+
+    function drawChalice() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const cx = w * 0.5;
+      const cupTop = h * 0.2;
+      const cupBottom = h * 0.64;
+      const cupHalfW = Math.min(w * 0.34, 128);
+
+      // Pied du calice
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.moveTo(cx, cupBottom);
+      ctx.lineTo(cx, h * 0.86);
+      ctx.moveTo(cx - cupHalfW * 0.55, h * 0.86);
+      ctx.lineTo(cx + cupHalfW * 0.55, h * 0.86);
+      ctx.stroke();
+
+      // Coupe
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(cx - cupHalfW, cupTop);
+      ctx.quadraticCurveTo(cx - cupHalfW * 0.85, cupBottom, cx, cupBottom);
+      ctx.quadraticCurveTo(cx + cupHalfW * 0.85, cupBottom, cx + cupHalfW, cupTop);
+      ctx.closePath();
+      ctx.clip();
+
+      const fillRatio = Math.min(1.15, level / 100);
+      const fillH = (cupBottom - cupTop) * fillRatio;
+      const liquidY = cupBottom - fillH;
+
+      const grad = ctx.createLinearGradient(0, liquidY, 0, cupBottom);
+      grad.addColorStop(0, spilling ? '#ff3b30' : '#b81d34');
+      grad.addColorStop(1, '#3b070f');
+      ctx.fillStyle = grad;
+      ctx.fillRect(cx - cupHalfW - 10, liquidY, (cupHalfW + 10) * 2, cupBottom - liquidY + 20);
+
+      // Ligne cible dorée
+      const targetY = cupBottom - (cupBottom - cupTop) * ((TARGET_MIN + TARGET_MAX) / 200);
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.65)';
+      ctx.setLineDash([5, 5]);
+      ctx.beginPath();
+      ctx.moveTo(cx - cupHalfW, targetY);
+      ctx.lineTo(cx + cupHalfW, targetY);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.restore();
+
+      // Contour de la coupe
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.85)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - cupHalfW, cupTop);
+      ctx.quadraticCurveTo(cx - cupHalfW * 0.85, cupBottom, cx, cupBottom);
+      ctx.quadraticCurveTo(cx + cupHalfW * 0.85, cupBottom, cx + cupHalfW, cupTop);
+      ctx.stroke();
+    }
+
+    function appendLog(text, italic = false) {
+      const box = document.getElementById('logBox');
+      if (history.length === 1 && box.querySelector('div[style]')) box.innerHTML = '';
       const line = document.createElement('div');
-      line.style.fontStyle = 'italic';
-      line.style.color = 'var(--copper-bright)';
-      line.textContent = 'La coupe est tendue ; la touche suivante s’accepte sans détourner le visage.';
-      log.appendChild(line);
+      if (italic) line.style.fontStyle = 'italic';
+      line.textContent = text;
+      box.appendChild(line);
+    }
+
+    function tick() {
+      if (!sealed && round < TARGET_ROUNDS) {
+        if (pouring && !spilling) {
+          level = Math.min(108, level + 0.72);
+          if (level > 100) {
+            pouring = false;
+            spilling = true;
+            appendLog('La coupe déborde ! Le vin rouge retombe, recommence le versement.', true);
+            setTimeout(() => {
+              level = 18;
+              spilling = false;
+              syncHud('Reprise');
+            }, 650);
+          }
+        } else if (!spilling) {
+          level = Math.max(0, level - 0.24);
+        }
+        syncHud(pouring ? 'Versement' : (spilling ? 'Débordement' : 'Retenue'));
+      }
+      drawChalice();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    const pourBtn = document.getElementById('pourBtn');
+    pourBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (sealed || round >= TARGET_ROUNDS || spilling) return;
+      pouring = true;
+    });
+    window.addEventListener('pointerup', () => { pouring = false; });
+    window.addEventListener('pointercancel', () => { pouring = false; });
+
+    document.getElementById('lockBtn').addEventListener('click', () => {
+      if (sealed || round >= TARGET_ROUNDS) return;
+      const pct = Math.round(level);
+      if (pct < TARGET_MIN || pct > TARGET_MAX) return;
+
+      const giver = nameOf(currentGiver());
+      const receiver = nameOf(currentReceiver());
+      const entry = { giver, receiver, pigment: selectedPigment.label, zone: selectedPigment.zone, pct };
+      history.push(entry);
+      appendLog(`${round + 1}. ${giver} verrouille à ${pct} % et pose ${selectedPigment.label.toLowerCase()} sur ${selectedPigment.zone} de ${receiver}.`);
+
+      round++;
+      level = 0;
+      pouring = false;
+
+      if (round >= TARGET_ROUNDS) {
+        syncHud('Complet');
+        document.getElementById('sealBtn').disabled = false;
+        renderPigments();
+      } else {
+        syncHud('En attente');
+      }
     });
 
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || marks.length < TARGET_CHARGES) return;
+      if (sealed || round < TARGET_ROUNDS) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
-      btn.textContent = 'Cercle scellé';
+      btn.textContent = 'Sceau posé';
 
-      const summary = `${marks.map(m => `${m.label.toLowerCase()} (${m.zone})`).join(', ')}${cupOffered ? ' ; coupe tendue en cours de route' : ''}.`;
+      const summary = history
+        .map(h => `${h.pigment.toLowerCase()} (${h.zone}, ${h.pct}%)`)
+        .join(' · ');
 
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
           circleId: 'gluttony',
           doorNum: 'II',
-          finality: {
-            type: 'makeup',
-            summary
-          }
+          finality: { type: 'makeup', summary }
         }, '*');
       } catch (_) {}
     });
@@ -241,12 +546,16 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        document.getElementById('tiltNote').textContent = computeTiltText();
+        renderPigments();
+        syncHud();
       }
     });
 
-    renderMeter();
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
     renderPigments();
+    syncHud('En attente');
+    tick();
   </script>
 </body>
 </html>
