@@ -92,13 +92,27 @@
     }
 
     h1 {
-      margin: 6px 0 14px;
+      margin: 6px 0 10px;
       font-family: var(--font-display);
       font-weight: 500;
       letter-spacing: 0.24em;
       text-transform: uppercase;
       font-size: clamp(1.45rem, 4.5vw, 2.05rem);
       text-shadow: 0 4px 24px rgba(201, 30, 55, 0.65);
+    }
+
+    .chooser-pill {
+      display: inline-block;
+      margin: 0 0 14px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.48);
+      background: rgba(74, 13, 22, 0.32);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
 
     .mirror-stage {
@@ -144,10 +158,17 @@
       box-shadow: 0 0 18px rgba(201, 30, 55, 0.45);
     }
 
+    .chooser-cue {
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ash);
+      margin: 12px 0 8px;
+    }
+
     .proposals-grid {
       display: grid;
       gap: 9px;
-      margin: 14px 0 16px;
+      margin: 0 0 16px;
       text-align: left;
     }
 
@@ -216,12 +237,14 @@
     <section class="sheet">
       <div class="kicker">Corniche VI</div>
       <h1>Envie</h1>
+      <div class="chooser-pill" id="chooserPill">Choix de Simon</div>
 
       <div class="mirror-stage" id="mirrorStage">
         <canvas id="mirrorCanvas"></canvas>
-        <div class="timer-readout" id="timerReadout">02:00</div>
+        <div class="timer-readout" id="timerReadout">01:30</div>
       </div>
 
+      <p class="chooser-cue" id="chooserCue">Simon choisit l’ordre que Stéphanie devra subir :</p>
       <div id="proposalsGrid" class="proposals-grid"></div>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -231,7 +254,7 @@
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      const DURATION_MS = 120000;
+      const DURATION_MS = 90000;
 
       let pact = {
         p1: { name: 'Simon', posture: 'mastery' },
@@ -260,6 +283,14 @@
       const timerEl = document.getElementById('timerReadout');
 
       const domName = () => pact?.p1?.name || 'Simon';
+      const subName = () => pact?.p2?.name || 'Stéphanie';
+
+      function syncChooser() {
+        const dom = domName();
+        const sub = subName();
+        document.getElementById('chooserPill').textContent = `Choix de ${dom}`;
+        document.getElementById('chooserCue').textContent = `${dom} choisit l’ordre que ${sub} devra subir :`;
+      }
 
       function buildDynamicProposals() {
         const dom = domName();
@@ -269,22 +300,23 @@
         const hasWrath = Boolean(completed?.wrath?.summary);
 
         const p1 = hasLust
-          ? `Sur la chair dénudée par les premiers sceaux, que ${dom} promène sa main ouverte et ses ongles depuis le creux des reins jusqu’au sexe humide, en exigeant qu’elle soutienne son regard sans un battement de cils.`
-          : `Que ${dom} écarte ses cuisses de force et fasse glisser deux doigts lents dans son intimité brûlante, tandis qu’elle demeure offerte et les yeux rivés aux siens.`;
+          ? `Sur sa chair nue, ${dom} descend des reins jusqu’au sexe humide. Elle ne cille pas.`
+          : `${dom} lui écarte les cuisses et glisse deux doigts lents en elle, yeux rivés aux siens.`;
 
         const p2 = hasGluttony
-          ? `Que ${dom} saisisse sa mâchoire fardée d’outrance, force ses lèvres laquées à s’entrouvrir sur ses doigts et souille délibérément sa gorge de ce carmin scandaleux sans qu’elle n’ose ciller.`
-          : `Que ${dom} empoigne sa nuque, presse son pouce sur sa lèvre inférieure pour lui forcer la bouche, et lui impose une caresse impudique de la poitrine jusqu’à l’aine.`;
+          ? `${dom} empoigne sa mâchoire fardée et lui force les lèvres sur ses doigts, sans pitié.`
+          : `${dom} saisit sa nuque, lui ouvre la bouche au pouce et la caresse sans retenue.`;
 
         const p3 = hasGreed
-          ? `En reprenant l’entrave tirée de l’Avarice, que ${dom} resserre le lien autour de ses poignets ou de sa gorge, puis la fasse cambre sous ses caresses avides sans jamais relâcher la tension.`
-          : `Que ${dom} lui noue les poignets dans le dos d’un lien de cuir serré, avant de mordiller longuement ses seins et le haut de ses cuisses jusqu’au frisson.`;
+          ? `${dom} resserre l’entrave de l’Avarice et la cambre sous ses mains avides.`
+          : `${dom} lui attache les poignets dans le dos et lui mord les seins jusqu’au frisson.`;
 
         const p4 = hasWrath
-          ? `Sur la peau encore échauffée par la Colère, que ${dom} alterne claques sourdes sur la courbe des fesses et pressions profondes entre ses jambes, jusqu’à ce que le souffle lui manque.`
-          : `Que ${dom} lui impose de demeurer cambrée à genoux, les fesses offertes à la paume qui frappe puis à la bouche qui dévore, dans un silence absolu.`;
+          ? `Sur sa peau rougie, ${dom} alterne claques sourdes sur les fesses et doigts profonds.`
+          : `À genoux et cambrée, elle encaisse claques et bouche de ${dom}, en silence.`;
 
         proposals = [p1, p2, p3, p4];
+        syncChooser();
         renderProposals();
       }
 
@@ -357,7 +389,7 @@
         ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
         ctx.fill();
 
-        // Anneau de progression des 120 secondes autour de l'iris
+        // Anneau de progression des 90 secondes autour de l'iris
         ctx.strokeStyle = 'rgba(227, 168, 114, 0.28)';
         ctx.lineWidth = 2.5;
         ctx.beginPath();
