@@ -6,217 +6,24 @@
   <title>VI · Envie — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --obsidian: #070404;
-      --leather: #140909;
-      --oxblood: #4a0d16;
-      --crimson: #8f1626;
-      --magma: #c91e37;
-      --brass-dark: #4f2918;
-      --brass: #b86b3d;
-      --brass-light: #e3a872;
-      --bone: #f2e4ce;
-      --ash: #b99e84;
-      --font-display: "Cinzel", Georgia, serif;
-      --font-serif: "Cormorant Garamond", Georgia, serif;
-    }
-
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      min-height: 100dvh;
-      color: var(--bone);
-      font-family: var(--font-serif);
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 50% 24%, rgba(201, 30, 55, 0.34) 0%, transparent 54%),
-        repeating-linear-gradient(
-          135deg,
-          rgba(255, 255, 255, 0.014) 0px,
-          rgba(255, 255, 255, 0.014) 1px,
-          transparent 1px,
-          transparent 7px
-        ),
-        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20vmax;
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.22;
-      background: repeating-radial-gradient(
-        circle at 50% 50%,
-        transparent 0 46px,
-        rgba(227, 168, 114, 0.18) 47px 48px,
-        transparent 49px 96px
-      );
-      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
-    }
-
-    .wrap {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 20px 14px 48px;
-    }
-
-    .sheet {
-      position: relative;
-      padding: 24px 18px 22px;
-      border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.45);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.28), transparent 58%),
-        rgba(10, 5, 6, 0.96);
-      box-shadow:
-        0 28px 80px rgba(0, 0, 0, 0.9),
-        inset 0 0 0 1px rgba(143, 22, 38, 0.35);
-      text-align: center;
-    }
-
-    .kicker {
-      font-family: var(--font-display);
-      font-size: 11px;
-      letter-spacing: 0.4em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    h1 {
-      margin: 6px 0 4px;
-      font-family: var(--font-display);
-      font-weight: 500;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
-      text-shadow: 0 4px 24px rgba(201, 30, 55, 0.65);
-    }
-
-    .hud {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin: 10px 0 14px;
-    }
-
-    .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143, 22, 38, 0.65);
-      background: rgba(74, 13, 22, 0.34);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-    }
-
-    .mirror-stage {
-      position: relative;
-      height: 230px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(227, 168, 114, 0.58);
-      background: radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.3), #060304 82%);
-      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.9);
-      overflow: hidden;
-      margin-bottom: 14px;
-      touch-action: none;
-      user-select: none;
-    }
+    :root { --obsidian: #070404; --leather: #140909; --crimson: #8f1626; --brass-light: #e3a872; --bone: #f2e4ce; --ash: #b99e84; --font-display: "Cinzel", Georgia, serif; --font-serif: "Cormorant Garamond", Georgia, serif; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; min-height: 100dvh; color: var(--bone); font-family: var(--font-serif); background: radial-gradient(circle at 50% 24%, rgba(201,30,55,0.34) 0%, transparent 54%), linear-gradient(180deg, var(--obsidian), var(--leather)); }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 20px 14px 48px; }
+    .sheet { padding: 24px 18px 22px; border-radius: 18px; border: 1px solid rgba(227,168,114,0.45); background: rgba(10,5,6,0.96); text-align: center; }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--brass-light); }
+    h1 { margin: 6px 0 14px; font-family: var(--font-display); font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; font-size: clamp(1.45rem,4.5vw,2.05rem); }
+    .mirror-stage { height: 220px; border-radius: 16px; border: 1.5px solid rgba(227,168,114,0.58); background: #060304; overflow: hidden; margin-bottom: 14px; touch-action: none; user-select: none; }
     canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
-
-    .proposals-box {
-      text-align: left;
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.36);
-      background: linear-gradient(165deg, rgba(44, 11, 16, 0.84), rgba(9, 5, 6, 0.98));
-      margin-bottom: 14px;
-    }
-    .proposals-head {
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 10px;
-    }
-    .proposals-grid {
-      display: grid;
-      gap: 7px;
-    }
-    .proposal-btn {
-      width: 100%;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(7, 4, 4, 0.92);
-      color: var(--bone);
-      font-family: var(--font-serif);
-      font-size: 16px;
-      cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease;
-    }
-    .proposal-btn.selected {
-      border-color: var(--bone);
-      background: linear-gradient(135deg, var(--crimson), var(--oxblood));
-    }
-    .proposal-btn:disabled { opacity: 0.45; cursor: default; }
-
-    .result-box {
-      text-align: left;
-      padding: 13px 15px;
-      border-radius: 12px;
-      margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(6, 3, 4, 0.86);
-      font-size: 16px;
-      color: var(--bone);
-      min-height: 60px;
-      display: grid;
-      align-items: center;
-    }
-
-    .seal-banner {
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.62);
-      background: rgba(143, 22, 38, 0.25);
-      color: var(--bone);
-      font-style: italic;
-      font-size: 15px;
-      display: none;
-    }
+    .proposals-grid { display: grid; gap: 8px; margin-bottom: 14px; text-align: left; }
+    .proposal-btn { padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.3); background: rgba(12,6,7,0.94); color: var(--bone); font-family: var(--font-serif); font-size: 16px; cursor: pointer; }
+    .proposal-btn.selected { border-color: var(--bone); background: linear-gradient(135deg, var(--crimson), #4a0d16); }
+    .seal-banner { margin-bottom: 12px; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(227,168,114,0.62); background: rgba(143,22,38,0.25); font-style: italic; display: none; }
     .seal-banner.visible { display: block; }
-
-    .btn-seal {
-      width: 100%;
-      padding: 14px 18px;
-      border-radius: 999px;
-      border: 1px solid var(--brass-light);
-      background: linear-gradient(135deg, #7d1020 0%, #2c080e 55%, #5c2d17 100%);
-      color: var(--bone);
-      font-family: var(--font-display);
-      font-size: 12px;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 12px 32px rgba(143, 22, 38, 0.52);
-    }
-    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
+    .btn-seal { width: 100%; padding: 14px 18px; border-radius: 999px; border: 1px solid var(--brass-light); background: linear-gradient(135deg, #7d1020, #2c080e); color: var(--bone); font-family: var(--font-display); font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; cursor: pointer; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; }
   </style>
 </head>
 <body>
@@ -224,236 +31,60 @@
     <section class="sheet">
       <div class="kicker">Corniche VI</div>
       <h1>Envie</h1>
-
-      <div class="hud">
-        <span class="pill" id="gazerPill">Joueur II</span>
-        <span class="pill" id="actorPill">Joueur I</span>
-        <span class="pill" id="holdPill">Appui libre</span>
-      </div>
-
-      <div class="mirror-stage" id="mirrorStage">
-        <canvas id="mirrorCanvas"></canvas>
-      </div>
-
-      <section class="proposals-box">
-        <div class="proposals-head" id="proposalsHead">Choix de Joueur I</div>
-        <div id="proposalsGrid" class="proposals-grid"></div>
-      </section>
-
-      <div class="result-box" id="resultBox">
-        <div style="font-style:italic;color:var(--ash);">En attente du choix et de l’appui.</div>
-      </div>
-
+      <div class="mirror-stage" id="mirrorStage"><canvas id="mirrorCanvas"></canvas></div>
+      <div id="proposalsGrid" class="proposals-grid"></div>
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
   </main>
-
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const PROPOSALS = [
-        'Lui faire glisser l’ongle le long de la mâchoire sans détourner les yeux.',
-        'Lui effleurer la nuque et le lobe de l’oreille en retenant le souffle.',
-        'Lui presser le pouce contre la lèvre inférieure en soutenant le regard.',
-        'Lui dénouer le lacet ou la boucle du poignet sans ciller.',
-        'Lui tracer la ligne du sternum du bout des doigts en gardant l’iris fixe.'
+        'Déposer les lèvres sur le collier et serrer la boucle d’un cran sans détourner les yeux.',
+        'Guidé par la main du maître, presser l’ongle contre le cuir tendu jusqu’au terme du regard.',
+        'Maintenir l’archet ou la cravache à plat sur la gorge en soutenant la fixité.',
+        'S’offrir à genoux sous la paume ouverte sans jamais abaisser les paupières.'
       ];
+      let picked = null, holding = false, held = false, sealed = false, timer = null;
+      const stage = document.getElementById('mirrorStage'), canvas = document.getElementById('mirrorCanvas'), ctx = canvas.getContext('2d');
+      const sync = () => { document.getElementById('sealBtn').disabled = sealed || picked === null || !held; };
 
-      let pact = {
-        p1: { name: 'Joueur I', posture: 'mastery' },
-        p2: { name: 'Joueur II', posture: 'submission' }
-      };
-      let selectedProposal = null;
-      let holding = false;
-      let holdCompleted = false;
-      let sealed = false;
-
-      const stage = document.getElementById('mirrorStage');
-      const canvas = document.getElementById('mirrorCanvas');
-      const ctx = canvas.getContext('2d');
-
-      function resolveRoles() {
-        const p1Master = pact?.p1?.posture === 'mastery';
-        const p2Master = pact?.p2?.posture === 'mastery';
-        if (p1Master && !p2Master) {
-          return { dominant: pact.p1.name || 'Joueur I', submissive: pact.p2.name || 'Joueur II' };
-        }
-        if (p2Master && !p1Master) {
-          return { dominant: pact.p2.name || 'Joueur II', submissive: pact.p1.name || 'Joueur I' };
-        }
-        return { dominant: pact?.p1?.name || 'Joueur I', submissive: pact?.p2?.name || 'Joueur II' };
-      }
-
-      function syncHud() {
-        const roles = resolveRoles();
-        document.getElementById('gazerPill').textContent = roles.submissive;
-        document.getElementById('actorPill').textContent = roles.dominant;
-        document.getElementById('proposalsHead').textContent = `Choix de ${roles.dominant}`;
-
-        const pill = document.getElementById('holdPill');
-        if (sealed) pill.textContent = 'Scellé';
-        else if (holdCompleted) pill.textContent = 'Regard tenu';
-        else if (holding) pill.textContent = 'Appui en cours';
-        else pill.textContent = 'Appui libre';
-
-        document.getElementById('sealBtn').disabled = sealed || selectedProposal === null || !holdCompleted;
-      }
-
-      function renderProposals() {
-        const grid = document.getElementById('proposalsGrid');
-        grid.innerHTML = '';
-        PROPOSALS.forEach((text, idx) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `proposal-btn ${selectedProposal === idx ? 'selected' : ''}`;
-          btn.disabled = sealed;
-          btn.textContent = text;
-          btn.addEventListener('click', () => {
-            if (sealed) return;
-            selectedProposal = idx;
-            renderProposals();
-            updateResultText();
-            syncHud();
-          });
-          grid.appendChild(btn);
+      const grid = document.getElementById('proposalsGrid');
+      PROPOSALS.forEach((txt, i) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'proposal-btn'; b.textContent = txt;
+        b.addEventListener('click', () => {
+          if (sealed) return; picked = i;
+          grid.querySelectorAll('.proposal-btn').forEach((el, k) => el.classList.toggle('selected', k === i));
+          sync();
         });
-      }
-
-      function updateResultText() {
-        const roles = resolveRoles();
-        const box = document.getElementById('resultBox');
-        if (selectedProposal === null) {
-          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente du choix et de l’appui.</div>';
-          return;
-        }
-        const phrase = PROPOSALS[selectedProposal];
-        const status = holdCompleted ? 'Regard soutenu.' : 'Maintenir l’appui dans l’œil.';
-        box.innerHTML = `<div><strong>${roles.dominant} → ${roles.submissive}</strong> : ${phrase} <em>${status}</em></div>`;
-      }
-
-      function resizeCanvas() {
-        const r = canvas.getBoundingClientRect();
-        canvas.width = Math.max(260, Math.round(r.width));
-        canvas.height = Math.max(190, Math.round(r.height));
-      }
-
-      function drawEye(now) {
-        const w = canvas.width, h = canvas.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const cx = w * 0.5, cy = h * 0.5;
-        const pulse = holding || holdCompleted ? 1 + Math.sin(now * 0.008) * 0.06 : 1;
-        const rx = Math.min(w * 0.36, 175);
-        const ry = Math.min(h * 0.34, 68);
-
-        const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, rx * 1.15);
-        glow.addColorStop(0, holding || holdCompleted ? 'rgba(201, 30, 55, 0.48)' : 'rgba(143, 22, 38, 0.24)');
-        glow.addColorStop(1, 'rgba(7, 4, 4, 0)');
-        ctx.fillStyle = glow;
-        ctx.fillRect(0, 0, w, h);
-
-        // Paupières
-        ctx.strokeStyle = holding || holdCompleted ? '#f2e4ce' : 'rgba(227, 168, 114, 0.78)';
-        ctx.lineWidth = 2.4;
-        ctx.beginPath();
-        ctx.moveTo(cx - rx, cy);
-        ctx.quadraticCurveTo(cx, cy - ry * 1.35, cx + rx, cy);
-        ctx.quadraticCurveTo(cx, cy + ry * 1.35, cx - rx, cy);
-        ctx.stroke();
-
-        // Iris
-        ctx.fillStyle = holding || holdCompleted ? '#8f1626' : '#3a0a12';
-        ctx.beginPath();
-        ctx.arc(cx, cy, ry * 0.62 * pulse, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#e3a872';
-        ctx.lineWidth = 1.6;
-        ctx.stroke();
-
-        // Pupille
-        ctx.fillStyle = '#070404';
-        ctx.beginPath();
-        ctx.arc(cx, cy, ry * 0.26 * pulse, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      let holdTimer = null;
-
-      stage.addEventListener('pointerdown', (e) => {
-        if (sealed) return;
-        e.preventDefault();
-        holding = true;
-        syncHud();
-        clearTimeout(holdTimer);
-        holdTimer = setTimeout(() => {
-          if (holding) {
-            holdCompleted = true;
-            updateResultText();
-            syncHud();
-          }
-        }, 1200);
+        grid.appendChild(b);
       });
 
-      const releaseHold = () => {
-        if (!holding) return;
-        holding = false;
-        clearTimeout(holdTimer);
-        syncHud();
-      };
-
-      window.addEventListener('pointerup', releaseHold);
-      window.addEventListener('pointercancel', releaseHold);
+      stage.addEventListener('pointerdown', e => {
+        if (sealed) return; e.preventDefault(); holding = true;
+        clearTimeout(timer); timer = setTimeout(() => { if (holding) { held = true; sync(); } }, 1200);
+      });
+      window.addEventListener('pointerup', () => { holding = false; clearTimeout(timer); });
 
       document.getElementById('sealBtn').addEventListener('click', () => {
-        if (sealed || selectedProposal === null || !holdCompleted) return;
-        sealed = true;
-        const btn = document.getElementById('sealBtn');
-        btn.disabled = true;
-        btn.textContent = 'Sceau posé';
-
-        const roles = resolveRoles();
-        const phrase = PROPOSALS[selectedProposal];
-        const summary = `${roles.dominant} → ${roles.submissive} : ${phrase}`;
-
-        const banner = document.getElementById('sealBanner');
-        banner.textContent = 'Sceau de cire posé sur la corniche VI.';
-        banner.classList.add('visible');
-
-        try {
-          window.parent.postMessage({
-            type: 'SALON_DOOR_COMPLETE',
-            circleId: 'envy',
-            doorNum: 'VI',
-            finality: { type: 'gaze', summary }
-          }, '*');
-        } catch (_) {}
-
-        renderProposals();
-        syncHud();
+        if (sealed || picked === null || !held) return;
+        sealed = true; const btn = document.getElementById('sealBtn'); btn.disabled = true; btn.textContent = 'Sceau posé';
+        const banner = document.getElementById('sealBanner'); banner.textContent = 'Sceau de cire posé sur la corniche VI.'; banner.classList.add('visible');
+        try { window.parent.postMessage({ type: 'SALON_DOOR_COMPLETE', circleId: 'envy', doorNum: 'VI', finality: { type: 'gaze', summary: PROPOSALS[picked] } }, '*'); } catch (_) {}
       });
 
-      window.addEventListener('message', (event) => {
-        const data = event?.data;
-        if (!data || data.type !== 'PURGATORY_CONFIG') return;
-        if (data.pact) {
-          pact = data.pact;
-          renderProposals();
-          updateResultText();
-          syncHud();
-        }
-      });
-
-      function tick(now) {
-        drawEye(now);
-        requestAnimationFrame(tick);
+      function resize() { const r = canvas.getBoundingClientRect(); canvas.width = Math.max(260, Math.round(r.width)); canvas.height = Math.max(180, Math.round(r.height)); }
+      function draw(now) {
+        const w = canvas.width, h = canvas.height, cx = w * 0.5, cy = h * 0.5, rx = Math.min(w * 0.36, 175), ry = Math.min(h * 0.34, 66);
+        ctx.clearRect(0, 0, w, h);
+        const p = holding || held ? 1 + Math.sin(now * 0.008) * 0.06 : 1;
+        ctx.strokeStyle = holding || held ? '#f2e4ce' : '#e3a872'; ctx.lineWidth = 2.4;
+        ctx.beginPath(); ctx.moveTo(cx - rx, cy); ctx.quadraticCurveTo(cx, cy - ry * 1.35, cx + rx, cy); ctx.quadraticCurveTo(cx, cy + ry * 1.35, cx - rx, cy); ctx.stroke();
+        ctx.fillStyle = holding || held ? '#8f1626' : '#3a0a12'; ctx.beginPath(); ctx.arc(cx, cy, ry * 0.6 * p, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#070404'; ctx.beginPath(); ctx.arc(cx, cy, ry * 0.25 * p, 0, Math.PI * 2); ctx.fill();
+        requestAnimationFrame(draw);
       }
-
-      window.addEventListener('resize', resizeCanvas);
-      resizeCanvas();
-      renderProposals();
-      updateResultText();
-      syncHud();
-      requestAnimationFrame(tick);
+      window.addEventListener('resize', resize); resize(); requestAnimationFrame(draw);
     });
   </script>
 </body>
