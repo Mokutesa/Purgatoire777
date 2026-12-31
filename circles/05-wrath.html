@@ -6,200 +6,386 @@
   <title>V · Colère — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #0d0806;
-      --bg-parchment: #1b100c;
-      --copper-dark: #4b2617;
-      --copper-mid: #9c5633;
-      --copper-bright: #d99b66;
-      --ink-ivory: #f3e6cf;
-      --ink-sepia: #c8b28e;
-      --crimson-wax: #7a1c24;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
       --font-display: "Cinzel", Georgia, serif;
       --font-serif: "Cormorant Garamond", Georgia, serif;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
-      background:
-        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(122, 28, 36, 0.24) 0%, transparent 66%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
-      color: var(--ink-ivory);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
       font-family: var(--font-serif);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px 14px;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
     }
 
     .sheet {
-      width: 100%; max-width: 660px; padding: 26px 20px; border-radius: 16px;
-      border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(18, 11, 9, 0.95);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
       text-align: center;
     }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
-    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
-    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
-    .tilt-note {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
-      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
 
-    .dice-pair {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
-      margin-bottom: 16px;
+    h1 {
+      margin: 6px 0 4px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
-    @media (max-width: 520px) { .dice-pair { grid-template-columns: 1fr; } }
 
-    .die {
-      padding: 18px 14px; border-radius: 14px;
-      border: 1px solid rgba(217, 155, 102, 0.44);
-      background: linear-gradient(170deg, rgba(48, 22, 16, 0.88), rgba(12, 7, 5, 0.96));
+    .hud {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 16px;
     }
-    .die-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--copper-bright); margin-bottom: 8px; }
-    .die-face { font-size: 20px; color: var(--ink-ivory); min-height: 46px; display: flex; align-items: center; justify-content: center; }
 
-    .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px; }
-    .btn-brass {
-      padding: 11px 16px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.62);
-      background: rgba(75, 38, 23, 0.45);
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 11px;
-      letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.6);
+      background: rgba(74, 13, 22, 0.3);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
-    .btn-brass:disabled { opacity: 0.4; cursor: default; }
 
-    .log-box {
-      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
-      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
-      min-height: 102px; display: grid; gap: 7px; font-size: 15px;
+    .dice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
     }
+    @media (max-width: 540px) { .dice-grid { grid-template-columns: 1fr; } }
+
+    .die-card {
+      padding: 18px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.48);
+      background: linear-gradient(170deg, rgba(44, 13, 18, 0.9), rgba(9, 5, 6, 0.98));
+    }
+    .die-tag {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-bottom: 8px;
+    }
+    .die-val {
+      font-size: 20px;
+      color: var(--bone);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 580px) { .controls { grid-template-columns: 1fr; } }
+
+    .btn-action {
+      padding: 12px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.56);
+      background: rgba(18, 8, 9, 0.94);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-action.primary {
+      border-color: var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 58%, #4f2918 100%);
+    }
+    .btn-action:disabled { opacity: 0.36; cursor: default; }
+
+    .verdicts-box {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.3);
+      background: rgba(6, 3, 4, 0.86);
+      font-size: 16px;
+      color: var(--bone);
+      min-height: 82px;
+      display: grid;
+      gap: 8px;
+    }
+    .verdict-who {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      margin-right: 6px;
+    }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(143, 22, 38, 0.22);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
+    .seal-banner.visible { display: block; }
 
     .btn-seal {
-      width: 100%; padding: 14px 18px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.75);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
-      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
     }
-    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
-  <main class="sheet">
-    <div class="kicker">Cinquième Cercle · The Magician</div>
-    <h1>Colère</h1>
-    <p class="sub">La main prêtée à la faute — l’autre décide de la mesure.</p>
-    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+  <main class="wrap">
+    <section class="sheet">
+      <div class="kicker">Corniche V · The Magician</div>
+      <h1>Colère</h1>
 
-    <section class="dice-pair" aria-label="Dés de procuration">
-      <div class="die">
-        <div class="die-label">Dé I · Impulsion</div>
-        <div class="die-face" id="dieAction">Frapper sec</div>
+      <div class="hud">
+        <span class="pill" id="roundPill">Décision 1 / 2</span>
+        <span class="pill" id="actorPill">Décide : Âme II → Âme I</span>
+        <span class="pill" id="rerollPill">Relances : 1</span>
       </div>
-      <div class="die">
-        <div class="die-label">Dé II · Repère</div>
-        <div class="die-face" id="dieZone">la nuque</div>
+
+      <section class="dice-grid">
+        <div class="die-card">
+          <div class="die-tag">Dé I · Geste</div>
+          <div class="die-val" id="dieAct">—</div>
+        </div>
+        <div class="die-card">
+          <div class="die-tag">Dé II · Repère</div>
+          <div class="die-val" id="dieZone">—</div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button id="rollBtn" class="btn-action primary" type="button">Lancer pour l’autre</button>
+        <button id="rerollBtn" class="btn-action" type="button" disabled>Relancer</button>
+        <button id="imposeBtn" class="btn-action" type="button" disabled>Imposer la décision</button>
       </div>
+
+      <div class="verdicts-box" id="verdictsBox">
+        <div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>
+      </div>
+
+      <div id="sealBanner" class="seal-banner"></div>
+      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
-
-    <div class="controls">
-      <button id="rollBtn" class="btn-brass" type="button">Jeter les dés</button>
-      <button id="delegateBtn" class="btn-brass" type="button" disabled>Confier le verdict à l’autre</button>
-    </div>
-
-    <div class="log-box" id="logBox">
-      <div style="font-style:italic;color:var(--ink-sepia);">Trois jets sous procuration suffisent pour sceller l’éclat.</div>
-    </div>
-
-    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le cinquième cercle</button>
   </main>
 
   <script>
-    const TARGET_ROLLS = 3;
-    const ACTIONS = ['Frapper sec', 'Retenir le souffle', 'Couper la phrase', 'Imposer l’immobilité', 'Effleurer sans suite', 'Exiger le silence'];
-    const ZONES = ['la nuque', 'le poignet', 'la tempe', 'l’épaule', 'la mâchoire', 'le creux des reins'];
+    const TOTAL_DECISIONS = 2;
 
-    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
-    let pending = null;
-    let blows = [];
+    const ACTS = [
+      'Frappe sèche',
+      'Retenue du souffle',
+      'Pression des doigts',
+      'Immobilisation',
+      'Décharge courte',
+      'Silence imposé'
+    ];
+
+    const ZONES = [
+      'sur la nuque',
+      'sur l’épaule',
+      'au poignet',
+      'sur le flanc',
+      'à la mâchoire',
+      'au creux des reins'
+    ];
+
+    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+    let step = 0;
+    let current = null;
+    let rerollsLeft = 1;
     let sealed = false;
+    let decisions = [];
 
-    function computeTiltText() {
-      const p1 = pact?.p1;
-      const p2 = pact?.p2;
-      if (!p1 || !p2) return 'Équilibre de la corniche';
-      if (p1.favored === 'wrath' && p2.favored !== 'wrath') return `La pente penche vers ${p1.name}`;
-      if (p2.favored === 'wrath' && p1.favored !== 'wrath') return `La pente penche vers ${p2.name}`;
-      if (p1.strained === 'wrath' && p2.strained !== 'wrath') return `Plus lourde pour ${p1.name}`;
-      if (p2.strained === 'wrath' && p1.strained !== 'wrath') return `Plus lourde pour ${p2.name}`;
-      return `${p1.name} & ${p2.name} · Équilibre`;
+    function nameOf(k) {
+      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
     }
 
-    function pickRandom(arr) {
+    function pairForStep(s) {
+      if (s === 0) return { decider: nameOf('p2'), subject: nameOf('p1') };
+      return { decider: nameOf('p1'), subject: nameOf('p2') };
+    }
+
+    function pick(arr) {
       return arr[Math.floor(Math.random() * arr.length)];
     }
 
-    function rollDice() {
-      if (sealed || blows.length >= TARGET_ROLLS) return;
-      const decider = blows.length % 2 === 0 ? pact.p2.name : pact.p1.name;
-      const subject = blows.length % 2 === 0 ? pact.p1.name : pact.p2.name;
-      pending = {
-        decider,
-        subject,
-        action: pickRandom(ACTIONS),
-        zone: pickRandom(ZONES)
-      };
-      document.getElementById('dieAction').textContent = pending.action;
-      document.getElementById('dieZone').textContent = pending.zone;
-      document.getElementById('delegateBtn').disabled = false;
+    function syncHud() {
+      const active = !sealed && step < TOTAL_DECISIONS;
+      const pair = pairForStep(Math.min(step, TOTAL_DECISIONS - 1));
+      document.getElementById('roundPill').textContent = `Décision ${Math.min(step + 1, TOTAL_DECISIONS)} / ${TOTAL_DECISIONS}`;
+      document.getElementById('actorPill').textContent = active ? `Décide : ${pair.decider} → ${pair.subject}` : 'Complet';
+      document.getElementById('rerollPill').textContent = `Relances : ${rerollsLeft}`;
+
+      document.getElementById('rollBtn').disabled = !active || Boolean(current);
+      document.getElementById('rerollBtn').disabled = !active || !current || rerollsLeft <= 0;
+      document.getElementById('imposeBtn').disabled = !active || !current;
+      document.getElementById('sealBtn').disabled = sealed || step < TOTAL_DECISIONS;
     }
 
-    function confirmProxy() {
-      if (sealed || !pending || blows.length >= TARGET_ROLLS) return;
-      blows.push(pending);
-      pending = null;
+    function rollCurrent() {
+      if (sealed || step >= TOTAL_DECISIONS) return;
+      current = { act: pick(ACTS), zone: pick(ZONES) };
+      document.getElementById('dieAct').textContent = current.act;
+      document.getElementById('dieZone').textContent = current.zone;
+      syncHud();
+    }
 
-      const log = document.getElementById('logBox');
-      if (blows.length === 1) log.innerHTML = '';
-      const last = blows[blows.length - 1];
-      const line = document.createElement('div');
-      line.textContent = `${blows.length}. ${last.decider} arrête pour ${last.subject} : ${last.action.toLowerCase()} sur ${last.zone}.`;
-      log.appendChild(line);
-
-      document.getElementById('delegateBtn').disabled = true;
-      if (blows.length >= TARGET_ROLLS) {
-        document.getElementById('rollBtn').disabled = true;
-        document.getElementById('sealBtn').disabled = false;
+    function renderVerdicts() {
+      const box = document.getElementById('verdictsBox');
+      if (!decisions.length) {
+        box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>';
+        return;
       }
+      box.innerHTML = decisions.map(d =>
+        `<div><span class="verdict-who">${d.decider} → ${d.subject}</span>${d.act} ${d.zone}</div>`
+      ).join('');
     }
 
-    document.getElementById('rollBtn').addEventListener('click', rollDice);
-    document.getElementById('delegateBtn').addEventListener('click', confirmProxy);
+    document.getElementById('rollBtn').addEventListener('click', rollCurrent);
+
+    document.getElementById('rerollBtn').addEventListener('click', () => {
+      if (sealed || step >= TOTAL_DECISIONS || !current || rerollsLeft <= 0) return;
+      rerollsLeft--;
+      current = null;
+      rollCurrent();
+    });
+
+    document.getElementById('imposeBtn').addEventListener('click', () => {
+      if (sealed || step >= TOTAL_DECISIONS || !current) return;
+      const pair = pairForStep(step);
+      decisions.push({ ...pair, ...current });
+      renderVerdicts();
+
+      step++;
+      current = null;
+      rerollsLeft = 1;
+      document.getElementById('dieAct').textContent = '—';
+      document.getElementById('dieZone').textContent = '—';
+      syncHud();
+    });
 
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || blows.length < TARGET_ROLLS) return;
+      if (sealed || step < TOTAL_DECISIONS) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
-      btn.textContent = 'Cercle scellé';
+      btn.textContent = 'Sceau posé';
 
-      const summary = blows.map(b => `${b.decider} → ${b.subject} (${b.action.toLowerCase()})`).join(' · ');
+      const summary = decisions.map(d => `${d.decider} → ${d.subject}: ${d.act} ${d.zone}`).join(' · ');
+      const banner = document.getElementById('sealBanner');
+      banner.textContent = 'Sceau de cire posé sur la corniche V.';
+      banner.classList.add('visible');
+
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
           circleId: 'wrath',
           doorNum: 'V',
-          finality: {
-            type: 'proxy',
-            summary
-          }
+          finality: { type: 'proxy', summary }
         }, '*');
       } catch (_) {}
+
+      syncHud();
     });
 
     window.addEventListener('message', (event) => {
@@ -207,9 +393,11 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        document.getElementById('tiltNote').textContent = computeTiltText();
+        syncHud();
       }
     });
+
+    syncHud();
   </script>
 </body>
 </html>
