@@ -101,19 +101,12 @@
       text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
 
-    .sub {
-      font-style: italic;
-      color: var(--ash);
-      margin: 0 0 14px;
-      font-size: 16px;
-    }
-
     .hud {
       display: flex;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin: 10px 0 16px;
     }
 
     .pill {
@@ -128,130 +121,131 @@
       color: var(--brass-light);
     }
 
-    /* Balance du diable */
-    .scale-box {
-      position: relative;
-      height: 118px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.44);
-      background: rgba(6, 3, 4, 0.88);
+    /* Machine à sous : 3 cylindres illustrés sans texte */
+    .slot-machine {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(227, 168, 114, 0.55);
+      background:
+        linear-gradient(180deg, rgba(4, 2, 2, 0.98), rgba(26, 9, 12, 0.92), rgba(4, 2, 2, 0.98));
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.92);
       margin-bottom: 14px;
-      overflow: hidden;
+    }
+
+    .reel {
+      height: 132px;
+      border-radius: 12px;
+      border: 1px solid rgba(227, 168, 114, 0.35);
+      background: radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.22), #060304 82%);
       display: flex;
       align-items: center;
       justify-content: center;
-    }
-    .scale-beam {
+      overflow: hidden;
       position: relative;
-      width: 78%;
-      height: 4px;
-      background: linear-gradient(90deg, var(--brass-dark), var(--brass-light), var(--crimson), var(--brass-light), var(--brass-dark));
-      border-radius: 999px;
-      transform-origin: center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .scale-pan {
-      position: absolute;
-      top: 4px;
-      width: 96px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.55);
-      background: rgba(24, 9, 11, 0.96);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--bone);
-    }
-    .scale-pan.left { left: 0; }
-    .scale-pan.right { right: 0; }
-    .scale-pivot {
-      position: absolute;
-      bottom: 8px;
-      width: 0;
-      height: 0;
-      border-left: 14px solid transparent;
-      border-right: 14px solid transparent;
-      border-bottom: 22px solid var(--brass-light);
     }
 
-    /* Carte de deal en cours */
-    .deal-card {
-      text-align: left;
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.38);
-      background: linear-gradient(165deg, rgba(38, 13, 17, 0.9), rgba(9, 5, 6, 0.98));
+    .reel.spinning svg {
+      animation: reel-jitter 0.11s infinite linear;
+      filter: blur(0.6px);
+    }
+
+    @keyframes reel-jitter {
+      0% { transform: translateY(-7px) scale(0.98); }
+      50% { transform: translateY(7px) scale(1.02); }
+      100% { transform: translateY(-7px) scale(0.98); }
+    }
+
+    .reel svg {
+      width: 78px;
+      height: 78px;
+      stroke: var(--brass-light);
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
       margin-bottom: 14px;
     }
-    .deal-title {
+    @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
+
+    .btn-spin {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 58%, #4f2918 100%);
+      color: var(--bone);
       font-family: var(--font-display);
-      font-size: 13px;
+      font-size: 11px;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 6px;
+      cursor: pointer;
     }
-    .deal-body {
-      font-size: 16px;
-      line-height: 1.45;
-      color: var(--bone);
-      margin-bottom: 10px;
-    }
-    .deal-stakes {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--ash);
-    }
-
-    .actions-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
-      margin-bottom: 14px;
-    }
-    @media (max-width: 560px) { .actions-row { grid-template-columns: 1fr; } }
-
-    .btn-move {
-      padding: 12px 12px;
-      border-radius: 12px;
+    .btn-bank {
+      padding: 14px 16px;
+      border-radius: 999px;
       border: 1px solid rgba(227, 168, 114, 0.55);
-      background: rgba(20, 8, 10, 0.94);
-      color: var(--bone);
+      background: rgba(16, 7, 8, 0.94);
+      color: var(--brass-light);
       font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.18em;
+      font-size: 11px;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .btn-move:hover:not(:disabled) {
-      border-color: var(--bone);
-      background: rgba(143, 22, 38, 0.35);
-    }
-    .btn-move.bluff {
-      border-color: var(--crimson);
-      background: linear-gradient(135deg, rgba(143, 22, 38, 0.45), rgba(20, 8, 10, 0.95));
-    }
-    .btn-move:disabled { opacity: 0.35; cursor: default; }
+    .btn-spin:disabled, .btn-bank:disabled { opacity: 0.36; cursor: default; }
 
-    .ledger {
+    .result-panel {
       text-align: left;
-      padding: 12px 14px;
+      padding: 15px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.26);
-      background: rgba(6, 3, 4, 0.82);
+      border: 1px solid rgba(227, 168, 114, 0.32);
+      background: rgba(6, 3, 4, 0.88);
+      min-height: 106px;
+      display: grid;
+      gap: 8px;
+    }
+    .result-head {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+    .result-main {
+      font-size: 18px;
+      color: var(--bone);
+      line-height: 1.35;
+    }
+    .result-bank {
+      display: grid;
+      gap: 5px;
       font-size: 15px;
       color: var(--ash);
-      min-height: 86px;
-      display: grid;
-      gap: 6px;
+      border-top: 1px solid rgba(227, 168, 114, 0.16);
+      padding-top: 8px;
     }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(143, 22, 38, 0.22);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
+    .seal-banner.visible { display: block; }
 
     .btn-seal {
       width: 100%;
@@ -275,169 +269,176 @@
     <section class="sheet">
       <div class="kicker">Corniche III · Don’t Deal with the Devil</div>
       <h1>Avarice</h1>
-      <p class="sub">Bras de fer de clauses : garde la mise, tente le bluff ou cède un gage pour faire pencher la balance.</p>
 
       <div class="hud">
-        <span class="pill" id="dealPill">Clause 1 / 3</span>
-        <span class="pill" id="actorPill">Négocie : Âme I</span>
-        <span class="pill" id="tensionPill">Équilibre 0</span>
+        <span class="pill" id="oddsPill">Chance : 92 %</span>
+        <span class="pill" id="streakPill">Mise : ×1</span>
+        <span class="pill" id="bankPill">Butin : 0</span>
       </div>
 
-      <div class="scale-box" aria-label="Balance des clauses">
-        <div class="scale-beam" id="scaleBeam">
-          <div class="scale-pan left" id="panLeft">Âme I · 0</div>
-          <div class="scale-pan right" id="panRight">Âme II · 0</div>
-        </div>
-        <div class="scale-pivot"></div>
+      <section class="slot-machine" aria-label="Cylindres">
+        <div class="reel" id="reel0"></div>
+        <div class="reel" id="reel1"></div>
+        <div class="reel" id="reel2"></div>
+      </section>
+
+      <div class="controls">
+        <button id="spinBtn" class="btn-spin" type="button">Tirer (quitte ou double)</button>
+        <button id="bankBtn" class="btn-bank" type="button" disabled>Encaisser le butin</button>
       </div>
 
-      <div class="deal-card">
-        <div class="deal-title" id="dealTitle">Clause I · Le Droit de Silence</div>
-        <div class="deal-body" id="dealBody">L’autre peut exiger une réponse sans détour pendant le prochain cercle.</div>
-        <div class="deal-stakes">
-          <span id="stakeKeep">Garder : +2 de dette sur ta nuque</span>
-          <span id="stakeBluff">Bluff : exige l’aveu de l’autre</span>
-          <span id="stakeCede">Céder : l’autre pose un lacet</span>
-        </div>
-      </div>
+      <section class="result-panel">
+        <div class="result-head">Résultat</div>
+        <div class="result-main" id="resultMain">—</div>
+        <div class="result-bank" id="resultBank"></div>
+      </section>
 
-      <div class="actions-row">
-        <button id="keepBtn" class="btn-move" type="button">Garder la clause</button>
-        <button id="bluffBtn" class="btn-move bluff" type="button">Bluffer (pression)</button>
-        <button id="cedeBtn" class="btn-move" type="button">Céder le gage</button>
-      </div>
-
-      <div class="ledger" id="ledger">
-        <div style="font-style:italic;">Trois clauses conclues scellent le registre de l’Avarice.</div>
-      </div>
-
+      <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
   </main>
 
   <script>
-    const CLAUSES = [
-      {
-        title: 'Clause I · Le Droit de Silence',
-        body: 'L’autre peut imposer une pause muette ou exiger une réplique immédiate.',
-        keepText: 'Garder : +2 de dette sur ta nuque',
-        bluffText: 'Bluff : exige l’aveu de l’autre',
-        cedeText: 'Céder : l’autre pose un lacet'
-      },
-      {
-        title: 'Clause II · La Part du Collier',
-        body: 'Qui détient le titre décide de l’ordre des gestes dans la corniche suivante.',
-        keepText: 'Garder : +2 de poids côté rênes',
-        bluffText: 'Bluff : retourne la mise contre l’autre',
-        cedeText: 'Céder : abandonne le premier choix'
-      },
-      {
-        title: 'Clause III · L’Hypothèque de Peau',
-        body: 'Dernière enchère avant le gouffre : un marquage ou une concession reste dû.',
-        keepText: 'Garder : +2 de marque à assumer',
-        bluffText: 'Bluff : force l’autre à trancher',
-        cedeText: 'Céder : offre un gage en retour'
-      }
+    const ODDS_CURVE = [92, 74, 56, 38, 22, 10, 5];
+
+    const REEL_SETS = [
+      // Cylindre 0 : geste / main
+      [
+        { id: 'grip',   text: 'serre',      svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M26 34V17a4 4 0 0 1 8 0v19M34 34V20a4 4 0 0 1 8 0v18M42 36v-9a4 4 0 0 1 8 0v17c0 9-7 16-16 16h-5c-8 0-15-6-17-14l-3-10a4 4 0 0 1 7-3l4 7Z"/>' },
+        { id: 'lace',   text: 'noue',       svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15M18 18l8 8M38 38l8 8"/>' },
+        { id: 'trace',  text: 'raye',       svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>' },
+        { id: 'lock',   text: 'verrouille', svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' }
+      ],
+      // Cylindre 1 : instrument / matière
+      [
+        { id: 'strap',  text: 'une lanière de cuir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/><circle cx="32" cy="32" r="5"/>' },
+        { id: 'ring',   text: 'un anneau de cuivre',  svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
+        { id: 'blade',  text: 'le plat d’une lame',   svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' },
+        { id: 'thread', text: 'un fil carmin',       svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' }
+      ],
+      // Cylindre 2 : zone / cible
+      [
+        { id: 'throat', text: 'autour de la gorge',   svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
+        { id: 'wrist',  text: 'sur le poignet',      svg: '<rect x="20" y="24" width="24" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
+        { id: 'nape',   text: 'à la nuque',          svg: '<circle cx="32" cy="32" r="13"/><path d="M32 14v6M32 44v6M14 32h6M44 32h6"/>' },
+        { id: 'flank',  text: 'le long des côtes',    svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12M20 44c12 4 12 8 24 8"/>' }
+      ]
     ];
 
     let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-    let round = 0;
-    let tilt = 0; // négatif = penche vers p1, positif = penche vers p2
-    let weights = { p1: 0, p2: 0 };
-    let deals = [];
+    let attempt = 0;
+    let multiplier = 1;
+    let pendingLoot = [];
+    let bankedLoot = [];
+    let spinning = false;
     let sealed = false;
 
-    function nameOf(key) {
-      return pact?.[key]?.name || (key === 'p1' ? 'Âme I' : 'Âme II');
+    function nameOf(k) {
+      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
     }
 
-    function currentActorKey() {
-      return round % 2 === 0 ? 'p1' : 'p2';
+    function currentChance() {
+      return ODDS_CURVE[Math.min(attempt, ODDS_CURVE.length - 1)];
     }
 
-    function renderDeal() {
-      const c = CLAUSES[Math.min(round, CLAUSES.length - 1)];
-      document.getElementById('dealPill').textContent = `Clause ${Math.min(round + 1, CLAUSES.length)} / ${CLAUSES.length}`;
-      document.getElementById('actorPill').textContent = `Négocie : ${nameOf(currentActorKey())}`;
-      document.getElementById('dealTitle').textContent = c.title;
-      document.getElementById('dealBody').textContent = c.body;
-      document.getElementById('stakeKeep').textContent = c.keepText;
-      document.getElementById('stakeBluff').textContent = c.bluffText;
-      document.getElementById('stakeCede').textContent = c.cedeText;
-
-      const angle = Math.max(-14, Math.min(14, tilt * 3.5));
-      document.getElementById('scaleBeam').style.transform = `rotate(${angle}deg)`;
-      document.getElementById('panLeft').textContent = `${nameOf('p1')} · ${weights.p1}`;
-      document.getElementById('panRight').textContent = `${nameOf('p2')} · ${weights.p2}`;
-      document.getElementById('tensionPill').textContent =
-        tilt === 0 ? 'Équilibre 0' : (tilt < 0 ? `Penche · ${nameOf('p1')}` : `Penche · ${nameOf('p2')}`);
-
-      const locked = sealed || round >= CLAUSES.length;
-      document.getElementById('keepBtn').disabled = locked;
-      document.getElementById('bluffBtn').disabled = locked;
-      document.getElementById('cedeBtn').disabled = locked;
+    function renderReel(idx, item) {
+      document.getElementById(`reel${idx}`).innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
     }
 
-    function resolveMove(move) {
-      if (sealed || round >= CLAUSES.length) return;
-      const actorKey = currentActorKey();
-      const otherKey = actorKey === 'p1' ? 'p2' : 'p1';
-      const actorName = nameOf(actorKey);
-      const otherName = nameOf(otherKey);
-      const clause = CLAUSES[round];
+    function syncHud() {
+      document.getElementById('oddsPill').textContent = `Chance : ${currentChance()} %`;
+      document.getElementById('streakPill').textContent = `Mise : ×${multiplier}`;
+      document.getElementById('bankPill').textContent = `Butin : ${bankedLoot.length}`;
 
-      let outcomeLabel = '';
-      if (move === 'keep') {
-        weights[actorKey] += 2;
-        tilt += actorKey === 'p1' ? -1 : 1;
-        outcomeLabel = `garde la clause (+2 de dette)`;
-      } else if (move === 'bluff') {
-        const called = Math.random() < 0.45;
-        if (called) {
-          weights[actorKey] += 3;
-          tilt += actorKey === 'p1' ? 1 : -1;
-          outcomeLabel = `bluff percé par ${otherName} (+3 de gage)`;
-        } else {
-          weights[otherKey] += 2;
-          tilt += actorKey === 'p1' ? -2 : 2;
-          outcomeLabel = `bluff réussi, ${otherName} plie`;
+      document.getElementById('spinBtn').disabled = spinning || sealed;
+      document.getElementById('bankBtn').disabled = spinning || sealed || pendingLoot.length === 0;
+      document.getElementById('sealBtn').disabled = sealed || bankedLoot.length === 0;
+    }
+
+    function renderBank() {
+      const box = document.getElementById('resultBank');
+      const lines = [];
+      if (pendingLoot.length) {
+        lines.push(`En jeu (${pendingLoot.length}) : ${pendingLoot.map(x => x.phrase).join(' ; ')}`);
+      }
+      if (bankedLoot.length) {
+        lines.push(`Encaissé (${bankedLoot.length}) : ${bankedLoot.map(x => x.phrase).join(' ; ')}`);
+      }
+      box.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+    }
+
+    function spinOnce() {
+      if (spinning || sealed) return;
+      spinning = true;
+      syncHud();
+
+      const chance = currentChance();
+      const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
+      reels.forEach(r => r.classList.add('spinning'));
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 3; i++) {
+          const pick = REEL_SETS[i][Math.floor(Math.random() * REEL_SETS[i].length)];
+          renderReel(i, pick);
         }
-      } else {
-        weights[otherKey] += 1;
-        tilt += actorKey === 'p1' ? 1 : -1;
-        outcomeLabel = `cède le gage à ${otherName}`;
-      }
+      }, 75);
 
-      deals.push({ title: clause.title, actorName, move, outcomeLabel });
+      setTimeout(() => {
+        clearInterval(interval);
+        const chosen = [0, 1, 2].map(i => REEL_SETS[i][Math.floor(Math.random() * REEL_SETS[i].length)]);
+        chosen.forEach((item, i) => {
+          renderReel(i, item);
+          reels[i].classList.remove('spinning');
+        });
 
-      const ledger = document.getElementById('ledger');
-      if (deals.length === 1) ledger.innerHTML = '';
-      const line = document.createElement('div');
-      line.textContent = `${round + 1}. ${actorName} sur ${clause.title} → ${outcomeLabel}.`;
-      ledger.appendChild(line);
+        const actor = attempt % 2 === 0 ? nameOf('p2') : nameOf('p1');
+        const target = attempt % 2 === 0 ? nameOf('p1') : nameOf('p2');
+        const phrase = `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}`;
+        const won = (Math.random() * 100) < chance;
 
-      round++;
-      renderDeal();
+        attempt++;
+        spinning = false;
 
-      if (round >= CLAUSES.length) {
-        document.getElementById('sealBtn').disabled = false;
-      }
+        if (won) {
+          pendingLoot.push({ phrase, multiplier });
+          multiplier *= 2;
+          document.getElementById('resultMain').textContent = `Gain (${chance}%) — ${phrase}.`;
+        } else {
+          const lostCount = pendingLoot.length;
+          pendingLoot = [];
+          multiplier = 1;
+          document.getElementById('resultMain').textContent =
+            `Chute (${chance}%) — ${phrase} est repris par la banque${lostCount ? ` (${lostCount} en jeu perdu)` : ''}.`;
+        }
+
+        renderBank();
+        syncHud();
+      }, 650);
     }
 
-    document.getElementById('keepBtn').addEventListener('click', () => resolveMove('keep'));
-    document.getElementById('bluffBtn').addEventListener('click', () => resolveMove('bluff'));
-    document.getElementById('cedeBtn').addEventListener('click', () => resolveMove('cede'));
+    document.getElementById('spinBtn').addEventListener('click', spinOnce);
+
+    document.getElementById('bankBtn').addEventListener('click', () => {
+      if (spinning || sealed || pendingLoot.length === 0) return;
+      bankedLoot.push(...pendingLoot);
+      pendingLoot = [];
+      multiplier = 1;
+      document.getElementById('resultMain').textContent = 'Butin encaissé. Tu peux poser le sceau ou retenter.';
+      renderBank();
+      syncHud();
+    });
 
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || round < CLAUSES.length) return;
+      if (sealed || bankedLoot.length === 0) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
       btn.textContent = 'Sceau posé';
 
-      const summary = deals
-        .map(d => `${d.actorName}: ${d.outcomeLabel}`)
-        .join(' · ');
+      const summary = bankedLoot.map(x => x.phrase).join(' · ');
+      const banner = document.getElementById('sealBanner');
+      banner.textContent = 'Sceau de cire posé sur la corniche III.';
+      banner.classList.add('visible');
 
       try {
         window.parent.postMessage({
@@ -447,18 +448,20 @@
           finality: { type: 'clause', summary }
         }, '*');
       } catch (_) {}
+
+      syncHud();
     });
 
     window.addEventListener('message', (event) => {
       const data = event?.data;
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
-      if (data.pact) {
-        pact = data.pact;
-        renderDeal();
-      }
+      if (data.pact) pact = data.pact;
     });
 
-    renderDeal();
+    renderReel(0, REEL_SETS[0][0]);
+    renderReel(1, REEL_SETS[1][0]);
+    renderReel(2, REEL_SETS[2][0]);
+    syncHud();
   </script>
 </body>
 </html>
