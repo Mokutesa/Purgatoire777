@@ -2,353 +2,547 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <title>II · Gourmandise — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0f0d0c;
-      --paper: #1a1614;
-      --parchment: #e8dcc8;
-      --muted: #b3a38c;
-      --crimson: #7a1c1c;
-      --gold: #c6a15b;
-      --border: #3a2f28;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --magma: #c91e37;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: radial-gradient(circle at top, #1d1714 0%, var(--bg) 70%);
-      color: var(--parchment);
-      font-family: "Georgia", "Times New Roman", serif;
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
+    html, body {
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
-      padding: 24px 16px 48px;
-      line-height: 1.55;
+      min-height: 100dvh;
+      color: var(--bone);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
     }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 28px;
-    }
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: 0.28em;
-      font-size: 0.78rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    h1 {
-      font-size: 2.2rem;
-      font-weight: normal;
-      letter-spacing: 0.12em;
-      color: var(--parchment);
-      margin-bottom: 8px;
-    }
-    .subtitle {
-      font-style: italic;
-      color: var(--muted);
-      font-size: 1.02rem;
-    }
-    .hero-frame {
-      max-width: 340px;
-      margin: 0 auto 28px;
-      border: 1px solid var(--gold);
-      padding: 6px;
-      background: #0a0807;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
-    }
-    .hero-frame img {
-      width: 100%;
-      display: block;
-      filter: contrast(1.05) sepia(0.08);
-    }
-    .panel {
-      background: rgba(26, 22, 20, 0.92);
-      border: 1px solid var(--border);
-      padding: 22px;
-      margin-bottom: 22px;
-    }
-    .role-badge {
-      display: inline-block;
-      font-size: 0.75rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .role-badge.sub {
-      border-color: var(--crimson);
-      color: #d97b7b;
-    }
-    .prompt-text {
-      font-size: 1.08rem;
-      margin-bottom: 18px;
-      color: var(--parchment);
-    }
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: #14100e;
-      border: 1px solid var(--border);
-      padding: 14px;
-      cursor: pointer;
-      transition: border-color 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .card:hover {
-      border-color: var(--gold);
-      transform: translateY(-2px);
-    }
-    .card.selected {
-      border-color: var(--crimson);
-      box-shadow: 0 0 0 1px var(--crimson) inset;
-    }
-    .card-thumb {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      border: 1px solid #2b231e;
-      filter: grayscale(0.15) contrast(1.08);
-    }
-    .card-title {
-      color: var(--gold);
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .card-body {
-      font-size: 0.92rem;
-      color: #dfd2bc;
-    }
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
-    }
-    button {
-      background: var(--crimson);
-      color: var(--parchment);
-      border: 1px solid var(--gold);
-      padding: 12px 26px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-    button:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-    .scratch-box {
-      position: relative;
-      border: 1px solid var(--gold);
-      padding: 18px;
-      background: #120e0d;
-      text-align: center;
-    }
-    .scratch-box img {
-      max-width: 180px;
-      width: 100%;
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-    .scratch-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(135deg, #2d2520, #1a1412);
-      border: 1px solid var(--gold);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--gold);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.35s ease;
-    }
-    .scratch-overlay.revealed {
-      opacity: 0;
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
       pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
     }
-    .hidden { display: none; }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 14px 48px;
+    }
+
+    .sheet {
+      position: relative;
+      padding: 24px 18px 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
+      text-align: center;
+    }
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    h1 {
+      margin: 6px 0 8px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
+    }
+
+    .turn-cue {
+      font-style: italic;
+      font-size: 17px;
+      color: var(--ash);
+      margin: 0 0 14px;
+    }
+
+    .canvas-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(227, 168, 114, 0.52);
+      background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.3), #070404 82%);
+      height: 278px;
+      margin-bottom: 14px;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .pour-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .pour-row { grid-template-columns: 1fr; } }
+
+    .btn-pour {
+      padding: 14px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 60%, #4f2918 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+    .btn-pour.secondary {
+      background: linear-gradient(135deg, rgba(79, 41, 24, 0.72), rgba(14, 7, 8, 0.95));
+    }
+    .btn-pour:disabled { opacity: 0.38; cursor: default; }
+
+    .result-panel {
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.34);
+      background: rgba(6, 3, 4, 0.88);
+      min-height: 92px;
+      display: grid;
+      gap: 12px;
+    }
+    .res-line {
+      font-size: 17px;
+      line-height: 1.5;
+      color: var(--bone);
+    }
+    .res-who {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .btn-next {
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.58);
+      background: linear-gradient(135deg, rgba(143, 22, 38, 0.34), rgba(18, 8, 9, 0.96));
+      color: var(--bone);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      cursor: pointer;
+    }
+    .btn-next.hidden { display: none; }
+
+    .seal-banner {
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background: rgba(143, 22, 38, 0.22);
+      color: var(--bone);
+      font-style: italic;
+      font-size: 15px;
+      display: none;
+    }
+    .seal-banner.visible { display: block; }
+
+    .btn-seal {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
+    }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="eyebrow">Corniche II · Le Purgatoire</div>
+  <main class="wrap">
+    <section class="sheet">
+      <div class="kicker">Corniche II</div>
       <h1>Gourmandise</h1>
-      <p class="subtitle">« Que la bouche soit offerte comme un autel, qu’on la farde, qu’on la souille et qu’on l’abreuve jusqu’à ce qu’elle ne sache plus se taire. »</p>
-    </header>
+      <p class="turn-cue" id="turnCue">Que le premier breuvage s’épanche…</p>
 
-    <div class="hero-frame">
-      <img src="assets/02-gourmandise-hero.jpg?v=10" alt="Planche gravée II · Gourmandise" />
-    </div>
-
-    <section id="phase-pick" class="panel">
-      <span id="role-badge" class="role-badge">Joueur I · Simon (Dominant)</span>
-      <p id="prompt-text" class="prompt-text"></p>
-      <div id="cards-grid" class="cards-grid"></div>
-      <div class="actions">
-        <button id="seal-btn" disabled>Sceller l’arrêt</button>
+      <div class="canvas-box">
+        <canvas id="chaliceCanvas"></canvas>
       </div>
+
+      <div class="pour-row">
+        <button id="pourBtn" class="btn-pour" type="button">Verser</button>
+        <button id="validateBtn" class="btn-pour secondary" type="button" disabled>Valider</button>
+      </div>
+
+      <section class="result-panel">
+        <div id="resultLines" style="font-style:italic;color:var(--ash);">La coupe demeure encore vierge de toute sentence.</div>
+        <button id="nextTurnBtn" class="btn-next hidden" type="button"></button>
+      </section>
+
+      <div id="sealBanner" class="seal-banner"></div>
+      <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
     </section>
-
-    <section id="phase-scratch" class="panel hidden">
-      <span id="scratch-badge" class="role-badge">Sentence scellée</span>
-      <p class="prompt-text">Brisez le cachet de cire pour dévoiler l’arrêt qui lie la chair.</p>
-      <div class="scratch-box">
-        <img id="revealed-img" src="" alt="Vignette révélée" />
-        <h3 id="revealed-title" class="card-title"></h3>
-        <p id="revealed-text" class="card-body"></p>
-        <div id="scratch-overlay" class="scratch-overlay">Cliquer pour révéler la sentence</div>
-      </div>
-      <div class="actions">
-        <button id="next-btn" class="hidden">Passer au tour suivant</button>
-      </div>
-    </section>
-  </div>
+  </main>
 
   <script>
-    const DECKS = {
-      p1: {
-        role: "Joueur I · Simon (Homme · Dominant)",
-        badgeClass: "role-badge",
-        image: "assets/02-gourmandise-p1.jpg?v=10",
-        prompt: "Simon, maître de l’excès, choisissez la sentence que vous imposez à sa bouche et à son visage. Point de mièvrerie ni de mouche de cour : nous usons des fards de ce siècle, mais pour marquer la chair comme jadis on marquait une soumise.",
-        cards: [
-          {
-            id: "p1-rouge",
-            title: "Le rouge à lèvres écarlate",
-            text: "Saisissez son bâton de rouge et barbouillez-lui généreusement la bouche jusqu’à déborder l’ourlet des lèvres. Qu’elle ait la gueule cramoisie d’une créature affamée, et ordonnez-lui de laisser son empreinte sur votre peau nue, où bon vous semble."
-          },
-          {
-            id: "p1-crayon",
-            title: "Le crayon noir & le mascara",
-            text: "Armez-vous de son crayon noir et tracez sur ses pommettes ou sur ses seins nus deux mots courts qui disent à qui elle appartient ce soir. Faites-lui ensuite charger ses cils à outrance : le regard doit peser lourd quand elle vous fixe d’en bas."
-          },
-          {
-            id: "p1-coupe",
-            title: "La coupe et la langue",
-            text: "Versez quelques gouttes de vin ou d’alcool sur le creux de votre poitrine ou sur vos doigts. Qu’elle lèche jusqu’à la dernière larme sans user de ses mains, et sans jamais oser s’essuyer les lèvres après votre passage."
-          }
-        ]
-      },
-      p2: {
-        role: "Joueuse II · Stéphanie (Femme · Dominée)",
-        badgeClass: "role-badge sub",
-        image: "assets/02-gourmandise-p2.jpg?v=10",
-        prompt: "À vos genoux, Stéphanie. L’appétit du maître ne souffre ni retenue ni pudeur de salon. Choisissez l’outrage cosmétique et charnel que vous vous infligez sous son regard — et exécutez l’ordre sans sourciller.",
-        cards: [
-          {
-            id: "p2-bouche",
-            title: "La bouche souillée",
-            text: "Enduisez-vous les lèvres d’un rouge épais, brillant, vulgaire à souhait. Ouvrez la bouche, montrez votre langue et attendez que Simon juge si vous êtes assez offerte pour avoir le droit de la refermer."
-          },
-          {
-            id: "p2-yeux",
-            title: "Les yeux charbonnés & le décolleté marqué",
-            text: "Appuyez le trait d’eye-liner et de crayon noir jusqu’à vous faire un regard de bête traquée. Tirez ensuite votre haut vers le bas et tracez un trait sombre du creux de la gorge jusqu’entre vos seins : qu’il voie la cible avant d’y poser la main."
-          },
-          {
-            id: "p2-offrande",
-            title: "L’offrande au doigt",
-            text: "Trempez le bout de votre doigt dans votre gloss ou dans la coupe posée devant vous, puis portez-le à la bouche de Simon pour qu’il y goûte. Qu’il vous dise ensuite si vous devez lécher le reste sur le verre ou directement sur sa peau."
-          }
-        ]
+    window.addEventListener('DOMContentLoaded', () => {
+      // Nuances systématiquement outrancières — style décadent fin XIXe
+      const HER_OUTRAGEOUS = [
+        'Fard de courtisane outrancier : les paupières noyées de khôl charbonneux jusqu’aux tempes, les pommettes incendiées de vermillon et la bouche laquée d’un carmin si épais qu’il semble prêt à souiller la peau.',
+        'Maquillage de théâtre crépusculaire : un teint blafard de porcelaine fendu par un trait d’encre noire insolent, des lèvres vernies de sang sombre débordant délibérément de leur dessin naturel.',
+        'Parure de vice assumé : des yeux cernés d’ombre violacée et de suie grasse, une mouche provocante posée près de la commissure, et une bouche baveuse d’un pourpre luisant de salon interlope.',
+        'Grimage de pécheresse impudique : les paupières alourdies de poudre noire et de cuivre brûlé, les joues fardées avec excès, et les lèvres enduites d’un rouge scandaleux qu’elle devra laisser marquer la chair.',
+        'Fard d’alcôve vénéneuse : un regard noirci à outrance jusqu’à l’indécence, une bouche démesurément ourlée de grenat sombre et luisant, telle une idole offerte aux appétits de la nuit.'
+      ];
+
+      // Marquages explicites sur Joueur 1 — sans flèche ni pourcentage
+      const HIM_MARKS = [
+        'La clavicule doit être mordue lentement, jusqu’à ce que l’empreinte des dents demeure rougeoyante sur la peau.',
+        'L’épaule nue doit être griffée de trois sillons nets par ses ongles, sans qu’il n’esquisse le moindre retrait.',
+        'Le côté du cou doit être sucé longuement et avec avidité, jusqu’à y faire éclore une meurtrissure pourpre.',
+        'La chair tendre des côtes doit être pincée puis mordillée avec une lenteur cruelle, à plusieurs reprises.',
+        'La nuque doit être saisie aux dents et marquée d’une morsure appuyée, suivie d’une traînée d’ongles le long de l’échine.'
+      ];
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
       }
-    };
 
-    let currentTurn = "p1";
-    let selectedCard = null;
+      const herBag = shuffle(HER_OUTRAGEOUS);
+      const himBag = shuffle(HIM_MARKS);
 
-    const phasePick = document.getElementById("phase-pick");
-    const phaseScratch = document.getElementById("phase-scratch");
-    const roleBadge = document.getElementById("role-badge");
-    const promptText = document.getElementById("prompt-text");
-    const cardsGrid = document.getElementById("cards-grid");
-    const sealBtn = document.getElementById("seal-btn");
-    const scratchBadge = document.getElementById("scratch-badge");
-    const revealedImg = document.getElementById("revealed-img");
-    const revealedTitle = document.getElementById("revealed-title");
-    const revealedText = document.getElementById("revealed-text");
-    const scratchOverlay = document.getElementById("scratch-overlay");
-    const nextBtn = document.getElementById("next-btn");
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+      let passage = 0; // 0 = Joueur 2 (Stéphanie), 1 = Joueur 1 (Simon)
+      let level = 0;
+      let pouring = false;
+      let hasPoured = false;
+      let awaitingNext = false;
+      let sealed = false;
+      let entries = [];
+      let drops = [];
 
-    function renderTurn() {
-      const deck = DECKS[currentTurn];
-      selectedCard = null;
-      sealBtn.disabled = true;
+      const canvas = document.getElementById('chaliceCanvas');
+      const ctx = canvas.getContext('2d');
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
 
-      roleBadge.textContent = deck.role;
-      roleBadge.className = deck.badgeClass;
-      promptText.textContent = deck.prompt;
-      cardsGrid.innerHTML = "";
+      function resizeCanvas() {
+        const r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(240, Math.round(r.width));
+        canvas.height = Math.max(240, Math.round(r.height));
+      }
 
-      deck.cards.forEach(card => {
-        const el = document.createElement("div");
-        el.className = "card";
-        el.innerHTML = `
-          <img class="card-thumb" src="${deck.image}" alt="${card.title}" />
-          <div class="card-title">${card.title}</div>
-          <div class="card-body">${card.text}</div>
-        `;
-        el.addEventListener("click", () => {
-          document.querySelectorAll(".card").forEach(c => c.classList.remove("selected"));
-          el.classList.add("selected");
-          selectedCard = { ...card, image: deck.image, role: deck.role, badgeClass: deck.badgeClass };
-          sealBtn.disabled = false;
-        });
-        cardsGrid.appendChild(el);
+      function brassGrad(x0, y0, x1, y1) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, '#4f2918');
+        g.addColorStop(0.28, '#e3a872');
+        g.addColorStop(0.55, '#8f4c27');
+        g.addColorStop(0.82, '#f2e4ce');
+        g.addColorStop(1, '#3b1c10');
+        return g;
+      }
+
+      function drawChalice(now) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        const cx = w * 0.5;
+        const rimY = h * 0.14;
+        const bowlBottomY = h * 0.62;
+        const stemTopY = h * 0.62;
+        const baseY = h * 0.91;
+        const rimHalfW = Math.min(w * 0.35, 134);
+
+        const aura = ctx.createRadialGradient(cx, h * 0.38, 12, cx, h * 0.38, rimHalfW * 1.45);
+        aura.addColorStop(0, pouring ? 'rgba(201, 30, 55, 0.38)' : 'rgba(143, 22, 38, 0.2)');
+        aura.addColorStop(1, 'rgba(7, 4, 4, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
+
+        if (pouring) {
+          const streamGrad = ctx.createLinearGradient(cx, 0, cx, rimY + 30);
+          streamGrad.addColorStop(0, 'rgba(201, 30, 55, 0)');
+          streamGrad.addColorStop(0.5, '#d6243d');
+          streamGrad.addColorStop(1, '#8f1626');
+          ctx.strokeStyle = streamGrad;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, 0);
+          ctx.lineTo(cx, rimY + 26);
+          ctx.stroke();
+
+          if (Math.random() < 0.45) {
+            drops.push({ x: cx + (Math.random() - 0.5) * 14, y: rimY + 12, r: 2 + Math.random() * 2.4, vy: 2.2 + Math.random() * 1.8 });
+          }
+        }
+
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy;
+          ctx.fillStyle = 'rgba(224, 40, 67, 0.85)';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (d.y > bowlBottomY) drops.splice(i, 1);
+        }
+
+        ctx.fillStyle = brassGrad(cx - 56, stemTopY, cx + 56, baseY);
+        ctx.beginPath();
+        ctx.moveTo(cx - 12, stemTopY);
+        ctx.quadraticCurveTo(cx - 24, (stemTopY + baseY) * 0.5, cx - 10, baseY - 12);
+        ctx.lineTo(cx + 10, baseY - 12);
+        ctx.quadraticCurveTo(cx + 24, (stemTopY + baseY) * 0.5, cx + 12, stemTopY);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = brassGrad(cx - 24, stemTopY + 22, cx + 24, stemTopY + 42);
+        ctx.beginPath();
+        ctx.ellipse(cx, stemTopY + 32, 20, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY - 4, rimHalfW * 0.52, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW, rimY);
+        ctx.bezierCurveTo(cx - rimHalfW * 1.05, bowlBottomY * 0.78, cx - rimHalfW * 0.32, bowlBottomY, cx, bowlBottomY);
+        ctx.bezierCurveTo(cx + rimHalfW * 0.32, bowlBottomY, cx + rimHalfW * 1.05, bowlBottomY * 0.78, cx + rimHalfW, rimY);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.fillStyle = '#0c0506';
+        ctx.fillRect(cx - rimHalfW - 10, rimY - 10, (rimHalfW + 10) * 2, bowlBottomY - rimY + 20);
+
+        const fillRatio = level / 100;
+        const liquidTop = bowlBottomY - (bowlBottomY - rimY - 6) * fillRatio;
+        const waveAmp = pouring ? 5 : 2.2;
+        const phase = now * 0.0055;
+
+        const liqGrad = ctx.createLinearGradient(0, liquidTop, 0, bowlBottomY);
+        liqGrad.addColorStop(0, '#e02843');
+        liqGrad.addColorStop(0.55, '#8f1626');
+        liqGrad.addColorStop(1, '#36050d');
+        ctx.fillStyle = liqGrad;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW - 10, bowlBottomY + 10);
+        for (let x = cx - rimHalfW - 10; x <= cx + rimHalfW + 10; x += 8) {
+          ctx.lineTo(x, liquidTop + Math.sin(x * 0.06 + phase) * waveAmp);
+        }
+        ctx.lineTo(cx + rimHalfW + 10, bowlBottomY + 10);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = 'rgba(242, 228, 206, 0.22)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW * 0.65, rimY + 14);
+        ctx.quadraticCurveTo(cx - rimHalfW * 0.56, bowlBottomY * 0.72, cx - rimHalfW * 0.14, bowlBottomY - 10);
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.strokeStyle = brassGrad(cx - rimHalfW, rimY, cx + rimHalfW, bowlBottomY);
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW, rimY);
+        ctx.bezierCurveTo(cx - rimHalfW * 1.05, bowlBottomY * 0.78, cx - rimHalfW * 0.32, bowlBottomY, cx, bowlBottomY);
+        ctx.bezierCurveTo(cx + rimHalfW * 0.32, bowlBottomY, cx + rimHalfW * 1.05, bowlBottomY * 0.78, cx + rimHalfW, rimY);
+        ctx.stroke();
+
+        ctx.strokeStyle = 'rgba(242, 228, 206, 0.78)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, rimY, rimHalfW, 13, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      function syncUi() {
+        const canPour = !sealed && !awaitingNext && passage < 2;
+        const cue = document.getElementById('turnCue');
+        if (sealed) {
+          cue.textContent = 'La coupe est tarie et la sentence scellée.';
+        } else if (awaitingNext) {
+          cue.textContent = `À ${nameOf('p1')} de s’avancer devant la coupe.`;
+        } else if (passage === 0) {
+          cue.textContent = `${nameOf('p2')} verse la première liqueur.`;
+        } else {
+          cue.textContent = `${nameOf('p1')} remet son destin entre les mains de la Gourmandise.`;
+        }
+
+        document.getElementById('pourBtn').disabled = !canPour;
+        document.getElementById('validateBtn').disabled = !canPour || !hasPoured;
+
+        const nextBtn = document.getElementById('nextTurnBtn');
+        nextBtn.textContent = `${nameOf('p1')} — Remettre son destin aux mains de la Gourmandise`;
+        nextBtn.classList.toggle('hidden', sealed || !awaitingNext);
+
+        document.getElementById('sealBtn').disabled = sealed || passage < 2;
+      }
+
+      function renderResults() {
+        const box = document.getElementById('resultLines');
+        if (!entries.length) {
+          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">La coupe demeure encore vierge de toute sentence.</div>';
+          return;
+        }
+        box.innerHTML = entries.map(e =>
+          e.who
+            ? `<div class="res-line"><span class="res-who">${e.who}</span>${e.text}</div>`
+            : `<div class="res-line">${e.text}</div>`
+        ).join('');
+      }
+
+      const pourBtn = document.getElementById('pourBtn');
+      pourBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (sealed || awaitingNext || passage >= 2) return;
+        level = 0;
+        pouring = true;
+        hasPoured = false;
+      });
+      window.addEventListener('pointerup', () => { pouring = false; syncUi(); });
+      window.addEventListener('pointercancel', () => { pouring = false; syncUi(); });
+
+      document.getElementById('validateBtn').addEventListener('click', () => {
+        if (sealed || awaitingNext || passage >= 2 || !hasPoured) return;
+        const pct = Math.round(level);
+        if (passage === 0) {
+          const idx = Math.floor((pct / 101) * herBag.length);
+          entries.push({ who: nameOf('p2'), text: herBag[idx] });
+        } else {
+          const idx = Math.floor((pct / 101) * himBag.length);
+          entries.push({ who: null, text: himBag[idx] });
+        }
+        renderResults();
+        passage++;
+        pouring = false;
+        hasPoured = false;
+        if (passage < 2) awaitingNext = true;
+        syncUi();
       });
 
-      phasePick.classList.remove("hidden");
-      phaseScratch.classList.add("hidden");
-    }
+      document.getElementById('nextTurnBtn').addEventListener('click', () => {
+        if (sealed || !awaitingNext) return;
+        awaitingNext = false;
+        level = 0;
+        hasPoured = false;
+        pouring = false;
+        syncUi();
+      });
 
-    sealBtn.addEventListener("click", () => {
-      if (!selectedCard) return;
-      scratchBadge.textContent = selectedCard.role;
-      scratchBadge.className = selectedCard.badgeClass;
-      revealedImg.src = selectedCard.image;
-      revealedTitle.textContent = selectedCard.title;
-      revealedText.textContent = selectedCard.text;
-      scratchOverlay.classList.remove("revealed");
-      nextBtn.classList.add("hidden");
+      document.getElementById('sealBtn').addEventListener('click', () => {
+        if (sealed || passage < 2) return;
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
 
-      phasePick.classList.add("hidden");
-      phaseScratch.classList.remove("hidden");
-    });
+        const summary = entries.map(e => (e.who ? `${e.who} : ${e.text}` : e.text)).join(' · ');
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Sceau de cire posé sur la corniche II.';
+        banner.classList.add('visible');
 
-    scratchOverlay.addEventListener("click", () => {
-      scratchOverlay.classList.add("revealed");
-      nextBtn.textContent = currentTurn === "p1" ? "Passer à Joueuse II" : "Clore la Corniche II";
-      nextBtn.classList.remove("hidden");
-    });
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'gluttony',
+            doorNum: 'II',
+            finality: { type: 'makeup', summary }
+          }, '*');
+        } catch (_) {}
 
-    nextBtn.addEventListener("click", () => {
-      if (currentTurn === "p1") {
-        currentTurn = "p2";
-        renderTurn();
-      } else {
-        window.parent.postMessage({ type: "SALON_DOOR_COMPLETE", game: "02-gluttony" }, "*");
-        alert("Corniche II · Gourmandise accomplie.");
+        syncUi();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          syncUi();
+        }
+      });
+
+      function tick(now) {
+        if (pouring && !sealed && !awaitingNext && passage < 2) {
+          level = Math.min(100, level + 1.25);
+          hasPoured = true;
+          syncUi();
+        }
+        drawChalice(now);
+        requestAnimationFrame(tick);
       }
-    });
 
-    renderTurn();
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      syncUi();
+      requestAnimationFrame(tick);
+    });
   </script>
 </body>
 </html>
