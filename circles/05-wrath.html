@@ -13,6 +13,7 @@
       --leather: #140909;
       --oxblood: #4a0d16;
       --crimson: #8f1626;
+      --magma: #c91e37;
       --brass-dark: #4f2918;
       --brass: #b86b3d;
       --brass-light: #e3a872;
@@ -130,38 +131,65 @@
     @media (max-width: 540px) { .dice-grid { grid-template-columns: 1fr; } }
 
     .die-card {
-      padding: 18px 14px;
+      height: 158px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(227, 168, 114, 0.52);
+      background:
+        radial-gradient(circle at 50% 40%, rgba(143, 22, 38, 0.32), #090506 80%);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .die-art {
+      width: 96px;
+      height: 96px;
+      stroke: var(--brass-light);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 12px rgba(201, 30, 55, 0.45));
+    }
+
+    .die-card.rolling .die-art {
+      animation: die-tumble 0.42s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+
+    @keyframes die-tumble {
+      0%   { transform: rotate(0deg) scale(0.92); filter: blur(0.8px); }
+      33%  { transform: rotate(125deg) scale(1.08); filter: blur(1.2px); }
+      66%  { transform: rotate(245deg) scale(0.95); filter: blur(0.8px); }
+      100% { transform: rotate(360deg) scale(1); filter: blur(0); }
+    }
+
+    /* Encart unique de lancer */
+    .caster-box {
+      padding: 16px;
       border-radius: 14px;
       border: 1px solid rgba(227, 168, 114, 0.48);
-      background: linear-gradient(170deg, rgba(44, 13, 18, 0.9), rgba(9, 5, 6, 0.98));
+      background: linear-gradient(165deg, rgba(44, 11, 16, 0.76), rgba(10, 5, 6, 0.96));
+      margin-bottom: 14px;
+      display: grid;
+      gap: 12px;
     }
-    .die-tag {
+    .caster-label {
       font-family: var(--font-display);
-      font-size: 10px;
+      font-size: 12px;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--brass-light);
-      margin-bottom: 8px;
-    }
-    .die-val {
-      font-size: 20px;
       color: var(--bone);
-      min-height: 44px;
+    }
+    .caster-actions {
       display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 9px;
-      margin-bottom: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    @media (max-width: 580px) { .controls { grid-template-columns: 1fr; } }
 
     .btn-action {
-      padding: 12px 12px;
+      padding: 12px 18px;
       border-radius: 999px;
       border: 1px solid rgba(227, 168, 114, 0.56);
       background: rgba(18, 8, 9, 0.94);
@@ -190,6 +218,13 @@
       min-height: 82px;
       display: grid;
       gap: 8px;
+    }
+    .verdicts-head {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
     .verdict-who {
       font-family: var(--font-display);
@@ -233,35 +268,36 @@
 <body>
   <main class="wrap">
     <section class="sheet">
-      <div class="kicker">Corniche V · The Magician</div>
+      <div class="kicker">Corniche V</div>
       <h1>Colère</h1>
 
       <div class="hud">
         <span class="pill" id="roundPill">Décision 1 / 2</span>
-        <span class="pill" id="actorPill">Décide : Âme II → Âme I</span>
-        <span class="pill" id="rerollPill">Relances : 1</span>
+        <span class="pill" id="rerollPill">Relance : 1</span>
       </div>
 
-      <section class="dice-grid">
-        <div class="die-card">
-          <div class="die-tag">Dé I · Geste</div>
-          <div class="die-val" id="dieAct">—</div>
+      <section class="dice-grid" aria-label="Dés">
+        <div class="die-card" id="dieCardAct">
+          <svg class="die-art" id="dieArtAct" viewBox="0 0 64 64"></svg>
         </div>
-        <div class="die-card">
-          <div class="die-tag">Dé II · Repère</div>
-          <div class="die-val" id="dieZone">—</div>
+        <div class="die-card" id="dieCardZone">
+          <svg class="die-art" id="dieArtZone" viewBox="0 0 64 64"></svg>
         </div>
       </section>
 
-      <div class="controls">
-        <button id="rollBtn" class="btn-action primary" type="button">Lancer pour l’autre</button>
-        <button id="rerollBtn" class="btn-action" type="button" disabled>Relancer</button>
-        <button id="imposeBtn" class="btn-action" type="button" disabled>Imposer la décision</button>
-      </div>
+      <section class="caster-box">
+        <div class="caster-label" id="casterLabel">Joueur II lance les dés</div>
+        <div class="caster-actions">
+          <button id="rollBtn" class="btn-action primary" type="button">Lancer</button>
+          <button id="rerollBtn" class="btn-action" type="button" disabled>Relancer</button>
+          <button id="imposeBtn" class="btn-action" type="button" disabled>Imposer</button>
+        </div>
+      </section>
 
-      <div class="verdicts-box" id="verdictsBox">
-        <div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>
-      </div>
+      <section class="verdicts-box">
+        <div class="verdicts-head">Résultat</div>
+        <div id="verdictsLines" style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>
+      </section>
 
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
@@ -269,135 +305,167 @@
   </main>
 
   <script>
-    const TOTAL_DECISIONS = 2;
+    window.addEventListener('DOMContentLoaded', () => {
+      const TOTAL_DECISIONS = 2;
 
-    const ACTS = [
-      'Frappe sèche',
-      'Retenue du souffle',
-      'Pression des doigts',
-      'Immobilisation',
-      'Décharge courte',
-      'Silence imposé'
-    ];
+      const ACTS = [
+        { text: 'Frappe sèche',        svg: '<path d="M16 48 48 16"/><path d="M34 14h16v16"/><path d="M18 32l14 14"/>' },
+        { text: 'Retenue du souffle',  svg: '<circle cx="32" cy="32" r="18"/><path d="M22 32h20"/><path d="M32 22v20"/>' },
+        { text: 'Pression des doigts', svg: '<path d="M20 42V22a4 4 0 0 1 8 0v14M28 36V18a4 4 0 0 1 8 0v18M36 36V22a4 4 0 0 1 8 0v20c0 8-6 14-14 14h-4c-7 0-12-5-14-12"/>' },
+        { text: 'Immobilisation',      svg: '<rect x="16" y="20" width="32" height="24" rx="5"/><path d="M24 20v24M40 20v24"/>' },
+        { text: 'Décharge courte',     svg: '<path d="M36 10 18 36h14l-4 18 18-26H32Z"/>' },
+        { text: 'Silence imposé',      svg: '<path d="M16 32h32"/><path d="M24 20c5 4 11 4 16 0"/><path d="M24 44c5-4 11-4 16 0"/>' }
+      ];
 
-    const ZONES = [
-      'sur la nuque',
-      'sur l’épaule',
-      'au poignet',
-      'sur le flanc',
-      'à la mâchoire',
-      'au creux des reins'
-    ];
+      const ZONES = [
+        { text: 'sur la nuque',        svg: '<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4"/>' },
+        { text: 'sur l’épaule',        svg: '<path d="M14 44c4-18 16-26 36-26"/><path d="M22 50c4-12 12-18 26-18"/>' },
+        { text: 'au poignet',          svg: '<rect x="16" y="24" width="32" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
+        { text: 'sur le flanc',        svg: '<path d="M20 16c14 5 14 10 24 14M20 32c14 5 14 10 24 14M20 48c14 3 14 5 24 6"/>' },
+        { text: 'à la mâchoire',       svg: '<path d="M18 20h28v10c0 12-9 20-14 22-5-2-14-10-14-22Z"/>' },
+        { text: 'au creux des reins',  svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' }
+      ];
 
-    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-    let step = 0;
-    let current = null;
-    let rerollsLeft = 1;
-    let sealed = false;
-    let decisions = [];
+      let pact = { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
+      let step = 0;
+      let current = null;
+      let rerollsLeft = 1;
+      let rolling = false;
+      let sealed = false;
+      let decisions = [];
 
-    function nameOf(k) {
-      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
-    }
-
-    function pairForStep(s) {
-      if (s === 0) return { decider: nameOf('p2'), subject: nameOf('p1') };
-      return { decider: nameOf('p1'), subject: nameOf('p2') };
-    }
-
-    function pick(arr) {
-      return arr[Math.floor(Math.random() * arr.length)];
-    }
-
-    function syncHud() {
-      const active = !sealed && step < TOTAL_DECISIONS;
-      const pair = pairForStep(Math.min(step, TOTAL_DECISIONS - 1));
-      document.getElementById('roundPill').textContent = `Décision ${Math.min(step + 1, TOTAL_DECISIONS)} / ${TOTAL_DECISIONS}`;
-      document.getElementById('actorPill').textContent = active ? `Décide : ${pair.decider} → ${pair.subject}` : 'Complet';
-      document.getElementById('rerollPill').textContent = `Relances : ${rerollsLeft}`;
-
-      document.getElementById('rollBtn').disabled = !active || Boolean(current);
-      document.getElementById('rerollBtn').disabled = !active || !current || rerollsLeft <= 0;
-      document.getElementById('imposeBtn').disabled = !active || !current;
-      document.getElementById('sealBtn').disabled = sealed || step < TOTAL_DECISIONS;
-    }
-
-    function rollCurrent() {
-      if (sealed || step >= TOTAL_DECISIONS) return;
-      current = { act: pick(ACTS), zone: pick(ZONES) };
-      document.getElementById('dieAct').textContent = current.act;
-      document.getElementById('dieZone').textContent = current.zone;
-      syncHud();
-    }
-
-    function renderVerdicts() {
-      const box = document.getElementById('verdictsBox');
-      if (!decisions.length) {
-        box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>';
-        return;
+      function nameOf(k) {
+        return pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
       }
-      box.innerHTML = decisions.map(d =>
-        `<div><span class="verdict-who">${d.decider} → ${d.subject}</span>${d.act} ${d.zone}</div>`
-      ).join('');
-    }
 
-    document.getElementById('rollBtn').addEventListener('click', rollCurrent);
+      function pairForStep(s) {
+        if (s === 0) return { decider: nameOf('p2'), subject: nameOf('p1') };
+        return { decider: nameOf('p1'), subject: nameOf('p2') };
+      }
 
-    document.getElementById('rerollBtn').addEventListener('click', () => {
-      if (sealed || step >= TOTAL_DECISIONS || !current || rerollsLeft <= 0) return;
-      rerollsLeft--;
-      current = null;
-      rollCurrent();
-    });
+      function pick(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
 
-    document.getElementById('imposeBtn').addEventListener('click', () => {
-      if (sealed || step >= TOTAL_DECISIONS || !current) return;
-      const pair = pairForStep(step);
-      decisions.push({ ...pair, ...current });
-      renderVerdicts();
+      function setDieSvg(id, svg) {
+        document.getElementById(id).innerHTML = svg;
+      }
 
-      step++;
-      current = null;
-      rerollsLeft = 1;
-      document.getElementById('dieAct').textContent = '—';
-      document.getElementById('dieZone').textContent = '—';
-      syncHud();
-    });
+      function syncHud() {
+        const active = !sealed && step < TOTAL_DECISIONS;
+        const pair = pairForStep(Math.min(step, TOTAL_DECISIONS - 1));
+        document.getElementById('roundPill').textContent = `Décision ${Math.min(step + 1, TOTAL_DECISIONS)} / ${TOTAL_DECISIONS}`;
+        document.getElementById('rerollPill').textContent = rerollsLeft <= 1 ? `Relance : ${rerollsLeft}` : `Relances : ${rerollsLeft}`;
+        document.getElementById('casterLabel').textContent = active
+          ? `${pair.decider} lance les dés`
+          : 'Décisions posées';
 
-    document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || step < TOTAL_DECISIONS) return;
-      sealed = true;
-      const btn = document.getElementById('sealBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sceau posé';
+        document.getElementById('rollBtn').disabled = !active || rolling || Boolean(current);
+        document.getElementById('rerollBtn').disabled = !active || rolling || !current || rerollsLeft <= 0;
+        document.getElementById('imposeBtn').disabled = !active || rolling || !current;
+        document.getElementById('sealBtn').disabled = sealed || step < TOTAL_DECISIONS;
+      }
 
-      const summary = decisions.map(d => `${d.decider} → ${d.subject}: ${d.act} ${d.zone}`).join(' · ');
-      const banner = document.getElementById('sealBanner');
-      banner.textContent = 'Sceau de cire posé sur la corniche V.';
-      banner.classList.add('visible');
-
-      try {
-        window.parent.postMessage({
-          type: 'SALON_DOOR_COMPLETE',
-          circleId: 'wrath',
-          doorNum: 'V',
-          finality: { type: 'proxy', summary }
-        }, '*');
-      } catch (_) {}
-
-      syncHud();
-    });
-
-    window.addEventListener('message', (event) => {
-      const data = event?.data;
-      if (!data || data.type !== 'PURGATORY_CONFIG') return;
-      if (data.pact) {
-        pact = data.pact;
+      function rollCurrent() {
+        if (sealed || rolling || step >= TOTAL_DECISIONS) return;
+        rolling = true;
         syncHud();
-      }
-    });
 
-    syncHud();
+        const cardAct = document.getElementById('dieCardAct');
+        const cardZone = document.getElementById('dieCardZone');
+        cardAct.classList.add('rolling');
+        cardZone.classList.add('rolling');
+
+        const animTimer = setInterval(() => {
+          setDieSvg('dieArtAct', pick(ACTS).svg);
+          setDieSvg('dieArtZone', pick(ZONES).svg);
+        }, 85);
+
+        setTimeout(() => {
+          clearInterval(animTimer);
+          const act = pick(ACTS);
+          const zone = pick(ZONES);
+          current = { act: act.text, zone: zone.text };
+          setDieSvg('dieArtAct', act.svg);
+          setDieSvg('dieArtZone', zone.svg);
+          cardAct.classList.remove('rolling');
+          cardZone.classList.remove('rolling');
+          rolling = false;
+          syncHud();
+        }, 620);
+      }
+
+      function renderVerdicts() {
+        const box = document.getElementById('verdictsLines');
+        if (!decisions.length) {
+          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux décisions croisées.</div>';
+          return;
+        }
+        box.innerHTML = decisions.map(d =>
+          `<div><span class="verdict-who">${d.decider} → ${d.subject}</span>${d.act} ${d.zone}</div>`
+        ).join('');
+      }
+
+      document.getElementById('rollBtn').addEventListener('click', rollCurrent);
+
+      document.getElementById('rerollBtn').addEventListener('click', () => {
+        if (sealed || rolling || step >= TOTAL_DECISIONS || !current || rerollsLeft <= 0) return;
+        rerollsLeft--;
+        current = null;
+        rollCurrent();
+      });
+
+      document.getElementById('imposeBtn').addEventListener('click', () => {
+        if (sealed || rolling || step >= TOTAL_DECISIONS || !current) return;
+        const pair = pairForStep(step);
+        decisions.push({ ...pair, ...current });
+        renderVerdicts();
+
+        step++;
+        current = null;
+        rerollsLeft = 1;
+        setDieSvg('dieArtAct', '');
+        setDieSvg('dieArtZone', '');
+        syncHud();
+      });
+
+      document.getElementById('sealBtn').addEventListener('click', () => {
+        if (sealed || step < TOTAL_DECISIONS) return;
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
+        const summary = decisions.map(d => `${d.decider} → ${d.subject}: ${d.act} ${d.zone}`).join(' · ');
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Sceau de cire posé sur la corniche V.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'wrath',
+            doorNum: 'V',
+            finality: { type: 'proxy', summary }
+          }, '*');
+        } catch (_) {}
+
+        syncHud();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          syncHud();
+        }
+      });
+
+      setDieSvg('dieArtAct', ACTS[0].svg);
+      setDieSvg('dieArtZone', ZONES[0].svg);
+      syncHud();
+    });
   </script>
 </body>
 </html>
