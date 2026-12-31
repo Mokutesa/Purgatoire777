@@ -125,6 +125,17 @@
       transform: translateY(-1px);
     }
 
+    .btn-ritual.back-ready {
+      border-color: var(--bone);
+      background: linear-gradient(135deg, #8f1626 0%, #4a0d16 55%, #7a3b1e 100%);
+      box-shadow: 0 0 22px rgba(201, 30, 55, 0.72), 0 0 8px rgba(227, 168, 114, 0.55);
+      animation: backPulse 1.8s infinite ease-in-out;
+    }
+    @keyframes backPulse {
+      0%, 100% { box-shadow: 0 0 16px rgba(201, 30, 55, 0.55), 0 0 6px rgba(227, 168, 114, 0.4); }
+      50%      { box-shadow: 0 0 28px rgba(201, 30, 55, 0.9), 0 0 12px rgba(227, 168, 114, 0.78); }
+    }
+
     .view {
       position: relative;
       z-index: 1;
@@ -208,7 +219,6 @@
       text-align: center;
     }
 
-    /* Animation d'annonce du rôle scénarisé */
     .role-reveal {
       margin: 18px 0 22px;
       padding: 22px 18px;
@@ -243,7 +253,7 @@
     .enigma {
       font-style: italic;
       font-size: 18px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--ash);
       max-width: 46ch;
       margin: 0 auto;
@@ -414,15 +424,15 @@
       background: rgba(6, 3, 4, 0.82);
       text-align: left;
       font-size: 16px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
     .quote-item {
-      padding-bottom: 10px;
+      padding-bottom: 12px;
       border-bottom: 1px solid rgba(227, 168, 114, 0.14);
     }
     .quote-item:last-child { border-bottom: 0; padding-bottom: 0; }
-    .quote-line { font-style: italic; color: var(--bone); margin-top: 3px; }
-    .quote-meta { font-size: 13px; color: var(--ash); margin-top: 2px; }
+    .quote-line { font-style: italic; color: var(--bone); margin-top: 4px; }
+    .quote-meta { font-size: 14px; color: var(--ash); margin-top: 4px; }
     .exit-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     #frameView {
@@ -445,7 +455,6 @@
     </div>
   </header>
 
-  <!-- PACTE EN 2 TEMPS : JOUEUR 1 PUIS JOUEUR 2 -->
   <section id="viewPact" class="view">
     <div class="kicker">Vestibule d’Achéron · Sept Corniches</div>
     <h1>Le Pacte de Chair</h1>
@@ -454,7 +463,7 @@
       <div id="pactStepInput">
         <div class="field">
           <label id="pactLabel" for="pactName">Joueur I · Âme</label>
-          <input id="pactName" type="text" placeholder="Écrire le prénom…" required />
+          <input id="pactName" type="text" placeholder="Écrire le prénom…" autocomplete="off" required />
         </div>
         <button id="pactRevealBtn" class="btn-seal-pact" type="button">Révéler la charge</button>
       </div>
@@ -515,68 +524,97 @@
 
   <script>
     const STORAGE_KEY = 'purgatoire_state_v1';
-    const ASSET_VERSION = '9';
+    const ASSET_VERSION = '10';
 
     const CIRCLES = [
       {
         id: 'lust', num: 'I', sin: 'Luxure', finalityType: 'wardrobe',
         finalityLabel: 'Ce qui tombe au premier souffle', file: 'circles/01-lust.html',
         svg: '<path d="M22 18c8 12 12 20 12 30M46 18c-8 12-12 20-12 30"/><circle cx="34" cy="20" r="5"/><path d="M18 36h32M23 44h22"/>',
-        quote: '« La volupté est comme le feu : elle consume ce qu’elle éclaire. » — Georges Bataille'
+        quotes: [
+          { match: /corset|dentelle|bas|soie/i, text: '« La volupté unique et suprême de l’amour gît dans la certitude de faire le mal. » — Charles Baudelaire' },
+          { match: /cuir|harnais|collier|manchette/i, text: '« L’érotisme est l’approbation de la vie jusque dans la mort. » — Georges Bataille' },
+          { match: /.*/, text: '« La chair a ses raisons que la pudeur ne connaît point. » — Pierre Louÿs' }
+        ]
       },
       {
         id: 'gluttony', num: 'II', sin: 'Gourmandise', finalityType: 'makeup',
         finalityLabel: 'L’encre posée à fleur de peau', file: 'circles/02-gluttony.html',
         svg: '<path d="M18 16h32l-5 20c-2 8-8 12-11 12s-9-4-11-12Z"/><path d="M34 48v10M24 58h20"/><path d="M28 24c4 4 8 4 12 0"/>',
-        quote: '« Il n’y a pas de meilleure façon de connaître quelqu’un que de le dévorer du regard. » — Colette'
+        quotes: [
+          { match: /mord|dent|griff/i, text: '« Il n’y a pas de meilleure façon de connaître quelqu’un que de le dévorer du regard et des dents. » — Colette' },
+          { match: /carmin|fard|bouche|porcelaine/i, text: '« La femme est bien dans son droit, et même elle accomplit une espèce de devoir en s’appliquant à paraître magique et surnaturelle. » — Charles Baudelaire' },
+          { match: /.*/, text: '« Tout excès porte en lui la saveur secrète de ce qu’il consume. » — Joris-Karl Huysmans' }
+        ]
       },
       {
         id: 'greed', num: 'III', sin: 'Avarice', finalityType: 'clause',
         finalityLabel: 'Ce qu’on retient dans l’ombre', file: 'circles/03-greed.html',
         svg: '<path d="M34 12v42M16 26h36"/><path d="M16 26l-6 14h12ZM52 26l-6 14h12"/><circle cx="34" cy="26" r="4"/>',
-        quote: '« Plus on possède, plus on craint de perdre ce qui ne nous appartenait déjà plus. » — Sénèque'
+        quotes: [
+          { match: /dérobe|nulle/i, text: '« On perd souvent ce qu’on croyait retenir en voulant tout saisir d’un seul coup. » — Honoré de Balzac' },
+          { match: /verrouille|cuir|cuivre|gorge/i, text: '« Plus on possède, plus on craint de perdre ce qui ne nous appartenait déjà plus. » — Sénèque' },
+          { match: /.*/, text: '« Le désir s’aiguise de tout ce qu’on lui refuse. » — Choderlos de Laclos' }
+        ]
       },
       {
         id: 'sloth', num: 'IV', sin: 'Paresse', finalityType: 'surrender',
         finalityLabel: 'L’abandon sans réplique', file: 'circles/04-sloth.html',
         svg: '<path d="M44 16a20 20 0 1 0 0 36A16 16 0 1 1 44 16Z"/><path d="M18 34h32"/>',
-        quote: '« L’abandon est la seule victoire qui ne demande aucune arme. » — Rainer Maria Rilke'
+        quotes: [
+          { match: /silence|paupières|immobile/i, text: '« L’abandon est la seule victoire qui ne demande aucune arme. » — Rainer Maria Rilke' },
+          { match: /genoux|bouche|langue/i, text: '« Il est une lenteur plus brûlante que toutes les fièvres. » — Barbey d’Aurevilly' },
+          { match: /.*/, text: '« La paresse est souvent le masque souverain de la volupté. » — Théophile Gautier' }
+        ]
       },
       {
         id: 'wrath', num: 'V', sin: 'Colère', finalityType: 'proxy',
         finalityLabel: 'La main prêtée à la faute', file: 'circles/05-wrath.html',
         svg: '<path d="M18 50 50 18M24 18h26v26"/><path d="M20 24l12 12M36 40l12 12"/>',
-        quote: '« La colère est une braise qui attend un souffle étranger pour mordre. » — Montaigne'
+        quotes: [
+          { match: /claque|gifle|cuir|frappe/i, text: '« La colère est une braise qui attend un souffle étranger pour mordre. » — Montaigne' },
+          { match: /morsure|ongles|griffe/i, text: '« La cruauté n’est parfois que la forme la plus sincère de l’ardeur. » — Octave Mirbeau' },
+          { match: /.*/, text: '« Rien ne ressemble autant à la haine que l’excès du désir. » — Rachilde' }
+        ]
       },
       {
         id: 'envy', num: 'VI', sin: 'Envie', finalityType: 'gaze',
         finalityLabel: 'La glace qui ne détourne pas', file: 'circles/06-envy.html',
         svg: '<path d="M10 34c8-13 18-19 24-19s16 6 24 19c-8 13-18 19-24 19s-16-6-24-19Z"/><circle cx="34" cy="34" r="8"/><circle cx="34" cy="34" r="3"/>',
-        quote: '« Le regard qui envie trahit toujours ce qu’il voudrait posséder. » — Oscar Wilde'
+        quotes: [
+          { match: /regard|yeux|ciller/i, text: '« Le regard qui envie trahit toujours ce qu’il voudrait posséder. » — Oscar Wilde' },
+          { match: /carmin|lèvres|gorge/i, text: '« Tout miroir est un piège où l’on finit par s’avouer vaincu. » — Villiers de L’Isle-Adam' },
+          { match: /.*/, text: '« Ce que l’on convoite dans l’autre nous gouverne déjà en secret. » — Marcel Proust' }
+        ]
       },
       {
         id: 'pride', num: 'VII', sin: 'Orgueil', finalityType: 'compulsion',
         finalityLabel: 'Le joug au sommet de la pente', file: 'circles/07-pride.html',
         svg: '<path d="M14 26h40M34 26v28"/><circle cx="18" cy="26" r="6"/><circle cx="50" cy="26" r="6"/><path d="M24 54h20"/>',
-        quote: '« L’orgueil marche devant la chute, et ce qu’il croyait tenir le renverse. » — Marguerite Yourcenar'
+        quotes: [
+          { match: /talon|genoux|prosterné/i, text: '« L’orgueil marche devant la chute, et ce qu’il croyait tenir le renverse. » — Marguerite Yourcenar' },
+          { match: /collier|laisse|clef|fouet/i, text: '« Il n’est de vrai maître que celui qui sait plier sans rompre. » — Leopold von Sacher-Masoch' },
+          { match: /.*/, text: '« Les couronnes les plus hautes s’inclinent toujours avant l’aube. » — Jean Lorrain' }
+        ]
       }
     ];
 
+    // Énigmes voilées : on flatte l'orgueil du Joueur I sans éventer la bascule finale
     const SCRIPTED_ROLES = {
       p1: {
         playerLabel: 'Joueur I',
         role: 'Dominant',
-        enigma: 'Tu tiens la cire au départ, mais souviens-toi : ce que l’on croit conduire attend son heure pour se retourner.'
+        enigma: 'La cire, le seuil et la mesure t’appartiennent. Marque chaque corniche de ton empreinte sans jamais douter de ta hauteur.'
       },
       p2: {
         playerLabel: 'Joueur II',
         role: 'Dominée',
-        enigma: 'Tu plies sous le premier seuil, mais l’ombre garde en réserve ce que la hauteur ne soupçonne pas.'
+        enigma: 'Tu entres tête inclinée sous le premier sceau ; souviens-toi seulement que la nuit est longue et que la balance n’a pas encore parlé.'
       }
     };
 
     let state = { pact: null, gmUnlockAll: false, completed: {}, activeCircleId: null };
-    let pactStep = 'p1'; // 'p1' | 'p2'
+    let pactStep = 'p1';
     let draftNames = { p1: '', p2: '' };
 
     function saveState() {
@@ -592,6 +630,12 @@
 
     function allDone() {
       return CIRCLES.every(c => Boolean(state.completed[c.id]));
+    }
+
+    function pickQuoteForCircle(circle, summary) {
+      const text = summary || '';
+      const found = (circle.quotes || []).find(q => q.match.test(text));
+      return found ? found.text : '';
     }
 
     function syncHeader() {
@@ -619,10 +663,11 @@
         `${pact.p1.name} et ${pact.p2.name} ont traversé les sept corniches.`;
       document.getElementById('exitChronicle').innerHTML = CIRCLES.map(c => {
         const rec = state.completed[c.id];
+        const quote = pickQuoteForCircle(c, rec?.summary);
         return `
           <div class="quote-item">
             <strong>${c.num} · ${c.sin}</strong>
-            <div class="quote-line">${c.quote}</div>
+            <div class="quote-line">${quote}</div>
             ${rec ? `<div class="quote-meta">${rec.summary}</div>` : ''}
           </div>
         `;
@@ -638,12 +683,15 @@
       document.getElementById('viewExit').classList.toggle('hidden', target !== 'exit');
       document.getElementById('viewGm').classList.toggle('hidden', target !== 'gm');
       document.getElementById('frameView').classList.toggle('hidden', target !== 'frame');
-      document.getElementById('btnBack').classList.toggle('hidden', (target !== 'frame' && target !== 'gm') || escaped);
 
+      const backBtn = document.getElementById('btnBack');
+      backBtn.classList.toggle('hidden', (target !== 'frame' && target !== 'gm') || escaped);
       if (target !== 'frame') {
+        backBtn.classList.remove('back-ready');
         state.activeCircleId = null;
         document.getElementById('circleFrame').src = 'about:blank';
       }
+
       if (target === 'pact') syncPactStep();
       if (target === 'ascent') renderAscent();
       if (target === 'exit') renderExit();
@@ -690,6 +738,7 @@
 
     function openCircle(circle) {
       state.activeCircleId = circle.id;
+      document.getElementById('btnBack').classList.remove('back-ready');
       const frame = document.getElementById('circleFrame');
       frame.onload = () => {
         try {
@@ -716,6 +765,22 @@
       showView(goToPact ? 'pact' : 'ascent');
     }
 
+    function triggerReveal() {
+      const val = document.getElementById('pactName').value.trim();
+      if (!val) return;
+      draftNames[pactStep] = val;
+      const spec = SCRIPTED_ROLES[pactStep];
+      document.getElementById('revealPlayer').textContent = `${spec.playerLabel} · ${val}`;
+      document.getElementById('revealRole').textContent = spec.role;
+      document.getElementById('revealEnigma').textContent = spec.enigma;
+      document.getElementById('pactStepInput').classList.add('hidden');
+      const rev = document.getElementById('pactStepReveal');
+      rev.classList.remove('hidden');
+      rev.querySelector('.role-reveal').style.animation = 'none';
+      void rev.offsetWidth;
+      rev.querySelector('.role-reveal').style.animation = '';
+    }
+
     window.addEventListener('message', (event) => {
       const data = event?.data;
       if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
@@ -731,23 +796,17 @@
 
       if (allDone()) {
         setTimeout(() => { showView('exit'); }, 900);
+      } else {
+        document.getElementById('btnBack').classList.add('back-ready');
       }
     });
 
-    document.getElementById('pactRevealBtn').addEventListener('click', () => {
-      const val = document.getElementById('pactName').value.trim();
-      if (!val) return;
-      draftNames[pactStep] = val;
-      const spec = SCRIPTED_ROLES[pactStep];
-      document.getElementById('revealPlayer').textContent = `${spec.playerLabel} · ${val}`;
-      document.getElementById('revealRole').textContent = spec.role;
-      document.getElementById('revealEnigma').textContent = spec.enigma;
-      document.getElementById('pactStepInput').classList.add('hidden');
-      const rev = document.getElementById('pactStepReveal');
-      rev.classList.remove('hidden');
-      rev.querySelector('.role-reveal').style.animation = 'none';
-      void rev.offsetWidth;
-      rev.querySelector('.role-reveal').style.animation = '';
+    document.getElementById('pactRevealBtn').addEventListener('click', triggerReveal);
+    document.getElementById('pactName').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        triggerReveal();
+      }
     });
 
     document.getElementById('pactSignBtn').addEventListener('click', () => {
