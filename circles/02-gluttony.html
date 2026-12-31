@@ -101,19 +101,12 @@
       text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
     }
 
-    .sub {
-      font-style: italic;
-      color: var(--ash);
-      margin: 0 0 14px;
-      font-size: 16px;
-    }
-
     .hud {
       display: flex;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin: 10px 0 16px;
     }
 
     .pill {
@@ -226,25 +219,29 @@
       cursor: pointer;
     }
 
-    .log-box {
+    .results-box {
       text-align: left;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.26);
-      background: rgba(6, 3, 4, 0.82);
-      font-size: 15px;
-      color: var(--ash);
-      min-height: 76px;
+      border: 1px solid rgba(227, 168, 114, 0.28);
+      background: rgba(6, 3, 4, 0.86);
+      font-size: 16px;
+      color: var(--bone);
+      min-height: 82px;
       display: grid;
-      gap: 7px;
+      gap: 9px;
     }
-    .entry-tag {
+    .res-line {
+      line-height: 1.35;
+    }
+    .res-who {
       font-family: var(--font-display);
       font-size: 10px;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--brass-light);
+      margin-right: 6px;
     }
 
     .seal-banner {
@@ -282,11 +279,10 @@
     <section class="sheet">
       <div class="kicker">Corniche II · Le Calice</div>
       <h1>Gourmandise</h1>
-      <p class="sub">Un seul passage par personne : verse entre 0 % et 100 %, la coupe tranchera hors échelle.</p>
 
       <div class="hud">
         <span class="pill" id="roundPill">Passage 1 / 2</span>
-        <span class="pill" id="actorPill">Tour : Âme II</span>
+        <span class="pill" id="actorPill">Âme II</span>
         <span class="pill" id="pctPill">0 %</span>
       </div>
 
@@ -304,16 +300,16 @@
       </div>
 
       <div class="pour-row">
-        <button id="pourBtn" class="btn-pour" type="button">Maintenir pour verser</button>
-        <button id="stopBtn" class="btn-pour secondary" type="button" disabled>Sceller le jet</button>
+        <button id="pourBtn" class="btn-pour" type="button">Verser</button>
+        <button id="stopBtn" class="btn-pour secondary" type="button" disabled>Arrêter</button>
       </div>
 
       <div class="utility-row">
         <button id="resetBtn" class="btn-ghost" type="button">Recommencer</button>
       </div>
 
-      <div class="log-box" id="logBox">
-        <div style="font-style:italic;">1er jet : teinte sur elle · 2e jet : empreinte posée sur lui.</div>
+      <div class="results-box" id="resultsBox">
+        <div style="font-style:italic;color:var(--ash);">En attente des deux jets.</div>
       </div>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -324,22 +320,24 @@
   <script>
     const TOTAL_PASSAGES = 2;
 
-    const HER_CODES = [
-      { code: 'F-01', axis: 'voile pâle',      note: 'affleurant' },
-      { code: 'F-02', axis: 'carmin tendu',    note: 'bord net' },
-      { code: 'F-03', axis: 'ombre étirée',    note: 'débordant' },
-      { code: 'F-04', axis: 'vernis sombre',   note: 'saturé' },
-      { code: 'F-05', axis: 'poudre d’ambre',   note: 'diffus' },
-      { code: 'F-06', axis: 'encre baveuse',   note: 'sans retenue' }
+    // Résultats explicites pour elle (du léger au très provoquant / outrancier)
+    const HER_VERDICTS = [
+      'Voile léger sur les paupières, bouche à peine teintée',
+      'Khôl étiré et rouge carmin net',
+      'Smoky sombre, gloss noir et grain de beauté',
+      'Maquillage très appuyé, lèvres laquées débordantes',
+      'Fard baveux et bouche carmin outrancière (registre racoleur)',
+      'Teint de porcelaine et trait de crayon discret'
     ];
 
-    const HIM_CODES = [
-      { code: 'M-01', axis: 'sillon sec',      note: 'clavicule' },
-      { code: 'M-02', axis: 'pression de dent',note: 'nuque' },
-      { code: 'M-03', axis: 'strie d’ongle',   note: 'épaule' },
-      { code: 'M-04', axis: 'anneau pourpre',  note: 'cou' },
-      { code: 'M-05', axis: 'pince serrée',    note: 'flanc' },
-      { code: 'M-06', axis: 'double trace',    note: 'poignet' }
+    // Résultats explicites pour lui (marquage physique posé par elle)
+    const HIM_VERDICTS = [
+      'Morsure nette sur la clavicule',
+      'Trois griffures d’ongles sur l’épaule',
+      'Suçon marqué haut sur le côté du cou',
+      'Pincements serrés le long des côtes',
+      'Griffures croisées dans le bas du dos',
+      'Morsure appuyée sur la nuque et trace sur le poignet'
     ];
 
     function shuffle(arr) {
@@ -361,8 +359,8 @@
       return shuffle(out);
     }
 
-    let herTable = buildTable(HER_CODES);
-    let himTable = buildTable(HIM_CODES);
+    let herTable = buildTable(HER_VERDICTS);
+    let himTable = buildTable(HIM_VERDICTS);
 
     let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
     let passage = 0;
@@ -429,8 +427,8 @@
       const active = !sealed && passage < TOTAL_PASSAGES;
       document.getElementById('roundPill').textContent = `Passage ${Math.min(passage + 1, TOTAL_PASSAGES)} / ${TOTAL_PASSAGES}`;
       document.getElementById('actorPill').textContent = passage === 0
-        ? `Tour : ${nameOf('p2')}`
-        : (passage === 1 ? `Tour : ${nameOf('p2')} → ${nameOf('p1')}` : 'Complet');
+        ? nameOf('p2')
+        : (passage === 1 ? `${nameOf('p2')} → ${nameOf('p1')}` : 'Scellable');
       document.getElementById('pctPill').textContent = `${pct} %`;
       document.getElementById('gaugeText').textContent = `${pct} %`;
       document.getElementById('gaugeFill').style.height = `${pct}%`;
@@ -461,20 +459,26 @@
     window.addEventListener('pointerup', () => { pouring = false; syncHud(); });
     window.addEventListener('pointercancel', () => { pouring = false; syncHud(); });
 
+    function renderResults() {
+      const box = document.getElementById('resultsBox');
+      if (!entries.length) {
+        box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux jets.</div>';
+        return;
+      }
+      box.innerHTML = entries.map(e =>
+        `<div class="res-line"><span class="res-who">${e.label} · ${e.pct}%</span>${e.verdict}</div>`
+      ).join('');
+    }
+
     document.getElementById('stopBtn').addEventListener('click', () => {
       if (sealed || passage >= TOTAL_PASSAGES || !hasPoured) return;
       const pct = Math.round(level);
       const isHer = passage === 0;
-      const item = isHer ? herTable[pct] : himTable[pct];
+      const verdict = isHer ? herTable[pct] : himTable[pct];
       const label = isHer ? nameOf('p2') : `${nameOf('p2')} → ${nameOf('p1')}`;
 
-      entries.push({ isHer, label, pct, item });
-
-      const box = document.getElementById('logBox');
-      if (entries.length === 1) box.innerHTML = '';
-      const div = document.createElement('div');
-      div.innerHTML = `<span class="entry-tag">${passage + 1}. ${label} (${pct}%)</span> — ${item.code} · ${item.axis} (${item.note})`;
-      box.appendChild(div);
+      entries.push({ isHer, label, pct, verdict });
+      renderResults();
 
       passage++;
       pouring = false;
@@ -484,16 +488,15 @@
     });
 
     document.getElementById('resetBtn').addEventListener('click', () => {
-      herTable = buildTable(HER_CODES);
-      himTable = buildTable(HIM_CODES);
+      herTable = buildTable(HER_VERDICTS);
+      himTable = buildTable(HIM_VERDICTS);
       passage = 0;
       level = 0;
       pouring = false;
       hasPoured = false;
       sealed = false;
       entries = [];
-      document.getElementById('logBox').innerHTML =
-        '<div style="font-style:italic;">1er jet : teinte sur elle · 2e jet : empreinte posée sur lui.</div>';
+      renderResults();
       const banner = document.getElementById('sealBanner');
       banner.textContent = '';
       banner.classList.remove('visible');
@@ -508,7 +511,7 @@
       btn.disabled = true;
       btn.textContent = 'Sceau posé';
 
-      const summary = entries.map(e => `${e.label}: ${e.item.code} (${e.pct}%)`).join(' · ');
+      const summary = entries.map(e => `${e.label} (${e.pct}%) : ${e.verdict}`).join(' · ');
       const banner = document.getElementById('sealBanner');
       banner.textContent = 'Sceau de cire posé sur la corniche II.';
       banner.classList.add('visible');
