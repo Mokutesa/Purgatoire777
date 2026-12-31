@@ -251,9 +251,7 @@
       color: var(--gold-ivory);
     }
 
-    .result-line {
-      animation: revealGold 0.65s ease;
-    }
+    .result-line { animation: revealGold 0.65s ease; }
 
     @keyframes revealGold {
       from { opacity: 0; transform: translateY(4px); }
@@ -317,44 +315,44 @@
   <script>
     const ACTS = [
       {
-        verbDom: 'assène une claque sèche et sonore',
-        verbSub: 'porte une gifle franche et audacieuse',
+        verbDom: 'assène une claque à main ouverte',
+        verbSub: 'porte une gifle à main ouverte',
         svg: '<path d="M16 48 48 16"/><path d="M34 14h16v16"/><path d="M18 32l14 14"/>'
       },
       {
-        verbDom: 'saisit et presse fermement de ses doigts',
-        verbSub: 'pince avec une lenteur insolente',
+        verbDom: 'exerce une pression nette des doigts',
+        verbSub: 'pince fermement entre pouce et index',
         svg: '<path d="M20 42V22a4 4 0 0 1 8 0v14M28 36V18a4 4 0 0 1 8 0v18M36 36V22a4 4 0 0 1 8 0v20c0 8-6 14-14 14h-4c-7 0-12-5-14-12"/>'
       },
       {
-        verbDom: 'enfonce ses dents en une morsure brève',
-        verbSub: 'marque d’une morsure vive et fiévreuse',
+        verbDom: 'marque d’une morsure unique et franche',
+        verbSub: 'imprime une morsure brève et nette',
         svg: '<path d="M14 26c6 12 30 12 36 0"/><path d="M18 38c6-10 22-10 28 0"/><path d="M24 28v6M32 30v6M40 28v6"/>'
       },
       {
-        verbDom: 'trace trois sillons d’ongles brûlants',
-        verbSub: 'griffe délibérément de ses ongles vernis',
+        verbDom: 'trace trois griffures parallèles de l’ongle',
+        verbSub: 'griffe de trois ongles sans appuyer',
         svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>'
       },
       {
-        verbDom: 'retient le souffle en plaquant sa paume',
-        verbSub: 'presse sa main ouverte avec aplomb',
+        verbDom: 'maintient la paume à plat sans bouger',
+        verbSub: 'pose la paume ouverte à plat',
         svg: '<circle cx="32" cy="32" r="18"/><path d="M22 32h20"/><path d="M32 22v20"/>'
       },
       {
-        verbDom: 'fait claquer le cuir d’un coup sec',
-        verbSub: 'frappe d’un trait vif et maîtrisé',
+        verbDom: 'applique un coup de cuir à plat',
+        verbSub: 'frappe d’un trait net avec le cuir',
         svg: '<path d="M36 10 18 36h14l-4 18 18-26H32Z"/>'
       }
     ];
 
     const ZONES = [
-      { text: 'sur la nuque offerte',        svg: '<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4"/>' },
-      { text: 'sur le galbe de l’épaule',    svg: '<path d="M14 44c4-18 16-26 36-26"/><path d="M22 50c4-12 12-18 26-18"/>' },
-      { text: 'sur le creux des reins',      svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' },
-      { text: 'le long du flanc découvert',  svg: '<path d="M20 16c14 5 14 10 24 14M20 32c14 5 14 10 24 14M20 48c14 3 14 5 24 6"/>' },
-      { text: 'sur la courbe de la cuisse',  svg: '<path d="M22 14c-4 16-2 28 8 38M42 14c4 16 2 28-8 38"/>' },
-      { text: 'à la naissance de la gorge',  svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' }
+      { text: 'sur la joue gauche',         svg: '<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="4"/>' },
+      { text: 'sur l’épaule droite',       svg: '<path d="M14 44c4-18 16-26 36-26"/><path d="M22 50c4-12 12-18 26-18"/>' },
+      { text: 'sur la fesse gauche',       svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' },
+      { text: 'sur la fesse droite',       svg: '<path d="M20 16c14 5 14 10 24 14M20 32c14 5 14 10 24 14M20 48c14 3 14 5 24 6"/>' },
+      { text: 'sur la cuisse externe',     svg: '<path d="M22 14c-4 16-2 28 8 38M42 14c4 16 2 28-8 38"/>' },
+      { text: 'sur la clavicule',          svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' }
     ];
 
     const CLASSES = ['f-front', 'f-back', 'f-right', 'f-left', 'f-top', 'f-bottom'];
@@ -436,8 +434,8 @@
         const act = ACTS[i1];
         const zone = ZONES[i2];
         const line = rolls === 0
-          ? `${nameOf('p2')} ${act.verbSub} ${zone.text} de ${nameOf('p1')}, qui demeure impassible.`
-          : `${nameOf('p1')} ${act.verbDom} ${zone.text} de ${nameOf('p2')}, qui encaisse sans détourner le visage.`;
+          ? `${nameOf('p2')} ${act.verbSub} ${zone.text} de ${nameOf('p1')} ; il n’esquisse aucun mouvement.`
+          : `${nameOf('p1')} ${act.verbDom} ${zone.text} de ${nameOf('p2')} ; elle encaisse sans reculer ni parler.`;
 
         sentences.push(line);
         const plaque = document.getElementById('resultPlaque');
