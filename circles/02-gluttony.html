@@ -13,6 +13,7 @@
       --leather: #140909;
       --oxblood: #4a0d16;
       --crimson: #8f1626;
+      --magma: #c91e37;
       --brass-dark: #4f2918;
       --brass: #b86b3d;
       --brass-light: #e3a872;
@@ -136,7 +137,7 @@
       overflow: hidden;
       border: 1px solid rgba(227, 168, 114, 0.52);
       background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.3), #070404 82%);
-      min-height: 230px;
+      min-height: 268px;
     }
     canvas { display: block; width: 100%; height: 100%; }
 
@@ -157,7 +158,7 @@
       position: relative;
       flex: 1;
       width: 34px;
-      min-height: 190px;
+      min-height: 220px;
       border-radius: 999px;
       border: 1px solid rgba(227, 168, 114, 0.5);
       background: rgba(6, 3, 4, 0.94);
@@ -169,7 +170,7 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #d6243d, #560a15);
+      background: linear-gradient(180deg, #e02843, #560a15);
       transition: height 0.04s linear;
     }
 
@@ -177,7 +178,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
     @media (max-width: 520px) { .pour-row { grid-template-columns: 1fr; } }
 
@@ -200,40 +201,21 @@
     }
     .btn-pour:disabled { opacity: 0.38; cursor: default; }
 
-    .utility-row {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 14px;
-    }
-    .btn-ghost {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid rgba(227, 168, 114, 0.38);
-      background: rgba(12, 6, 7, 0.85);
-      color: var(--brass-light);
-      font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      cursor: pointer;
-    }
-
-    .results-box {
+    .result-panel {
       text-align: left;
       padding: 14px 16px;
       border-radius: 12px;
       margin-bottom: 14px;
-      border: 1px solid rgba(227, 168, 114, 0.28);
-      background: rgba(6, 3, 4, 0.86);
-      font-size: 16px;
-      color: var(--bone);
-      min-height: 82px;
+      border: 1px solid rgba(227, 168, 114, 0.32);
+      background: rgba(6, 3, 4, 0.88);
+      min-height: 86px;
       display: grid;
-      gap: 9px;
+      gap: 10px;
     }
     .res-line {
-      line-height: 1.35;
+      font-size: 16px;
+      line-height: 1.38;
+      color: var(--bone);
     }
     .res-who {
       font-family: var(--font-display);
@@ -243,6 +225,21 @@
       color: var(--brass-light);
       margin-right: 6px;
     }
+
+    .btn-ghost {
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.52);
+      background: rgba(18, 8, 9, 0.94);
+      color: var(--brass-light);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      justify-self: start;
+    }
+    .btn-ghost:disabled { opacity: 0.35; cursor: default; }
 
     .seal-banner {
       margin-bottom: 12px;
@@ -277,7 +274,7 @@
 <body>
   <main class="wrap">
     <section class="sheet">
-      <div class="kicker">Corniche II · Le Calice</div>
+      <div class="kicker">Corniche II</div>
       <h1>Gourmandise</h1>
 
       <div class="hud">
@@ -301,16 +298,13 @@
 
       <div class="pour-row">
         <button id="pourBtn" class="btn-pour" type="button">Verser</button>
-        <button id="stopBtn" class="btn-pour secondary" type="button" disabled>Arrêter</button>
+        <button id="validateBtn" class="btn-pour secondary" type="button" disabled>Valider</button>
       </div>
 
-      <div class="utility-row">
-        <button id="resetBtn" class="btn-ghost" type="button">Recommencer</button>
-      </div>
-
-      <div class="results-box" id="resultsBox">
-        <div style="font-style:italic;color:var(--ash);">En attente des deux jets.</div>
-      </div>
+      <section class="result-panel" id="resultPanel">
+        <div id="resultLines" style="font-style:italic;color:var(--ash);">En attente du premier jet.</div>
+        <button id="restartBtn" class="btn-ghost" type="button" disabled>Recommencer</button>
+      </section>
 
       <div id="sealBanner" class="seal-banner"></div>
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
@@ -318,229 +312,324 @@
   </main>
 
   <script>
-    const TOTAL_PASSAGES = 2;
+    window.addEventListener('DOMContentLoaded', () => {
+      const TOTAL_PASSAGES = 2;
 
-    // Résultats explicites pour elle (du léger au très provoquant / outrancier)
-    const HER_VERDICTS = [
-      'Voile léger sur les paupières, bouche à peine teintée',
-      'Khôl étiré et rouge carmin net',
-      'Smoky sombre, gloss noir et grain de beauté',
-      'Maquillage très appuyé, lèvres laquées débordantes',
-      'Fard baveux et bouche carmin outrancière (registre racoleur)',
-      'Teint de porcelaine et trait de crayon discret'
-    ];
+      const HER_VERDICTS = [
+        'Voile léger sur les paupières, bouche à peine teintée',
+        'Khôl étiré et rouge carmin net',
+        'Smoky sombre, gloss noir et grain de beauté',
+        'Maquillage très appuyé, lèvres laquées débordantes',
+        'Fard baveux et bouche carmin outrancière (registre racoleur)',
+        'Teint de porcelaine et trait de crayon discret'
+      ];
 
-    // Résultats explicites pour lui (marquage physique posé par elle)
-    const HIM_VERDICTS = [
-      'Morsure nette sur la clavicule',
-      'Trois griffures d’ongles sur l’épaule',
-      'Suçon marqué haut sur le côté du cou',
-      'Pincements serrés le long des côtes',
-      'Griffures croisées dans le bas du dos',
-      'Morsure appuyée sur la nuque et trace sur le poignet'
-    ];
+      const HIM_VERDICTS = [
+        'Morsure nette sur la clavicule',
+        'Trois griffures d’ongles sur l’épaule',
+        'Suçon marqué haut sur le côté du cou',
+        'Pincements serrés le long des côtes',
+        'Griffures croisées dans le bas du dos',
+        'Morsure appuyée sur la nuque et trace sur le poignet'
+      ];
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
       }
-      return a;
-    }
 
-    function buildTable(pool) {
-      const out = [];
-      let bag = [];
-      for (let i = 0; i <= 100; i++) {
-        if (!bag.length) bag = shuffle(pool);
-        out.push(bag[(i * 7 + bag.length * 3) % bag.length]);
+      function buildTable(pool) {
+        const out = [];
+        let bag = [];
+        for (let i = 0; i <= 100; i++) {
+          if (!bag.length) bag = shuffle(pool);
+          out.push(bag[(i * 7 + bag.length * 3) % bag.length]);
+        }
+        return shuffle(out);
       }
-      return shuffle(out);
-    }
 
-    let herTable = buildTable(HER_VERDICTS);
-    let himTable = buildTable(HIM_VERDICTS);
+      let herTable = buildTable(HER_VERDICTS);
+      let himTable = buildTable(HIM_VERDICTS);
 
-    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-    let passage = 0;
-    let level = 0;
-    let pouring = false;
-    let hasPoured = false;
-    let sealed = false;
-    let entries = [];
+      let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+      let passage = 0;
+      let level = 0;
+      let pouring = false;
+      let hasPoured = false;
+      let awaitingNextPassage = false;
+      let sealed = false;
+      let entries = [];
+      let drops = [];
 
-    const canvas = document.getElementById('chaliceCanvas');
-    const ctx = canvas.getContext('2d');
+      const canvas = document.getElementById('chaliceCanvas');
+      const ctx = canvas.getContext('2d');
 
-    function nameOf(k) {
-      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
-    }
+      function nameOf(k) {
+        return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
+      }
 
-    function resizeCanvas() {
-      const r = canvas.getBoundingClientRect();
-      canvas.width = Math.max(240, Math.round(r.width));
-      canvas.height = Math.max(200, Math.round(r.height));
-    }
+      function resizeCanvas() {
+        const r = canvas.getBoundingClientRect();
+        canvas.width = Math.max(240, Math.round(r.width));
+        canvas.height = Math.max(240, Math.round(r.height));
+      }
 
-    function drawChalice() {
-      const w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-      const cx = w * 0.5, top = h * 0.18, bottom = h * 0.65, hw = Math.min(w * 0.34, 126);
+      function brassGrad(x0, y0, x1, y1) {
+        const g = ctx.createLinearGradient(x0, y0, x1, y1);
+        g.addColorStop(0, '#4f2918');
+        g.addColorStop(0.28, '#e3a872');
+        g.addColorStop(0.55, '#8f4c27');
+        g.addColorStop(0.82, '#f2e4ce');
+        g.addColorStop(1, '#3b1c10');
+        return g;
+      }
 
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      ctx.moveTo(cx, bottom);
-      ctx.lineTo(cx, h * 0.87);
-      ctx.moveTo(cx - hw * 0.55, h * 0.87);
-      ctx.lineTo(cx + hw * 0.55, h * 0.87);
-      ctx.stroke();
+      function drawChalice(now) {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
 
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(cx - hw, top);
-      ctx.quadraticCurveTo(cx - hw * 0.85, bottom, cx, bottom);
-      ctx.quadraticCurveTo(cx + hw * 0.85, bottom, cx + hw, top);
-      ctx.closePath();
-      ctx.clip();
+        const cx = w * 0.5;
+        const rimY = h * 0.14;
+        const bowlBottomY = h * 0.62;
+        const stemTopY = h * 0.62;
+        const baseY = h * 0.91;
+        const rimHalfW = Math.min(w * 0.36, 134);
 
-      const y = bottom - (bottom - top) * (level / 100);
-      const g = ctx.createLinearGradient(0, y, 0, bottom);
-      g.addColorStop(0, '#d6243d');
-      g.addColorStop(1, '#3d0710');
-      ctx.fillStyle = g;
-      ctx.fillRect(cx - hw - 12, y, (hw + 12) * 2, bottom - y + 20);
-      ctx.restore();
+        // Halo carmin derrière la coupe
+        const aura = ctx.createRadialGradient(cx, h * 0.38, 12, cx, h * 0.38, rimHalfW * 1.45);
+        aura.addColorStop(0, pouring ? 'rgba(201, 30, 55, 0.38)' : 'rgba(143, 22, 38, 0.2)');
+        aura.addColorStop(1, 'rgba(7, 4, 4, 0)');
+        ctx.fillStyle = aura;
+        ctx.fillRect(0, 0, w, h);
 
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.86)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cx - hw, top);
-      ctx.quadraticCurveTo(cx - hw * 0.85, bottom, cx, bottom);
-      ctx.quadraticCurveTo(cx + hw * 0.85, bottom, cx + hw, top);
-      ctx.stroke();
-    }
+        // Filet versé pendant le maintien
+        if (pouring) {
+          const streamGrad = ctx.createLinearGradient(cx, 0, cx, rimY + 30);
+          streamGrad.addColorStop(0, 'rgba(201, 30, 55, 0)');
+          streamGrad.addColorStop(0.5, '#d6243d');
+          streamGrad.addColorStop(1, '#8f1626');
+          ctx.strokeStyle = streamGrad;
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.moveTo(cx, 0);
+          ctx.lineTo(cx, rimY + 26);
+          ctx.stroke();
 
-    function syncHud() {
-      const pct = Math.round(level);
-      const active = !sealed && passage < TOTAL_PASSAGES;
-      document.getElementById('roundPill').textContent = `Passage ${Math.min(passage + 1, TOTAL_PASSAGES)} / ${TOTAL_PASSAGES}`;
-      document.getElementById('actorPill').textContent = passage === 0
-        ? nameOf('p2')
-        : (passage === 1 ? `${nameOf('p2')} → ${nameOf('p1')}` : 'Scellable');
-      document.getElementById('pctPill').textContent = `${pct} %`;
-      document.getElementById('gaugeText').textContent = `${pct} %`;
-      document.getElementById('gaugeFill').style.height = `${pct}%`;
+          if (Math.random() < 0.45) {
+            drops.push({ x: cx + (Math.random() - 0.5) * 14, y: rimY + 12, r: 2 + Math.random() * 2.5, vy: 2.2 + Math.random() * 1.8 });
+          }
+        }
 
-      document.getElementById('pourBtn').disabled = !active;
-      document.getElementById('stopBtn').disabled = !active || !hasPoured;
-      document.getElementById('sealBtn').disabled = sealed || passage < TOTAL_PASSAGES;
-    }
+        // Gouttes
+        for (let i = drops.length - 1; i >= 0; i--) {
+          const d = drops[i];
+          d.y += d.vy;
+          ctx.fillStyle = 'rgba(224, 40, 67, 0.85)';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (d.y > bowlBottomY) drops.splice(i, 1);
+        }
 
-    function tick() {
-      if (!sealed && passage < TOTAL_PASSAGES && pouring) {
-        level = Math.min(100, level + 1.25);
-        hasPoured = true;
+        // Pied sculpté et socle
+        ctx.fillStyle = brassGrad(cx - 56, stemTopY, cx + 56, baseY);
+        ctx.beginPath();
+        ctx.moveTo(cx - 12, stemTopY);
+        ctx.quadraticCurveTo(cx - 24, (stemTopY + baseY) * 0.5, cx - 10, baseY - 12);
+        ctx.lineTo(cx + 10, baseY - 12);
+        ctx.quadraticCurveTo(cx + 24, (stemTopY + baseY) * 0.5, cx + 12, stemTopY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Nœud central du pied
+        ctx.fillStyle = brassGrad(cx - 24, stemTopY + 22, cx + 24, stemTopY + 42);
+        ctx.beginPath();
+        ctx.ellipse(cx, stemTopY + 32, 20, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Base circulaire
+        ctx.beginPath();
+        ctx.ellipse(cx, baseY - 4, rimHalfW * 0.52, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Intérieur du calice + liquide
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW, rimY);
+        ctx.bezierCurveTo(cx - rimHalfW * 1.05, bowlBottomY * 0.78, cx - rimHalfW * 0.32, bowlBottomY, cx, bowlBottomY);
+        ctx.bezierCurveTo(cx + rimHalfW * 0.32, bowlBottomY, cx + rimHalfW * 1.05, bowlBottomY * 0.78, cx + rimHalfW, rimY);
+        ctx.closePath();
+        ctx.clip();
+
+        ctx.fillStyle = '#0c0506';
+        ctx.fillRect(cx - rimHalfW - 10, rimY - 10, (rimHalfW + 10) * 2, bowlBottomY - rimY + 20);
+
+        const fillRatio = level / 100;
+        const liquidTop = bowlBottomY - (bowlBottomY - rimY - 6) * fillRatio;
+        const waveAmp = pouring ? 5 : 2.2;
+        const phase = now * 0.0055;
+
+        const liqGrad = ctx.createLinearGradient(0, liquidTop, 0, bowlBottomY);
+        liqGrad.addColorStop(0, '#e02843');
+        liqGrad.addColorStop(0.55, '#8f1626');
+        liqGrad.addColorStop(1, '#36050d');
+        ctx.fillStyle = liqGrad;
+
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW - 10, bowlBottomY + 10);
+        for (let x = cx - rimHalfW - 10; x <= cx + rimHalfW + 10; x += 8) {
+          const wy = liquidTop + Math.sin(x * 0.06 + phase) * waveAmp;
+          ctx.lineTo(x, wy);
+        }
+        ctx.lineTo(cx + rimHalfW + 10, bowlBottomY + 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // Reflet spéculaire sur le verre
+        ctx.strokeStyle = 'rgba(242, 228, 206, 0.22)';
+        ctx.lineWidth = 5;
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW * 0.65, rimY + 14);
+        ctx.quadraticCurveTo(cx - rimHalfW * 0.56, bowlBottomY * 0.72, cx - rimHalfW * 0.14, bowlBottomY - 10);
+        ctx.stroke();
+        ctx.restore();
+
+        // Contour extérieur doré du calice
+        ctx.strokeStyle = brassGrad(cx - rimHalfW, rimY, cx + rimHalfW, bowlBottomY);
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.moveTo(cx - rimHalfW, rimY);
+        ctx.bezierCurveTo(cx - rimHalfW * 1.05, bowlBottomY * 0.78, cx - rimHalfW * 0.32, bowlBottomY, cx, bowlBottomY);
+        ctx.bezierCurveTo(cx + rimHalfW * 0.32, bowlBottomY, cx + rimHalfW * 1.05, bowlBottomY * 0.78, cx + rimHalfW, rimY);
+        ctx.stroke();
+
+        // Bord supérieur elliptique
+        ctx.strokeStyle = 'rgba(242, 228, 206, 0.78)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(cx, rimY, rimHalfW, 13, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      function syncHud() {
+        const pct = Math.round(level);
+        const canPour = !sealed && !awaitingNextPassage && passage < TOTAL_PASSAGES;
+        document.getElementById('roundPill').textContent = `Passage ${Math.min(passage + 1, TOTAL_PASSAGES)} / ${TOTAL_PASSAGES}`;
+        document.getElementById('actorPill').textContent = passage === 0
+          ? nameOf('p2')
+          : (passage === 1 ? `${nameOf('p2')} → ${nameOf('p1')}` : 'Scellable');
+        document.getElementById('pctPill').textContent = `${pct} %`;
+        document.getElementById('gaugeText').textContent = `${pct} %`;
+        document.getElementById('gaugeFill').style.height = `${pct}%`;
+
+        document.getElementById('pourBtn').disabled = !canPour;
+        document.getElementById('validateBtn').disabled = !canPour || !hasPoured;
+        document.getElementById('restartBtn').disabled = sealed || !awaitingNextPassage;
+        document.getElementById('sealBtn').disabled = sealed || passage < TOTAL_PASSAGES;
+      }
+
+      function renderResults() {
+        const box = document.getElementById('resultLines');
+        if (!entries.length) {
+          box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente du premier jet.</div>';
+          return;
+        }
+        box.innerHTML = entries.map(e =>
+          `<div class="res-line"><span class="res-who">${e.label} · ${e.pct}%</span>${e.verdict}</div>`
+        ).join('');
+      }
+
+      function tick(now) {
+        if (!sealed && !awaitingNextPassage && passage < TOTAL_PASSAGES && pouring) {
+          level = Math.min(100, level + 1.25);
+          hasPoured = true;
+          syncHud();
+        }
+        drawChalice(now);
+        requestAnimationFrame(tick);
+      }
+
+      const pourBtn = document.getElementById('pourBtn');
+      pourBtn.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        if (sealed || awaitingNextPassage || passage >= TOTAL_PASSAGES) return;
+        level = 0;
+        pouring = true;
+        hasPoured = false;
+      });
+      window.addEventListener('pointerup', () => { pouring = false; syncHud(); });
+      window.addEventListener('pointercancel', () => { pouring = false; syncHud(); });
+
+      document.getElementById('validateBtn').addEventListener('click', () => {
+        if (sealed || awaitingNextPassage || passage >= TOTAL_PASSAGES || !hasPoured) return;
+        const pct = Math.round(level);
+        const isHer = passage === 0;
+        const verdict = isHer ? herTable[pct] : himTable[pct];
+        const label = isHer ? nameOf('p2') : `${nameOf('p2')} → ${nameOf('p1')}`;
+
+        entries.push({ isHer, label, pct, verdict });
+        renderResults();
+
+        passage++;
+        pouring = false;
+        hasPoured = false;
+        if (passage < TOTAL_PASSAGES) {
+          awaitingNextPassage = true;
+        }
         syncHud();
-      }
-      drawChalice();
+      });
+
+      document.getElementById('restartBtn').addEventListener('click', () => {
+        if (sealed || !awaitingNextPassage || passage >= TOTAL_PASSAGES) return;
+        awaitingNextPassage = false;
+        level = 0;
+        hasPoured = false;
+        pouring = false;
+        syncHud();
+      });
+
+      document.getElementById('sealBtn').addEventListener('click', () => {
+        if (sealed || passage < TOTAL_PASSAGES) return;
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
+        const summary = entries.map(e => `${e.label} (${e.pct}%) : ${e.verdict}`).join(' · ');
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Sceau de cire posé sur la corniche II.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'gluttony',
+            doorNum: 'II',
+            finality: { type: 'makeup', summary }
+          }, '*');
+        } catch (_) {}
+
+        syncHud();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          syncHud();
+        }
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+      syncHud();
       requestAnimationFrame(tick);
-    }
-
-    const pourBtn = document.getElementById('pourBtn');
-    pourBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      if (sealed || passage >= TOTAL_PASSAGES) return;
-      level = 0;
-      pouring = true;
-      hasPoured = false;
     });
-    window.addEventListener('pointerup', () => { pouring = false; syncHud(); });
-    window.addEventListener('pointercancel', () => { pouring = false; syncHud(); });
-
-    function renderResults() {
-      const box = document.getElementById('resultsBox');
-      if (!entries.length) {
-        box.innerHTML = '<div style="font-style:italic;color:var(--ash);">En attente des deux jets.</div>';
-        return;
-      }
-      box.innerHTML = entries.map(e =>
-        `<div class="res-line"><span class="res-who">${e.label} · ${e.pct}%</span>${e.verdict}</div>`
-      ).join('');
-    }
-
-    document.getElementById('stopBtn').addEventListener('click', () => {
-      if (sealed || passage >= TOTAL_PASSAGES || !hasPoured) return;
-      const pct = Math.round(level);
-      const isHer = passage === 0;
-      const verdict = isHer ? herTable[pct] : himTable[pct];
-      const label = isHer ? nameOf('p2') : `${nameOf('p2')} → ${nameOf('p1')}`;
-
-      entries.push({ isHer, label, pct, verdict });
-      renderResults();
-
-      passage++;
-      pouring = false;
-      hasPoured = false;
-      level = 0;
-      syncHud();
-    });
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      herTable = buildTable(HER_VERDICTS);
-      himTable = buildTable(HIM_VERDICTS);
-      passage = 0;
-      level = 0;
-      pouring = false;
-      hasPoured = false;
-      sealed = false;
-      entries = [];
-      renderResults();
-      const banner = document.getElementById('sealBanner');
-      banner.textContent = '';
-      banner.classList.remove('visible');
-      document.getElementById('sealBtn').textContent = 'Poser le sceau de cire';
-      syncHud();
-    });
-
-    document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || passage < TOTAL_PASSAGES) return;
-      sealed = true;
-      const btn = document.getElementById('sealBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sceau posé';
-
-      const summary = entries.map(e => `${e.label} (${e.pct}%) : ${e.verdict}`).join(' · ');
-      const banner = document.getElementById('sealBanner');
-      banner.textContent = 'Sceau de cire posé sur la corniche II.';
-      banner.classList.add('visible');
-
-      try {
-        window.parent.postMessage({
-          type: 'SALON_DOOR_COMPLETE',
-          circleId: 'gluttony',
-          doorNum: 'II',
-          finality: { type: 'makeup', summary }
-        }, '*');
-      } catch (_) {}
-
-      syncHud();
-    });
-
-    window.addEventListener('message', (event) => {
-      const data = event?.data;
-      if (!data || data.type !== 'PURGATORY_CONFIG') return;
-      if (data.pact) {
-        pact = data.pact;
-        syncHud();
-      }
-    });
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    syncHud();
-    tick();
   </script>
 </body>
 </html>
