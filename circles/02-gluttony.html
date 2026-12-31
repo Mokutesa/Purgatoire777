@@ -64,7 +64,7 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 720px;
+      max-width: 740px;
       margin: 0 auto;
       padding: 20px 14px 48px;
     }
@@ -130,14 +130,12 @@
 
     .arena {
       display: grid;
-      grid-template-columns: 1fr 78px;
+      grid-template-columns: 1fr 82px;
       gap: 12px;
       align-items: stretch;
       margin-bottom: 14px;
     }
-    @media (max-width: 520px) {
-      .arena { grid-template-columns: 1fr 64px; }
-    }
+    @media (max-width: 520px) { .arena { grid-template-columns: 1fr 66px; } }
 
     .canvas-box {
       position: relative;
@@ -145,7 +143,7 @@
       overflow: hidden;
       border: 1px solid rgba(227, 168, 114, 0.52);
       background: radial-gradient(circle at 50% 45%, rgba(143, 22, 38, 0.3), #070404 82%);
-      min-height: 250px;
+      min-height: 240px;
     }
     canvas { display: block; width: 100%; height: 100%; }
 
@@ -166,22 +164,11 @@
       position: relative;
       flex: 1;
       width: 34px;
-      min-height: 210px;
+      min-height: 200px;
       border-radius: 999px;
       border: 1px solid rgba(227, 168, 114, 0.5);
       background: rgba(6, 3, 4, 0.94);
       overflow: hidden;
-    }
-    .gauge-target {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 58%;
-      height: 22%;
-      background: rgba(227, 168, 114, 0.22);
-      border-top: 1px dashed var(--brass-light);
-      border-bottom: 1px dashed var(--brass-light);
-      pointer-events: none;
     }
     .gauge-fill {
       position: absolute;
@@ -189,29 +176,30 @@
       right: 0;
       bottom: 0;
       height: 0%;
-      background: linear-gradient(180deg, #c91e37, #5b0c17);
+      background: linear-gradient(180deg, #d6243d, #560a15);
       transition: height 0.04s linear;
     }
 
-    .pigments {
+    .role-switch {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
     }
-    @media (max-width: 520px) { .pigments { grid-template-columns: 1fr; } }
-
-    .pigment-btn {
+    .role-btn {
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.36);
+      border: 1px solid rgba(227, 168, 114, 0.35);
       background: rgba(18, 8, 9, 0.92);
-      color: var(--bone);
-      font-family: var(--font-serif);
-      font-size: 15px;
+      color: var(--ash);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
       cursor: pointer;
     }
-    .pigment-btn.active {
+    .role-btn.active {
+      color: var(--bone);
       border-color: var(--bone);
       background: linear-gradient(135deg, var(--crimson), var(--oxblood));
     }
@@ -239,7 +227,7 @@
       user-select: none;
     }
     .btn-pour.secondary {
-      background: linear-gradient(135deg, rgba(79, 41, 24, 0.7), rgba(14, 7, 8, 0.95));
+      background: linear-gradient(135deg, rgba(79, 41, 24, 0.72), rgba(14, 7, 8, 0.95));
     }
     .btn-pour:disabled { opacity: 0.38; cursor: default; }
 
@@ -252,9 +240,16 @@
       background: rgba(6, 3, 4, 0.82);
       font-size: 15px;
       color: var(--ash);
-      min-height: 76px;
+      min-height: 92px;
       display: grid;
-      gap: 5px;
+      gap: 7px;
+    }
+    .entry-tag {
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--brass-light);
     }
 
     .btn-seal {
@@ -279,12 +274,17 @@
     <section class="sheet">
       <div class="kicker">Corniche II · Le Calice</div>
       <h1>Gourmandise</h1>
-      <p class="sub">Maintiens le versement dans la bande dorée sans déborder, puis pose l’encre sur l’autre.</p>
+      <p class="sub">Maintiens pour verser de 0 % à 100 % : le hasard brassé décide du fard pour elle ou des marques pour lui.</p>
 
       <div class="hud">
-        <span class="pill" id="roundPill">Gorgée 1 / 4</span>
-        <span class="pill" id="actorPill">Verse : Âme I</span>
-        <span class="pill" id="statusPill">En attente</span>
+        <span class="pill" id="roundPill">Passage 1 / 4</span>
+        <span class="pill" id="pctPill">0 %</span>
+        <span class="pill" id="modePill">Mode : auto</span>
+      </div>
+
+      <div class="role-switch">
+        <button id="modeAutoBtn" class="role-btn active" type="button">Alternance auto</button>
+        <button id="modeWomanMarksManBtn" class="role-btn" type="button">Elle marque Lui (priorité)</button>
       </div>
 
       <div class="arena">
@@ -292,24 +292,21 @@
           <canvas id="chaliceCanvas"></canvas>
         </div>
         <div class="gauge-col">
-          <div class="gauge-label">Niveau</div>
+          <div class="gauge-label">Coupe</div>
           <div class="gauge-track">
-            <div class="gauge-target" title="Zone dorée"></div>
             <div class="gauge-fill" id="gaugeFill"></div>
           </div>
-          <div class="gauge-label" id="levelText">0 %</div>
+          <div class="gauge-label" id="gaugeText">0 %</div>
         </div>
       </div>
 
-      <div class="pigments" id="pigmentsGrid"></div>
-
       <div class="pour-row">
-        <button id="pourBtn" class="btn-pour" type="button">Maintenir pour verser</button>
-        <button id="lockBtn" class="btn-pour secondary" type="button" disabled>Verrouiller la gorgée</button>
+        <button id="pourBtn" class="btn-pour" type="button">Maintenir pour verser (0–100 %)</button>
+        <button id="stopBtn" class="btn-pour secondary" type="button" disabled>Relâcher &amp; trancher</button>
       </div>
 
       <div class="log-box" id="logBox">
-        <div style="font-style:italic;">Arrête le niveau entre 58 % et 80 % pour sceller la touche de fard.</div>
+        <div style="font-style:italic;">Aucun lien entre le pourcentage et l’intensité : un 12 % peut être plus cru qu’un 92 %.</div>
       </div>
 
       <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
@@ -317,26 +314,65 @@
   </main>
 
   <script>
-    const TARGET_ROUNDS = 4;
-    const TARGET_MIN = 58;
-    const TARGET_MAX = 80;
+    const TARGET_PASSAGES = 4;
 
-    const PIGMENTS = [
-      { id: 'kohl',   label: 'Khôl profond',  zone: 'le coin de l’œil' },
-      { id: 'lacquer',label: 'Laque carmin',  zone: 'l’arc des lèvres' },
-      { id: 'amber',  label: 'Poudre d’ambre',zone: 'la pommette' },
-      { id: 'gold',   label: 'Filet d’or',    zone: 'la clavicule' }
+    // Catalogue féminin : du léger au très sexy / vulgaire
+    const MAKEUP_POOL = [
+      { tier: 'Léger',     text: 'Voile d’encre transparent et lèvres à peine teintées.' },
+      { tier: 'Sexy',      text: 'Regard étiré au khôl brun et bouche carmin satiné.' },
+      { tier: 'Vulgaire',  text: 'Laque rouge débordante façon fille de trottoir et fard baveux.' },
+      { tier: 'Discret',   text: 'Poudre d’ambre sur la pommette, rien sur les paupières.' },
+      { tier: 'Très sexy', text: 'Fumé charbonneux profond, gloss noir miroir et grain de beauté.' },
+      { tier: 'Cru',       text: 'Fard carmin étalé trop haut, cernes tirés et lèvres vernies.' },
+      { tier: 'Satiné',    text: 'Trait d’eyeliner acéré et cœur des lèvres mordu au raisin.' },
+      { tier: 'Outrancier',text: 'Maquillage de bordel : fard métallisé, bouche outrée, coulure d’encre.' }
     ];
 
-    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
-    let selectedPigment = PIGMENTS[0];
-    let round = 0;
+    // Catalogue masculin : marquage physique posé par elle (griffures, morsures, etc.)
+    const MARKING_POOL = [
+      { tier: 'Griffure',  text: 'Trois griffures nettes d’ongles sur l’avant-bras ou l’épaule.' },
+      { tier: 'Morsure',   text: 'Morsure marquée sur la clavicule, laissant l’empreinte des dents.' },
+      { tier: 'Suçon',     text: 'Suçon sombre posé haut sur le côté du cou, visible sous le col.' },
+      { tier: 'Pincement', text: 'Pincements serrés le long des côtes, en chapelet rouge.' },
+      { tier: 'Griffures', text: 'Longues griffures croisées dans le bas du dos.' },
+      { tier: 'Morsure',   text: 'Morsure appuyée sur le lobe ou la nuque, à fleur de peau.' },
+      { tier: 'Meurtrissure',text: 'Empreinte de doigts marquée sur le poignet ou la hanche.' },
+      { tier: 'Marquage',  text: 'Double morsure et griffure sur le torse, sans retenue.' }
+    ];
+
+    function shuffleWithSalt(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Table de 101 entrées (0..100) brassée de façon non-linéaire
+    function buildNonLinearTable(pool) {
+      const table = [];
+      let bag = [];
+      for (let pct = 0; pct <= 100; pct++) {
+        if (bag.length === 0) bag = shuffleWithSalt(pool);
+        // Décalage non-monotone basé sur un saut premier
+        const idx = (pct * 7 + bag.length * 3) % bag.length;
+        table.push(bag.splice(idx, 1)[0]);
+      }
+      return shuffleWithSalt(table);
+    }
+
+    let makeupTable = buildNonLinearTable(MAKEUP_POOL);
+    let markingTable = buildNonLinearTable(MARKING_POOL);
+
+    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
+    let passage = 0;
     let level = 0;
     let pouring = false;
-    let spilling = false;
+    let hasPoured = false;
+    let forceWomanMarksMan = false;
     let sealed = false;
-    let history = [];
-    let rafId = null;
+    let entries = [];
 
     const canvas = document.getElementById('chaliceCanvas');
     const ctx = canvas.getContext('2d');
@@ -345,190 +381,148 @@
       return pact?.[key]?.name || (key === 'p1' ? 'Âme I' : 'Âme II');
     }
 
-    function currentGiver() {
-      return round % 2 === 0 ? 'p1' : 'p2';
-    }
-
-    function currentReceiver() {
-      return round % 2 === 0 ? 'p2' : 'p1';
-    }
-
-    function renderPigments() {
-      const grid = document.getElementById('pigmentsGrid');
-      grid.innerHTML = '';
-      PIGMENTS.forEach((p) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `pigment-btn ${selectedPigment.id === p.id ? 'active' : ''}`;
-        btn.textContent = `${p.label} · ${p.zone}`;
-        btn.disabled = sealed || round >= TARGET_ROUNDS;
-        btn.addEventListener('click', () => {
-          selectedPigment = p;
-          renderPigments();
-        });
-        grid.appendChild(btn);
-      });
-    }
-
-    function syncHud(note) {
-      document.getElementById('roundPill').textContent = `Gorgée ${Math.min(round + 1, TARGET_ROUNDS)} / ${TARGET_ROUNDS}`;
-      document.getElementById('actorPill').textContent = `Verse : ${nameOf(currentGiver())}`;
-      if (note) document.getElementById('statusPill').textContent = note;
-
-      const pct = Math.round(level);
-      document.getElementById('levelText').textContent = `${pct} %`;
-      const fill = document.getElementById('gaugeFill');
-      fill.style.height = `${Math.min(100, pct)}%`;
-      fill.style.background = pct > TARGET_MAX
-        ? 'linear-gradient(180deg, #ff3b30, #7a1c24)'
-        : 'linear-gradient(180deg, #c91e37, #5b0c17)';
-
-      const inZone = pct >= TARGET_MIN && pct <= TARGET_MAX;
-      document.getElementById('lockBtn').disabled = sealed || round >= TARGET_ROUNDS || !inZone;
-      document.getElementById('pourBtn').disabled = sealed || round >= TARGET_ROUNDS || spilling;
+    function nextSubjectIsMale() {
+      if (forceWomanMarksMan) return passage % 2 === 0 || passage === 1 ? true : false;
+      return passage % 2 === 1;
     }
 
     function resizeCanvas() {
       const rect = canvas.getBoundingClientRect();
       canvas.width = Math.max(240, Math.round(rect.width));
-      canvas.height = Math.max(220, Math.round(rect.height));
+      canvas.height = Math.max(210, Math.round(rect.height));
     }
 
     function drawChalice() {
       const w = canvas.width;
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
-
       const cx = w * 0.5;
-      const cupTop = h * 0.2;
-      const cupBottom = h * 0.64;
-      const cupHalfW = Math.min(w * 0.34, 128);
+      const top = h * 0.18;
+      const bottom = h * 0.65;
+      const hw = Math.min(w * 0.34, 126);
 
-      // Pied du calice
       ctx.strokeStyle = 'rgba(227, 168, 114, 0.72)';
       ctx.lineWidth = 2.5;
       ctx.beginPath();
-      ctx.moveTo(cx, cupBottom);
-      ctx.lineTo(cx, h * 0.86);
-      ctx.moveTo(cx - cupHalfW * 0.55, h * 0.86);
-      ctx.lineTo(cx + cupHalfW * 0.55, h * 0.86);
+      ctx.moveTo(cx, bottom);
+      ctx.lineTo(cx, h * 0.87);
+      ctx.moveTo(cx - hw * 0.55, h * 0.87);
+      ctx.lineTo(cx + hw * 0.55, h * 0.87);
       ctx.stroke();
 
-      // Coupe
       ctx.save();
       ctx.beginPath();
-      ctx.moveTo(cx - cupHalfW, cupTop);
-      ctx.quadraticCurveTo(cx - cupHalfW * 0.85, cupBottom, cx, cupBottom);
-      ctx.quadraticCurveTo(cx + cupHalfW * 0.85, cupBottom, cx + cupHalfW, cupTop);
+      ctx.moveTo(cx - hw, top);
+      ctx.quadraticCurveTo(cx - hw * 0.85, bottom, cx, bottom);
+      ctx.quadraticCurveTo(cx + hw * 0.85, bottom, cx + hw, top);
       ctx.closePath();
       ctx.clip();
 
-      const fillRatio = Math.min(1.15, level / 100);
-      const fillH = (cupBottom - cupTop) * fillRatio;
-      const liquidY = cupBottom - fillH;
-
-      const grad = ctx.createLinearGradient(0, liquidY, 0, cupBottom);
-      grad.addColorStop(0, spilling ? '#ff3b30' : '#b81d34');
-      grad.addColorStop(1, '#3b070f');
+      const fillH = (bottom - top) * (level / 100);
+      const y = bottom - fillH;
+      const grad = ctx.createLinearGradient(0, y, 0, bottom);
+      grad.addColorStop(0, '#d6243d');
+      grad.addColorStop(1, '#3d0710');
       ctx.fillStyle = grad;
-      ctx.fillRect(cx - cupHalfW - 10, liquidY, (cupHalfW + 10) * 2, cupBottom - liquidY + 20);
-
-      // Ligne cible dorée
-      const targetY = cupBottom - (cupBottom - cupTop) * ((TARGET_MIN + TARGET_MAX) / 200);
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.65)';
-      ctx.setLineDash([5, 5]);
-      ctx.beginPath();
-      ctx.moveTo(cx - cupHalfW, targetY);
-      ctx.lineTo(cx + cupHalfW, targetY);
-      ctx.stroke();
-      ctx.setLineDash([]);
-
+      ctx.fillRect(cx - hw - 12, y, (hw + 12) * 2, bottom - y + 20);
       ctx.restore();
 
-      // Contour de la coupe
-      ctx.strokeStyle = 'rgba(227, 168, 114, 0.85)';
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.86)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(cx - cupHalfW, cupTop);
-      ctx.quadraticCurveTo(cx - cupHalfW * 0.85, cupBottom, cx, cupBottom);
-      ctx.quadraticCurveTo(cx + cupHalfW * 0.85, cupBottom, cx + cupHalfW, cupTop);
+      ctx.moveTo(cx - hw, top);
+      ctx.quadraticCurveTo(cx - hw * 0.85, bottom, cx, bottom);
+      ctx.quadraticCurveTo(cx + hw * 0.85, bottom, cx + hw, top);
       ctx.stroke();
     }
 
-    function appendLog(text, italic = false) {
-      const box = document.getElementById('logBox');
-      if (history.length === 1 && box.querySelector('div[style]')) box.innerHTML = '';
-      const line = document.createElement('div');
-      if (italic) line.style.fontStyle = 'italic';
-      line.textContent = text;
-      box.appendChild(line);
+    function syncHud() {
+      const pct = Math.round(level);
+      document.getElementById('roundPill').textContent = `Passage ${Math.min(passage + 1, TARGET_PASSAGES)} / ${TARGET_PASSAGES}`;
+      document.getElementById('pctPill').textContent = `${pct} %`;
+      document.getElementById('gaugeText').textContent = `${pct} %`;
+      document.getElementById('gaugeFill').style.height = `${pct}%`;
+      document.getElementById('stopBtn').disabled = sealed || passage >= TARGET_PASSAGES || !hasPoured;
+      document.getElementById('pourBtn').disabled = sealed || passage >= TARGET_PASSAGES;
     }
 
     function tick() {
-      if (!sealed && round < TARGET_ROUNDS) {
-        if (pouring && !spilling) {
-          level = Math.min(108, level + 0.72);
-          if (level > 100) {
-            pouring = false;
-            spilling = true;
-            appendLog('La coupe déborde ! Le vin rouge retombe, recommence le versement.', true);
-            setTimeout(() => {
-              level = 18;
-              spilling = false;
-              syncHud('Reprise');
-            }, 650);
-          }
-        } else if (!spilling) {
-          level = Math.max(0, level - 0.24);
-        }
-        syncHud(pouring ? 'Versement' : (spilling ? 'Débordement' : 'Retenue'));
+      if (!sealed && passage < TARGET_PASSAGES && pouring) {
+        level = Math.min(100, level + 1.15);
+        hasPoured = true;
+        syncHud();
       }
       drawChalice();
-      rafId = requestAnimationFrame(tick);
+      requestAnimationFrame(tick);
     }
 
     const pourBtn = document.getElementById('pourBtn');
     pourBtn.addEventListener('pointerdown', (e) => {
       e.preventDefault();
-      if (sealed || round >= TARGET_ROUNDS || spilling) return;
-      pouring = true;
-    });
-    window.addEventListener('pointerup', () => { pouring = false; });
-    window.addEventListener('pointercancel', () => { pouring = false; });
-
-    document.getElementById('lockBtn').addEventListener('click', () => {
-      if (sealed || round >= TARGET_ROUNDS) return;
-      const pct = Math.round(level);
-      if (pct < TARGET_MIN || pct > TARGET_MAX) return;
-
-      const giver = nameOf(currentGiver());
-      const receiver = nameOf(currentReceiver());
-      const entry = { giver, receiver, pigment: selectedPigment.label, zone: selectedPigment.zone, pct };
-      history.push(entry);
-      appendLog(`${round + 1}. ${giver} verrouille à ${pct} % et pose ${selectedPigment.label.toLowerCase()} sur ${selectedPigment.zone} de ${receiver}.`);
-
-      round++;
+      if (sealed || passage >= TARGET_PASSAGES) return;
       level = 0;
-      pouring = false;
-
-      if (round >= TARGET_ROUNDS) {
-        syncHud('Complet');
-        document.getElementById('sealBtn').disabled = false;
-        renderPigments();
-      } else {
-        syncHud('En attente');
+      pouring = true;
+      hasPoured = false;
+    });
+    window.addEventListener('pointerup', () => {
+      if (pouring) {
+        pouring = false;
+        syncHud();
       }
     });
 
+    document.getElementById('stopBtn').addEventListener('click', () => {
+      if (sealed || passage >= TARGET_PASSAGES || !hasPoured) return;
+      const pct = Math.round(level);
+      const isMaleMarked = nextSubjectIsMale();
+      const result = isMaleMarked ? markingTable[pct] : makeupTable[pct];
+
+      const targetName = isMaleMarked ? nameOf('p1') : nameOf('p2');
+      const actorName = isMaleMarked ? nameOf('p2') : nameOf('p1');
+      const kindLabel = isMaleMarked ? `Marquage par ${actorName}` : `Maquillage · ${targetName}`;
+
+      entries.push({ isMaleMarked, targetName, actorName, pct, result });
+
+      const box = document.getElementById('logBox');
+      if (entries.length === 1) box.innerHTML = '';
+      const div = document.createElement('div');
+      div.innerHTML = `<span class="entry-tag">${passage + 1}. ${kindLabel} (${pct} % · ${result.tier})</span> — ${result.text}`;
+      box.appendChild(div);
+
+      passage++;
+      pouring = false;
+      hasPoured = false;
+      level = 0;
+      syncHud();
+
+      if (passage >= TARGET_PASSAGES) {
+        document.getElementById('sealBtn').disabled = false;
+      }
+    });
+
+    document.getElementById('modeAutoBtn').addEventListener('click', () => {
+      forceWomanMarksMan = false;
+      document.getElementById('modeAutoBtn').classList.add('active');
+      document.getElementById('modeWomanMarksManBtn').classList.remove('active');
+      document.getElementById('modePill').textContent = 'Mode : auto';
+    });
+
+    document.getElementById('modeWomanMarksManBtn').addEventListener('click', () => {
+      forceWomanMarksMan = true;
+      document.getElementById('modeWomanMarksManBtn').classList.add('active');
+      document.getElementById('modeAutoBtn').classList.remove('active');
+      document.getElementById('modePill').textContent = 'Mode : marquage prioritaire';
+    });
+
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || round < TARGET_ROUNDS) return;
+      if (sealed || passage < TARGET_PASSAGES) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
       btn.textContent = 'Sceau posé';
 
-      const summary = history
-        .map(h => `${h.pigment.toLowerCase()} (${h.zone}, ${h.pct}%)`)
+      const summary = entries
+        .map(e => `${e.targetName} (${e.pct}%): ${e.result.tier} — ${e.result.text}`)
         .join(' · ');
 
       try {
@@ -546,15 +540,13 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        renderPigments();
         syncHud();
       }
     });
 
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
-    renderPigments();
-    syncHud('En attente');
+    syncHud();
     tick();
   </script>
 </body>
