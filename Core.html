@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Le Purgatoire — Édition Cuivre &amp; Parchemin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1a110c;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 10%, rgba(156, 86, 51, 0.18) 0%, transparent 65%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: max(12px, env(safe-area-inset-top)) 16px 12px;
+      background: rgba(13, 8, 6, 0.92);
+      border-bottom: 1px solid rgba(217, 155, 102, 0.28);
+      backdrop-filter: blur(6px);
+    }
+    .topbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn-engraved {
+      padding: 8px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.55);
+      background: linear-gradient(135deg, rgba(156, 86, 51, 0.22), rgba(75, 38, 23, 0.45));
+      color: var(--ink-ivory);
+      font-family: var(--font-display); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-engraved:hover { border-color: var(--ink-ivory); }
+    .btn-epilogue { display: none; border-color: rgba(217, 155, 102, 0.85); background: rgba(122, 28, 36, 0.55); }
+    .btn-epilogue.visible { display: inline-flex; }
+
+    .view { width: 100%; max-width: 980px; margin: 0 auto; padding: 28px 16px 56px; }
+    .kicker { text-align: center; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1, h2 { margin: 6px 0 10px; text-align: center; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; }
+    .subtitle { text-align: center; font-style: italic; color: var(--ink-sepia); margin: 0 auto 24px; max-width: 56ch; }
+
+    .panel {
+      max-width: 640px; margin: 0 auto; padding: 24px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.42);
+      background: rgba(20, 13, 10, 0.94);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper-bright); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid rgba(217, 155, 102, 0.38); background: rgba(11, 7, 5, 0.95);
+      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 16px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .circles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .circle-card {
+      position: relative; padding: 18px 16px; border-radius: 14px;
+      border: 1px solid rgba(217, 155, 102, 0.35);
+      background: linear-gradient(165deg, rgba(44, 24, 16, 0.85), rgba(14, 9, 7, 0.96));
+      display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+    }
+    .circle-card.done { border-color: var(--ink-ivory); box-shadow: inset 0 0 20px rgba(217, 155, 102, 0.12); }
+    .circle-card.locked { opacity: 0.45; cursor: not-allowed; }
+    .circle-top { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 12px; letter-spacing: 0.22em; color: var(--copper-bright); }
+    .circle-name { font-family: var(--font-display); font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .circle-finality { font-style: italic; color: var(--ink-sepia); font-size: 15px; }
+    .circle-affinity { font-size: 13px; color: var(--copper-bright); }
+
+    #frameView { position: fixed; inset: 54px 0 0; z-index: 50; background: var(--bg-void); }
+    #circleFrame { width: 100%; height: 100%; border: 0; }
+
+    .epilogue {
+      position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
+      padding: 20px; background: rgba(9, 5, 4, 0.92); backdrop-filter: blur(6px);
+    }
+    .epilogue-card {
+      width: 100%; max-width: 600px; max-height: 88dvh; overflow-y: auto;
+      padding: 28px 22px; border-radius: 18px;
+      border: 1.5px solid rgba(217, 155, 102, 0.72);
+      background: linear-gradient(175deg, rgba(35, 19, 13, 0.98), rgba(11, 7, 5, 0.99));
+    }
+    .chronicle { display: grid; gap: 8px; margin: 16px 0 20px; padding: 14px; border-radius: 12px; border: 1px solid rgba(217, 155, 102, 0.28); background: rgba(8, 5, 4, 0.7); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-group">
+      <button id="btnBack" class="btn-engraved hidden" type="button">← Corniche</button>
+      <span id="progressLabel" style="font-family:var(--font-display);font-size:12px;letter-spacing:0.2em;color:var(--copper-bright);">0 / 7</span>
+    </div>
+    <div class="topbar-group">
+      <button id="btnEpilogue" class="btn-engraved btn-epilogue" type="button">Épilogue</button>
+      <button id="btnGm" class="btn-engraved" type="button">GM</button>
+    </div>
+  </header>
+
+  <section id="viewPact" class="view">
+    <div class="kicker">Ante-Purgatoire</div>
+    <h1>Le Pacte des Âmes</h1>
+    <p class="subtitle">Chaque archétype fixe une posture de cession ou de maîtrise et déplace l’équilibre des sept cercles — sans score.</p>
+    <form id="pactForm" class="panel">
+      <div class="grid-2">
+        <div class="field">
+          <label for="p1Name">Âme I — Prénom</label>
+          <input id="p1Name" type="text" value="Simon" required />
+        </div>
+        <div class="field">
+          <label for="p1Posture">Posture I</label>
+          <select id="p1Posture">
+            <option value="mastery">Maîtrise haute</option>
+            <option value="balanced" selected>Équilibre</option>
+            <option value="submission">Cession assumée</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p1Favored">Affinité I</label>
+          <select id="p1Favored"></select>
+        </div>
+        <div class="field">
+          <label for="p1Strained">Épreuve I</label>
+          <select id="p1Strained"></select>
+        </div>
+      </div>
+      <hr style="border:0;border-top:1px solid rgba(217,155,102,0.22);margin:14px 0 18px;" />
+      <div class="grid-2">
+        <div class="field">
+          <label for="p2Name">Âme II — Prénom</label>
+          <input id="p2Name" type="text" value="Stéphanie" required />
+        </div>
+        <div class="field">
+          <label for="p2Posture">Posture II</label>
+          <select id="p2Posture">
+            <option value="mastery">Maîtrise haute</option>
+            <option value="balanced">Équilibre</option>
+            <option value="submission" selected>Cession assumée</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p2Favored">Affinité II</label>
+          <select id="p2Favored"></select>
+        </div>
+        <div class="field">
+          <label for="p2Strained">Épreuve II</label>
+          <select id="p2Strained"></select>
+        </div>
+      </div>
+      <button class="btn-engraved" type="submit" style="width:100%;padding:14px;">Sceller l’ascension</button>
+    </form>
+  </section>
+
+  <section id="viewAscent" class="view hidden">
+    <div class="kicker">Chronologie de Dante</div>
+    <h2 id="ascentTitle">Les Sept Cercles</h2>
+    <p id="ascentSub" class="subtitle"></p>
+    <div id="circlesGrid" class="circles-grid"></div>
+  </section>
+
+  <section id="viewGm" class="view hidden">
+    <div class="panel">
+      <h2 style="margin-top:0;">Maître du Jeu</h2>
+      <div class="field">
+        <label><input id="gmUnlockAll" type="checkbox" /> Ouvrir tous les cercles sans ordre</label>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="gmEditPact" class="btn-engraved" type="button">Modifier le Pacte</button>
+        <button id="gmResetRun" class="btn-engraved" type="button">Réinitialiser l’ascension</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="frameView" class="hidden">
+    <iframe id="circleFrame" title="Cercle du Purgatoire"></iframe>
+  </div>
+
+  <div id="epilogueOverlay" class="epilogue hidden" role="dialog" aria-modal="true">
+    <div class="epilogue-card">
+      <div class="kicker">Sommet du Purgatoire</div>
+      <h2>Épilogue</h2>
+      <p id="epilogueSummary" class="subtitle" style="margin-bottom:12px;"></p>
+      <div id="epilogueChronicle" class="chronicle"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button id="epilogueClose" class="btn-engraved" type="button">Revoir les cercles</button>
+        <button id="epilogueExport" class="btn-engraved" type="button">Exporter JSON</button>
+        <button id="epilogueReset" class="btn-engraved" type="button">Nouvelle ascension</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'purgatoire_state_v1';
+
+    const CIRCLES = [
+      { id: 'lust',       num: 'I',   sin: 'Luxure',     baseGame: 'The Lovers',                finalityType: 'wardrobe',   finalityLabel: 'Ce qui tombe au premier souffle',   file: 'circles/01-lust.html' },
+      { id: 'gluttony',   num: 'II',  sin: 'Gourmandise',  baseGame: 'Le Calice',                 finalityType: 'makeup',     finalityLabel: 'L’encre posée à fleur de peau',     file: 'circles/02-gluttony.html' },
+      { id: 'greed',      num: 'III', sin: 'Avarice',      baseGame: 'Don’t Deal with the Devil', finalityType: 'clause',     finalityLabel: 'Ce qu’on retient dans l’ombre',     file: 'circles/03-greed.html' },
+      { id: 'sloth',      num: 'IV',  sin: 'Paresse',      baseGame: 'La Lune',                   finalityType: 'surrender',  finalityLabel: 'L’abandon sans réplique',           file: 'circles/04-sloth.html' },
+      { id: 'wrath',      num: 'V',   sin: 'Colère',       baseGame: 'The Magician',              finalityType: 'proxy',      finalityLabel: 'La main prêtée à la faute',         file: 'circles/05-wrath.html' },
+      { id: 'envy',       num: 'VI',  sin: 'Envie',        baseGame: 'Le Tarot de l’Ombre',       finalityType: 'gaze',       finalityLabel: 'La glace qui ne détourne pas',      file: 'circles/06-envy.html' },
+      { id: 'pride',      num: 'VII', sin: 'Orgueil',      baseGame: 'La Force',                  finalityType: 'compulsion', finalityLabel: 'Le joug au sommet de la pente',     file: 'circles/07-pride.html' }
+    ];
+
+    let state = {
+      pact: null,
+      gmUnlockAll: false,
+      completed: {},
+      activeCircleId: null
+    };
+
+    function populateAffinitySelects() {
+      ['p1Favored', 'p1Strained', 'p2Favored', 'p2Strained'].forEach((id, i) => {
+        const sel = document.getElementById(id);
+        sel.innerHTML = CIRCLES.map((c, idx) => {
+          const defaultIdx = i % 2 === 0 ? 0 : 6;
+          return `<option value="${c.id}" ${idx === defaultIdx ? 'selected' : ''}>${c.num} · ${c.sin}</option>`;
+        }).join('');
+      });
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+    }
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (raw && typeof raw === 'object') state = { ...state, ...raw };
+      } catch (_) {}
+    }
+
+    function circleTiltForPact(circle, pact) {
+      if (!pact) return 'Équilibre';
+      const p1Fav = pact.p1.favored === circle.id;
+      const p2Fav = pact.p2.favored === circle.id;
+      const p1Str = pact.p1.strained === circle.id;
+      const p2Str = pact.p2.strained === circle.id;
+      const tags = [];
+      if (p1Fav) tags.push(`La pente penche vers ${pact.p1.name}`);
+      if (p2Fav) tags.push(`La pente penche vers ${pact.p2.name}`);
+      if (p1Str) tags.push(`Plus lourde pour ${pact.p1.name}`);
+      if (p2Str) tags.push(`Plus lourde pour ${pact.p2.name}`);
+      return tags.length ? tags.join(' · ') : 'Équilibre';
+    }
+
+    function allDone() {
+      return CIRCLES.every(c => Boolean(state.completed[c.id]));
+    }
+
+    function syncHeader() {
+      const doneCount = CIRCLES.filter(c => state.completed[c.id]).length;
+      document.getElementById('progressLabel').textContent = `${doneCount} / 7`;
+      document.getElementById('btnEpilogue').classList.toggle('visible', allDone());
+    }
+
+    function showView(name) {
+      document.getElementById('viewPact').classList.toggle('hidden', name !== 'pact');
+      document.getElementById('viewAscent').classList.toggle('hidden', name !== 'ascent');
+      document.getElementById('viewGm').classList.toggle('hidden', name !== 'gm');
+      document.getElementById('frameView').classList.toggle('hidden', name !== 'frame');
+      document.getElementById('btnBack').classList.toggle('hidden', name !== 'frame' && name !== 'gm');
+      if (name !== 'frame') {
+        state.activeCircleId = null;
+        document.getElementById('circleFrame').src = 'about:blank';
+      }
+      if (name === 'ascent') renderAscent();
+      syncHeader();
+    }
+
+    function renderAscent() {
+      const pact = state.pact;
+      document.getElementById('ascentTitle').textContent = pact ? `${pact.p1.name} & ${pact.p2.name}` : 'Les Sept Cercles';
+      document.getElementById('ascentSub').textContent = pact
+        ? `${pact.p1.name} · ${pact.p2.name}`
+        : '';
+
+      const grid = document.getElementById('circlesGrid');
+      grid.innerHTML = '';
+
+      CIRCLES.forEach((circle, idx) => {
+        const isDone = Boolean(state.completed[circle.id]);
+        const prevDone = idx === 0 || Boolean(state.completed[CIRCLES[idx - 1].id]);
+        const unlocked = state.gmUnlockAll || isDone || prevDone;
+
+        const card = document.createElement('article');
+        card.className = `circle-card ${isDone ? 'done' : ''} ${!unlocked ? 'locked' : ''}`;
+        card.innerHTML = `
+          <div class="circle-top"><span>${circle.num} · ${circle.sin}</span><span>${isDone ? 'Scellé' : (unlocked ? 'Ouvert' : 'Clos')}</span></div>
+          <div class="circle-name">${circle.baseGame}</div>
+          <div class="circle-finality">${circle.finalityLabel}</div>
+          <div class="circle-affinity">${circleTiltForPact(circle, pact)}</div>
+        `;
+        if (unlocked) card.addEventListener('click', () => openCircle(circle));
+        grid.appendChild(card);
+      });
+    }
+
+    function openCircle(circle) {
+      state.activeCircleId = circle.id;
+      const frame = document.getElementById('circleFrame');
+      frame.onload = () => {
+        try {
+          frame.contentWindow?.postMessage({
+            type: 'PURGATORY_CONFIG',
+            circle,
+            pact: state.pact,
+            completed: state.completed
+          }, '*');
+        } catch (_) {}
+      };
+      frame.src = circle.file;
+      showView('frame');
+    }
+
+    function openEpilogue() {
+      const pact = state.pact || { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+      document.getElementById('epilogueSummary').textContent =
+        `${pact.p1.name} et ${pact.p2.name} ont traversé les sept cercles.`;
+      document.getElementById('epilogueChronicle').innerHTML = CIRCLES.map(c => {
+        const rec = state.completed[c.id];
+        return `<div><strong>${c.num} · ${c.sin}</strong> — ${rec ? rec.summary : c.finalityLabel}</div>`;
+      }).join('');
+      document.getElementById('epilogueOverlay').classList.remove('hidden');
+    }
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'SALON_DOOR_COMPLETE') return;
+      const circle = CIRCLES.find(c => c.id === data.circleId || c.num === data.doorNum);
+      if (!circle) return;
+      state.completed[circle.id] = {
+        type: data.finality?.type || circle.finalityType,
+        summary: data.finality?.summary || circle.finalityLabel,
+        at: Date.now()
+      };
+      saveState();
+      syncHeader();
+      if (allDone()) {
+        setTimeout(() => { showView('ascent'); openEpilogue(); }, 600);
+      }
+    });
+
+    document.getElementById('pactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.pact = {
+        p1: {
+          name: document.getElementById('p1Name').value.trim() || 'Âme I',
+          posture: document.getElementById('p1Posture').value,
+          favored: document.getElementById('p1Favored').value,
+          strained: document.getElementById('p1Strained').value
+        },
+        p2: {
+          name: document.getElementById('p2Name').value.trim() || 'Âme II',
+          posture: document.getElementById('p2Posture').value,
+          favored: document.getElementById('p2Favored').value,
+          strained: document.getElementById('p2Strained').value
+        }
+      };
+      saveState();
+      showView('ascent');
+    });
+
+    document.getElementById('btnBack').addEventListener('click', () => showView('ascent'));
+    document.getElementById('btnGm').addEventListener('click', () => {
+      document.getElementById('gmUnlockAll').checked = state.gmUnlockAll;
+      showView('gm');
+    });
+    document.getElementById('gmUnlockAll').addEventListener('change', (e) => {
+      state.gmUnlockAll = e.target.checked;
+      saveState();
+    });
+    document.getElementById('gmEditPact').addEventListener('click', () => showView('pact'));
+    document.getElementById('gmResetRun').addEventListener('click', () => {
+      state.completed = {};
+      saveState();
+      showView('ascent');
+    });
+
+    document.getElementById('btnEpilogue').addEventListener('click', openEpilogue);
+    document.getElementById('epilogueClose').addEventListener('click', () => document.getElementById('epilogueOverlay').classList.add('hidden'));
+    document.getElementById('epilogueReset').addEventListener('click', () => {
+      state.completed = {};
+      saveState();
+      document.getElementById('epilogueOverlay').classList.add('hidden');
+      showView('ascent');
+    });
+    document.getElementById('epilogueExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'purgatoire-chronique.json';
+      a.click();
+    });
+
+    populateAffinitySelects();
+    loadState();
+    if (state.pact) showView('ascent');
+    else showView('pact');
+  </script>
+</body>
+</html>
