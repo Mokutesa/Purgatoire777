@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>III · Avarice — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1b110c;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.22) 0%, transparent 66%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .sheet {
+      width: 100%; max-width: 660px; padding: 26px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(18, 11, 9, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
+    .tilt-note {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
+      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    }
+
+    .reels {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 540px) { .reels { grid-template-columns: 1fr; } }
+
+    .reel {
+      padding: 16px 12px; border-radius: 12px;
+      border: 1px solid rgba(217, 155, 102, 0.42);
+      background: linear-gradient(180deg, rgba(12, 7, 5, 0.96), rgba(44, 23, 16, 0.72));
+    }
+    .reel-label { font-family: var(--font-display); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--copper-bright); margin-bottom: 6px; }
+    .reel-value { font-size: 17px; color: var(--ink-ivory); min-height: 44px; display: flex; align-items: center; justify-content: center; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px;
+    }
+    .btn-brass {
+      padding: 11px 16px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.62);
+      background: rgba(75, 38, 23, 0.45);
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 11px;
+      letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-brass:disabled { opacity: 0.4; cursor: default; }
+
+    .ledger {
+      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
+      min-height: 104px; display: grid; gap: 7px; font-size: 15px;
+    }
+
+    .btn-seal {
+      width: 100%; padding: 14px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.75);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">Troisième Cercle · Don’t Deal with the Devil</div>
+    <h1>Avarice</h1>
+    <p class="sub">Ce qu’on retient dans l’ombre — la balance pèse les clauses avant le silence.</p>
+    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+
+    <section class="reels" aria-label="Rouleaux de la balance">
+      <div class="reel">
+        <div class="reel-label">I · Titre</div>
+        <div class="reel-value" id="reel1">Privilège de garde</div>
+      </div>
+      <div class="reel">
+        <div class="reel-label">II · Matière</div>
+        <div class="reel-value" id="reel2">La parole retenue</div>
+      </div>
+      <div class="reel">
+        <div class="reel-label">III · Contrepartie</div>
+        <div class="reel-value" id="reel3">Un tour hypothéqué</div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <button id="spinBtn" class="btn-brass" type="button">Actionner les rouleaux</button>
+      <button id="keepBtn" class="btn-brass" type="button" disabled>Garder la clause</button>
+      <button id="cedeBtn" class="btn-brass" type="button" disabled>Céder la clause</button>
+    </div>
+
+    <div class="ledger" id="ledger">
+      <div style="font-style:italic;color:var(--ink-sepia);">Trois clauses tranchées suffisent pour clore le registre.</div>
+    </div>
+
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le troisième cercle</button>
+  </main>
+
+  <script>
+    const TARGET_CLAUSES = 3;
+    const REEL_1 = ['Privilège de garde', 'Droit de silence', 'Part de la nuit', 'Gage en réserve'];
+    const REEL_2 = ['la parole retenue', 'le pas d’avance', 'la distance gardée', 'le nom tu'];
+    const REEL_3 = ['un tour hypothéqué', 'un aveu différé', 'une main concédée', 'un délai dû'];
+
+    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let currentClause = null;
+    let clauses = [];
+    let sealed = false;
+
+    function computeTiltText() {
+      const p1 = pact?.p1;
+      const p2 = pact?.p2;
+      if (!p1 || !p2) return 'Équilibre de la corniche';
+      if (p1.favored === 'greed' && p2.favored !== 'greed') return `La pente penche vers ${p1.name}`;
+      if (p2.favored === 'greed' && p1.favored !== 'greed') return `La pente penche vers ${p2.name}`;
+      if (p1.strained === 'greed' && p2.strained !== 'greed') return `Plus lourde pour ${p1.name}`;
+      if (p2.strained === 'greed' && p1.strained !== 'greed') return `Plus lourde pour ${p2.name}`;
+      return `${p1.name} & ${p2.name} · Équilibre`;
+    }
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function spinReels() {
+      if (sealed || clauses.length >= TARGET_CLAUSES) return;
+      const holder = clauses.length % 2 === 0 ? pact.p1.name : pact.p2.name;
+      currentClause = {
+        holder,
+        title: pickRandom(REEL_1),
+        matter: pickRandom(REEL_2),
+        counter: pickRandom(REEL_3)
+      };
+      document.getElementById('reel1').textContent = currentClause.title;
+      document.getElementById('reel2').textContent = currentClause.matter;
+      document.getElementById('reel3').textContent = currentClause.counter;
+      document.getElementById('keepBtn').disabled = false;
+      document.getElementById('cedeBtn').disabled = false;
+    }
+
+    function settleClause(verdict) {
+      if (sealed || !currentClause || clauses.length >= TARGET_CLAUSES) return;
+      clauses.push({ ...currentClause, verdict });
+      currentClause = null;
+
+      const ledger = document.getElementById('ledger');
+      if (clauses.length === 1) ledger.innerHTML = '';
+      const last = clauses[clauses.length - 1];
+      const line = document.createElement('div');
+      line.textContent = `${clauses.length}. ${last.holder} — ${last.title} (${last.matter}, ${last.counter}) → ${verdict}.`;
+      ledger.appendChild(line);
+
+      document.getElementById('keepBtn').disabled = true;
+      document.getElementById('cedeBtn').disabled = true;
+
+      if (clauses.length >= TARGET_CLAUSES) {
+        document.getElementById('spinBtn').disabled = true;
+        document.getElementById('sealBtn').disabled = false;
+      }
+    }
+
+    document.getElementById('spinBtn').addEventListener('click', spinReels);
+    document.getElementById('keepBtn').addEventListener('click', () => settleClause('retenu'));
+    document.getElementById('cedeBtn').addEventListener('click', () => settleClause('cédé'));
+
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      if (sealed || clauses.length < TARGET_CLAUSES) return;
+      sealed = true;
+      const btn = document.getElementById('sealBtn');
+      btn.disabled = true;
+      btn.textContent = 'Cercle scellé';
+
+      const summary = clauses
+        .map(c => `${c.holder} : ${c.title.toLowerCase()} (${c.verdict})`)
+        .join(' · ');
+
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          circleId: 'greed',
+          doorNum: 'III',
+          finality: {
+            type: 'clause',
+            summary
+          }
+        }, '*');
+      } catch (_) {}
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'PURGATORY_CONFIG') return;
+      if (data.pact) {
+        pact = data.pact;
+        document.getElementById('tiltNote').textContent = computeTiltText();
+      }
+    });
+  </script>
+</body>
+</html>
