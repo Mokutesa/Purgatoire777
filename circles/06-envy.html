@@ -350,4 +350,109 @@
         ctx.stroke();
 
         // Iris
-        const pulse = holding ? 1 + Math.sin(now * 0.
+        const pulse = holding ? 1 + Math.sin(now * 0.008) * 0.05 : 1;
+        const irisR = ry * 0.62 * pulse;
+        ctx.fillStyle = holding || gazeDone ? '#8f1626' : '#3a0a12';
+        ctx.beginPath();
+        ctx.arc(cx, cy, irisR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anneau de progression des 120 secondes autour de l'iris
+        ctx.strokeStyle = 'rgba(227, 168, 114, 0.28)';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx, cy, irisR + 5, 0, Math.PI * 2);
+        ctx.stroke();
+
+        if (progress > 0) {
+          ctx.strokeStyle = '#e3a872';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.arc(cx, cy, irisR + 5, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
+          ctx.stroke();
+        }
+
+        // Pupille
+        ctx.fillStyle = '#070404';
+        ctx.beginPath();
+        ctx.arc(cx, cy, ry * 0.26 * pulse, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function tick(now) {
+        const dt = Math.min(200, Math.max(0, now - lastFrame));
+        lastFrame = now;
+
+        if (holding && !gazeDone && !sealed) {
+          remainingMs = Math.max(0, remainingMs - dt);
+          timerEl.textContent = formatClock(remainingMs);
+          if (remainingMs <= 0) {
+            gazeDone = true;
+            holding = false;
+            stage.classList.remove('holding');
+            timerEl.textContent = '00:00';
+            syncSeal();
+          }
+        }
+
+        drawEye(now);
+        requestAnimationFrame(tick);
+      }
+
+      stage.addEventListener('pointerdown', (e) => {
+        if (sealed || gazeDone) return;
+        e.preventDefault();
+        holding = true;
+        lastFrame = performance.now();
+        stage.classList.add('holding');
+      });
+
+      const stopHold = () => {
+        if (!holding) return;
+        holding = false;
+        stage.classList.remove('holding');
+      };
+
+      window.addEventListener('pointerup', stopHold);
+      window.addEventListener('pointercancel', stopHold);
+
+      document.getElementById('sealBtn').addEventListener('click', () => {
+        if (sealed || picked === null || !gazeDone) return;
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Sceau de cire posé sur la corniche VI.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'envy',
+            doorNum: 'VI',
+            finality: { type: 'gaze', summary: proposals[picked] }
+          }, '*');
+        } catch (_) {}
+
+        renderProposals();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) pact = data.pact;
+        if (data.completed) completed = data.completed;
+        buildDynamicProposals();
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+      buildDynamicProposals();
+      timerEl.textContent = formatClock(remainingMs);
+      requestAnimationFrame(tick);
+    });
+  </script>
+</body>
+</html>
