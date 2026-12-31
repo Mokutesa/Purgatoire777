@@ -327,49 +327,61 @@
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       const MAX_SPINS = 3;
-      // Probabilités biaisées en faveur de Joueur 1 (dominant)
+      // Probabilités biaisées en faveur de Joueur 1 (Simon, dominant)
       const BASE_CHANCES = [1.0, 0.66, 0.33];
       const BIAS = [0.18, -0.14];
+
+      // Symboles mystérieux liés à l'avarice / convoitise (ne trahissent pas l'action, zéro lame ni objet dangereux)
+      const GREED_SIGILS = {
+        coin:    '<circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="12" stroke-dasharray="3 3"/><path d="M32 22v20M27 27h10M27 37h10"/>',
+        keyhole: '<path d="M22 14h20l6 36H16Z"/><circle cx="32" cy="29" r="5"/><path d="M30 33h4l2 11h-8Z"/>',
+        scale:   '<path d="M32 14v36M20 50h24M16 24h32"/><path d="M16 24l-5 12h10ZM48 24l-5 12h10Z"/>',
+        chest:   '<rect x="14" y="24" width="36" height="26" rx="3"/><path d="M14 33h36M28 33v8h8v-8M18 24c0-6 28-6 28 0"/>',
+        diamond: '<path d="M32 12 48 32 32 52 16 32Z"/><path d="M32 20 40 32 32 44 24 32Z"/>',
+        seal:    '<circle cx="32" cy="32" r="15"/><path d="M32 12v6M32 46v6M12 32h6M46 32h6M24 24l16 16M40 24 24 40"/>',
+        vault:   '<rect x="16" y="16" width="32" height="32" rx="4"/><circle cx="32" cy="32" r="9"/><path d="M32 23v18M23 32h18"/>',
+        knot:    '<circle cx="24" cy="32" r="10"/><circle cx="40" cy="32" r="10"/><path d="M32 18v28"/>'
+      };
 
       const REELS = {
         p1: [
           [
-            { text: 'serre lentement',      svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M26 34V17a4 4 0 0 1 8 0v19M34 34V20a4 4 0 0 1 8 0v18M42 36v-9a4 4 0 0 1 8 0v17c0 9-7 16-16 16h-5c-8 0-15-6-17-14l-3-10a4 4 0 0 1 7-3l4 7Z"/>' },
-            { text: 'noue sans hâte',       svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
-            { text: 'verrouille d’un tour', svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' },
-            { text: 'applique fermement',   svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>' }
+            { text: 'serre lentement',      svg: GREED_SIGILS.vault },
+            { text: 'noue sans hâte',       svg: GREED_SIGILS.knot },
+            { text: 'verrouille d’un tour', svg: GREED_SIGILS.keyhole },
+            { text: 'applique fermement',   svg: GREED_SIGILS.seal }
           ],
           [
-            { text: 'une lanière de cuir noir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/><circle cx="32" cy="32" r="5"/>' },
-            { text: 'un anneau de cuivre froid', svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
-            { text: 'un ruban de satin carmin',  svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' },
-            { text: 'le plat d’une lame',        svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' }
+            { text: 'un lien de cuir souple',   svg: GREED_SIGILS.chest },
+            { text: 'un anneau de cuivre froid',svg: GREED_SIGILS.coin },
+            { text: 'un ruban de satin carmin', svg: GREED_SIGILS.diamond },
+            { text: 'le poids d’une clé en laiton', svg: GREED_SIGILS.scale }
           ],
           [
-            { text: 'autour de la gorge offerte',    svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
-            { text: 'sur les poignets joints',       svg: '<rect x="20" y="24" width="24" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
-            { text: 'au creux des reins cambrés',    svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' },
-            { text: 'le long des cuisses dévoilées', svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12M20 44c12 4 12 8 24 8"/>' }
+            { text: 'autour de la nuque offerte',    svg: GREED_SIGILS.keyhole },
+            { text: 'sur les poignets joints',       svg: GREED_SIGILS.vault },
+            { text: 'au creux des reins cambrés',    svg: GREED_SIGILS.scale },
+            { text: 'le long des cuisses dévoilées', svg: GREED_SIGILS.coin }
           ]
         ],
         p2: [
           [
-            { text: 'effleure avec déférence',   svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' },
-            { text: 'caresse longuement',        svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
-            { text: 'baise à genoux',            svg: '<path d="M18 32c6-10 22-10 28 0-6 10-22 10-28 0Z"/><circle cx="32" cy="32" r="4"/>' },
-            { text: 'guide d’une main soumise',  svg: '<path d="M16 50 48 14M24 54 52 22"/>' }
+            { text: 'effleure avec déférence',   svg: GREED_SIGILS.diamond },
+            { text: 'caresse longuement',        svg: GREED_SIGILS.knot },
+            { text: 'baise à genoux',            svg: GREED_SIGILS.seal },
+            { text: 'guide d’une main soumise',  svg: GREED_SIGILS.coin }
           ],
           [
-            { text: 'du bout de ses ongles vernis',  svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' },
-            { text: 'd’un fil de soie carmin',       svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/>' },
-            { text: 'de ses lèvres entrouvertes',    svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
-            { text: 'd’une lanière de cuir souple',  svg: '<rect x="18" y="30" width="28" height="22" rx="4"/>' }
+            { text: 'd’une pièce d’or tiède',        svg: GREED_SIGILS.coin },
+            { text: 'd’un fil de soie carmin',       svg: GREED_SIGILS.knot },
+            { text: 'de ses lèvres entrouvertes',    svg: GREED_SIGILS.seal },
+            { text: 'd’un foulard de satin noir',    svg: GREED_SIGILS.chest }
           ],
           [
-            { text: 'le long de la nuque',        svg: '<circle cx="32" cy="32" r="13"/><path d="M32 14v6M32 44v6"/>' },
-            { text: 'sur la ligne du torse',      svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12"/>' },
-            { text: 'autour du poignet',          svg: '<rect x="20" y="24" width="24" height="16" rx="8"/>' },
-            { text: 'au creux de la hanche',      svg: '<path d="M18 18c8 14 8 18 0 28M46 18c-8 14-8 18 0 28"/>' }
+            { text: 'le long de la nuque',        svg: GREED_SIGILS.vault },
+            { text: 'sur la ligne du torse',      svg: GREED_SIGILS.scale },
+            { text: 'autour du poignet',          svg: GREED_SIGILS.keyhole },
+            { text: 'au creux de la hanche',      svg: GREED_SIGILS.diamond }
           ]
         ]
       };
@@ -382,7 +394,7 @@
       let locked = [null, null];
       let sealed = false;
 
-      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Stéphanie');
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
       function renderReel(idx, item) {
@@ -424,14 +436,12 @@
         const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
         const chosen = [0, 1, 2].map(i => pick(sets[i]));
 
-        // Lancement simultané des 3 cylindres avec roulement
         const timers = [0, 1, 2].map(i => {
           reels[i].classList.remove('locked');
           reels[i].classList.add('spinning');
           return setInterval(() => renderReel(i, pick(sets[i])), 70);
         });
 
-        // Arrêt séquentiel : cylindre 1 -> 2 -> 3
         const stopDelays = [550, 950, 1350];
         stopDelays.forEach((delay, i) => {
           setTimeout(() => {
