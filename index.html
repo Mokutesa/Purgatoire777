@@ -172,75 +172,81 @@
 
     .panel {
       position: relative;
-      max-width: 680px;
+      max-width: 640px;
       margin: 0 auto;
-      padding: 28px 24px;
+      padding: 30px 26px;
       border-radius: 18px;
-      border: 1px solid rgba(227, 168, 114, 0.36);
+      border: 1px solid rgba(227, 168, 114, 0.38);
       background:
-        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.22), transparent 58%),
-        rgba(11, 6, 6, 0.95);
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 58%),
+        rgba(11, 6, 6, 0.96);
       box-shadow:
         0 28px 80px rgba(0, 0, 0, 0.88),
         inset 0 0 0 1px rgba(143, 22, 38, 0.28);
     }
-    .panel::before, .panel::after {
-      content: "✦";
-      position: absolute;
-      top: 12px;
-      font-size: 12px;
-      color: var(--brass-light);
-      opacity: 0.7;
-    }
-    .panel::before { left: 16px; }
-    .panel::after { right: 16px; }
 
-    .field { margin-bottom: 16px; }
+    .field { margin-bottom: 18px; }
     .field label {
       display: block;
       font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.24em;
+      font-size: 11px;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--brass-light);
-      margin-bottom: 7px;
+      margin-bottom: 9px;
+      text-align: center;
     }
-    .field input, .field select {
+    .field input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 14px 16px;
       border-radius: 10px;
-      border: 1px solid rgba(227, 168, 114, 0.32);
+      border: 1px solid rgba(227, 168, 114, 0.36);
       background: rgba(6, 3, 3, 0.95);
       color: var(--bone);
       font-family: var(--font-serif);
-      font-size: 17px;
+      font-size: 20px;
+      text-align: center;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    @media (max-width: 580px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    .lacing-divider {
-      position: relative;
-      height: 22px;
+    /* Animation d'annonce du rôle scénarisé */
+    .role-reveal {
       margin: 18px 0 22px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 22px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(143, 22, 38, 0.38), rgba(9, 4, 5, 0.96) 76%);
+      text-align: center;
+      animation: sigilReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .lacing-divider::before {
-      content: "";
-      position: absolute;
-      inset: 50% 0 auto;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(227, 168, 114, 0.45), rgba(143, 22, 38, 0.75), rgba(227, 168, 114, 0.45), transparent);
+    @keyframes sigilReveal {
+      0% { opacity: 0; transform: scale(0.94) translateY(10px); filter: blur(4px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
     }
-    .lacing-divider span {
-      position: relative;
-      padding: 0 12px;
-      background: #0c0606;
+    .role-badge {
       font-family: var(--font-display);
-      font-size: 10px;
-      letter-spacing: 0.32em;
+      font-size: 12px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
       color: var(--brass-light);
+      margin-bottom: 8px;
+    }
+    .role-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.3rem, 3.6vw, 1.8rem);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone);
+      margin-bottom: 10px;
+      text-shadow: 0 0 22px rgba(201, 30, 55, 0.65);
+    }
+    .enigma {
+      font-style: italic;
+      font-size: 18px;
+      line-height: 1.45;
+      color: var(--ash);
+      max-width: 46ch;
+      margin: 0 auto;
     }
 
     .btn-seal-pact {
@@ -258,7 +264,6 @@
       box-shadow: 0 12px 32px rgba(110, 16, 29, 0.45);
     }
 
-    /* Entonnoir des 7 corniches : médaillons gravés façon Bosch/Botticelli porno-chic */
     .funnel-stage {
       position: relative;
       padding: 26px 18px 34px;
@@ -358,7 +363,6 @@
       max-width: 22ch;
     }
 
-    /* État terminé : encart grisé avec texte "Sceau posé" au-dessus */
     .circle-card.done {
       opacity: 0.36;
       filter: grayscale(0.75) contrast(0.85);
@@ -374,7 +378,7 @@
     }
 
     .exit-card {
-      max-width: 740px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 36px 26px 30px;
       border-radius: 22px;
@@ -402,7 +406,7 @@
     }
     .chronicle {
       display: grid;
-      gap: 10px;
+      gap: 14px;
       margin: 20px 0 24px;
       padding: 18px;
       border-radius: 14px;
@@ -412,6 +416,13 @@
       font-size: 16px;
       line-height: 1.4;
     }
+    .quote-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(227, 168, 114, 0.14);
+    }
+    .quote-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .quote-line { font-style: italic; color: var(--bone); margin-top: 3px; }
+    .quote-meta { font-size: 13px; color: var(--ash); margin-top: 2px; }
     .exit-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
     #frameView {
@@ -434,62 +445,29 @@
     </div>
   </header>
 
+  <!-- PACTE EN 2 TEMPS : JOUEUR 1 PUIS JOUEUR 2 -->
   <section id="viewPact" class="view">
     <div class="kicker">Vestibule d’Achéron · Sept Corniches</div>
     <h1>Le Pacte de Chair</h1>
-    <p class="subtitle">Ni score ni rachat : chacun fixe sa tenue, son collier de silence et l’inclinaison des fautes avant d’entrer dans la spirale.</p>
 
-    <form id="pactForm" class="panel">
-      <div class="grid-2">
+    <div class="panel">
+      <div id="pactStepInput">
         <div class="field">
-          <label for="p1Name">Âme I — Nom</label>
-          <input id="p1Name" type="text" value="Simon" required />
+          <label id="pactLabel" for="pactName">Joueur I · Âme</label>
+          <input id="pactName" type="text" placeholder="Écrire le prénom…" required />
         </div>
-        <div class="field">
-          <label for="p1Posture">Tenue I</label>
-          <select id="p1Posture">
-            <option value="mastery">Rênes hautes</option>
-            <option value="balanced" selected>Équilibre de cuir</option>
-            <option value="submission">Collier assumé</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="p1Favored">Penchant I</label>
-          <select id="p1Favored"></select>
-        </div>
-        <div class="field">
-          <label for="p1Strained">Entrave I</label>
-          <select id="p1Strained"></select>
-        </div>
+        <button id="pactRevealBtn" class="btn-seal-pact" type="button">Révéler la charge</button>
       </div>
 
-      <div class="lacing-divider"><span>Lacet du Pacte</span></div>
-
-      <div class="grid-2">
-        <div class="field">
-          <label for="p2Name">Âme II — Nom</label>
-          <input id="p2Name" type="text" value="Stéphanie" required />
+      <div id="pactStepReveal" class="hidden">
+        <div class="role-reveal">
+          <div id="revealPlayer" class="role-badge">Joueur I</div>
+          <div id="revealRole" class="role-title">Dominant</div>
+          <p id="revealEnigma" class="enigma"></p>
         </div>
-        <div class="field">
-          <label for="p2Posture">Tenue II</label>
-          <select id="p2Posture">
-            <option value="mastery">Rênes hautes</option>
-            <option value="balanced">Équilibre de cuir</option>
-            <option value="submission" selected>Collier assumé</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="p2Favored">Penchant II</label>
-          <select id="p2Favored"></select>
-        </div>
-        <div class="field">
-          <label for="p2Strained">Entrave II</label>
-          <select id="p2Strained"></select>
-        </div>
+        <button id="pactSignBtn" class="btn-seal-pact" type="button">Signer</button>
       </div>
-
-      <button class="btn-seal-pact" type="submit">Boucler le Pacte</button>
-    </form>
+    </div>
   </section>
 
   <section id="viewAscent" class="view hidden">
@@ -519,9 +497,12 @@
       <h2 style="margin-top:0;">Réglages</h2>
       <p class="subtitle" style="margin-bottom:18px;">Le mot de pause reste hors du code, à voix haute entre vous.</p>
       <div class="field">
-        <label><input id="gmUnlockAll" type="checkbox" /> Briser l’ordre des corniches (tout ouvrir)</label>
+        <label style="display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;">
+          <input id="gmUnlockAll" type="checkbox" />
+          <span>Briser l’ordre des corniches (tout ouvrir)</span>
+        </label>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
         <button id="gmEditPact" class="btn-ritual" type="button">Réajuster le Pacte</button>
         <button id="gmResetRun" class="btn-ritual" type="button">Briser les sceaux</button>
       </div>
@@ -534,57 +515,69 @@
 
   <script>
     const STORAGE_KEY = 'purgatoire_state_v1';
-    const ASSET_VERSION = '8';
+    const ASSET_VERSION = '9';
 
     const CIRCLES = [
       {
-        id: 'lust', num: 'I', sin: 'Luxure', baseGame: 'The Lovers', finalityType: 'wardrobe',
+        id: 'lust', num: 'I', sin: 'Luxure', finalityType: 'wardrobe',
         finalityLabel: 'Ce qui tombe au premier souffle', file: 'circles/01-lust.html',
-        svg: '<path d="M22 18c8 12 12 20 12 30M46 18c-8 12-12 20-12 30"/><circle cx="34" cy="20" r="5"/><path d="M18 36h32M23 44h22"/>'
+        svg: '<path d="M22 18c8 12 12 20 12 30M46 18c-8 12-12 20-12 30"/><circle cx="34" cy="20" r="5"/><path d="M18 36h32M23 44h22"/>',
+        quote: '« La volupté est comme le feu : elle consume ce qu’elle éclaire. » — Georges Bataille'
       },
       {
-        id: 'gluttony', num: 'II', sin: 'Gourmandise', baseGame: 'Le Calice', finalityType: 'makeup',
+        id: 'gluttony', num: 'II', sin: 'Gourmandise', finalityType: 'makeup',
         finalityLabel: 'L’encre posée à fleur de peau', file: 'circles/02-gluttony.html',
-        svg: '<path d="M18 16h32l-5 20c-2 8-8 12-11 12s-9-4-11-12Z"/><path d="M34 48v10M24 58h20"/><path d="M28 24c4 4 8 4 12 0"/>'
+        svg: '<path d="M18 16h32l-5 20c-2 8-8 12-11 12s-9-4-11-12Z"/><path d="M34 48v10M24 58h20"/><path d="M28 24c4 4 8 4 12 0"/>',
+        quote: '« Il n’y a pas de meilleure façon de connaître quelqu’un que de le dévorer du regard. » — Colette'
       },
       {
-        id: 'greed', num: 'III', sin: 'Avarice', baseGame: 'Don’t Deal with the Devil', finalityType: 'clause',
+        id: 'greed', num: 'III', sin: 'Avarice', finalityType: 'clause',
         finalityLabel: 'Ce qu’on retient dans l’ombre', file: 'circles/03-greed.html',
-        svg: '<path d="M34 12v42M16 26h36"/><path d="M16 26l-6 14h12ZM52 26l-6 14h12"/><circle cx="34" cy="26" r="4"/>'
+        svg: '<path d="M34 12v42M16 26h36"/><path d="M16 26l-6 14h12ZM52 26l-6 14h12"/><circle cx="34" cy="26" r="4"/>',
+        quote: '« Plus on possède, plus on craint de perdre ce qui ne nous appartenait déjà plus. » — Sénèque'
       },
       {
-        id: 'sloth', num: 'IV', sin: 'Paresse', baseGame: 'La Lune', finalityType: 'surrender',
+        id: 'sloth', num: 'IV', sin: 'Paresse', finalityType: 'surrender',
         finalityLabel: 'L’abandon sans réplique', file: 'circles/04-sloth.html',
-        svg: '<path d="M44 16a20 20 0 1 0 0 36A16 16 0 1 1 44 16Z"/><path d="M18 34h32"/>'
+        svg: '<path d="M44 16a20 20 0 1 0 0 36A16 16 0 1 1 44 16Z"/><path d="M18 34h32"/>',
+        quote: '« L’abandon est la seule victoire qui ne demande aucune arme. » — Rainer Maria Rilke'
       },
       {
-        id: 'wrath', num: 'V', sin: 'Colère', baseGame: 'The Magician', finalityType: 'proxy',
+        id: 'wrath', num: 'V', sin: 'Colère', finalityType: 'proxy',
         finalityLabel: 'La main prêtée à la faute', file: 'circles/05-wrath.html',
-        svg: '<path d="M18 50 50 18M24 18h26v26"/><path d="M20 24l12 12M36 40l12 12"/>'
+        svg: '<path d="M18 50 50 18M24 18h26v26"/><path d="M20 24l12 12M36 40l12 12"/>',
+        quote: '« La colère est une braise qui attend un souffle étranger pour mordre. » — Montaigne'
       },
       {
-        id: 'envy', num: 'VI', sin: 'Envie', baseGame: 'Le Tarot de l’Ombre', finalityType: 'gaze',
+        id: 'envy', num: 'VI', sin: 'Envie', finalityType: 'gaze',
         finalityLabel: 'La glace qui ne détourne pas', file: 'circles/06-envy.html',
-        svg: '<path d="M10 34c8-13 18-19 24-19s16 6 24 19c-8 13-18 19-24 19s-16-6-24-19Z"/><circle cx="34" cy="34" r="8"/><circle cx="34" cy="34" r="3"/>'
+        svg: '<path d="M10 34c8-13 18-19 24-19s16 6 24 19c-8 13-18 19-24 19s-16-6-24-19Z"/><circle cx="34" cy="34" r="8"/><circle cx="34" cy="34" r="3"/>',
+        quote: '« Le regard qui envie trahit toujours ce qu’il voudrait posséder. » — Oscar Wilde'
       },
       {
-        id: 'pride', num: 'VII', sin: 'Orgueil', baseGame: 'La Force', finalityType: 'compulsion',
+        id: 'pride', num: 'VII', sin: 'Orgueil', finalityType: 'compulsion',
         finalityLabel: 'Le joug au sommet de la pente', file: 'circles/07-pride.html',
-        svg: '<path d="M14 26h40M34 26v28"/><circle cx="18" cy="26" r="6"/><circle cx="50" cy="26" r="6"/><path d="M24 54h20"/>'
+        svg: '<path d="M14 26h40M34 26v28"/><circle cx="18" cy="26" r="6"/><circle cx="50" cy="26" r="6"/><path d="M24 54h20"/>',
+        quote: '« L’orgueil marche devant la chute, et ce qu’il croyait tenir le renverse. » — Marguerite Yourcenar'
       }
     ];
 
-    let state = { pact: null, gmUnlockAll: false, completed: {}, activeCircleId: null };
+    const SCRIPTED_ROLES = {
+      p1: {
+        playerLabel: 'Joueur I',
+        role: 'Dominant',
+        enigma: 'Tu tiens la cire au départ, mais souviens-toi : ce que l’on croit conduire attend son heure pour se retourner.'
+      },
+      p2: {
+        playerLabel: 'Joueur II',
+        role: 'Dominée',
+        enigma: 'Tu plies sous le premier seuil, mais l’ombre garde en réserve ce que la hauteur ne soupçonne pas.'
+      }
+    };
 
-    function populateAffinitySelects() {
-      ['p1Favored', 'p1Strained', 'p2Favored', 'p2Strained'].forEach((id, i) => {
-        const sel = document.getElementById(id);
-        sel.innerHTML = CIRCLES.map((c, idx) => {
-          const defaultIdx = i % 2 === 0 ? 0 : 6;
-          return `<option value="${c.id}" ${idx === defaultIdx ? 'selected' : ''}>${c.num} · ${c.sin}</option>`;
-        }).join('');
-      });
-    }
+    let state = { pact: null, gmUnlockAll: false, completed: {}, activeCircleId: null };
+    let pactStep = 'p1'; // 'p1' | 'p2'
+    let draftNames = { p1: '', p2: '' };
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
@@ -610,13 +603,29 @@
         : `${doneCount} / 7 · Sceaux`;
     }
 
+    function syncPactStep() {
+      const isP1 = pactStep === 'p1';
+      document.getElementById('pactLabel').textContent = isP1 ? 'Joueur I · Âme' : 'Joueur II · Âme';
+      const input = document.getElementById('pactName');
+      input.value = draftNames[pactStep] || '';
+      input.focus();
+      document.getElementById('pactStepInput').classList.remove('hidden');
+      document.getElementById('pactStepReveal').classList.add('hidden');
+    }
+
     function renderExit() {
-      const pact = state.pact || { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+      const pact = state.pact || { p1: { name: 'Joueur I' }, p2: { name: 'Joueur II' } };
       document.getElementById('exitSummary').textContent =
-        `${pact.p1.name} et ${pact.p2.name} ont scellé les sept corniches. L’entonnoir s’est dissous derrière vous.`;
+        `${pact.p1.name} et ${pact.p2.name} ont traversé les sept corniches.`;
       document.getElementById('exitChronicle').innerHTML = CIRCLES.map(c => {
         const rec = state.completed[c.id];
-        return `<div><strong>${c.num} · ${c.sin}</strong> — ${rec ? rec.summary : c.finalityLabel}</div>`;
+        return `
+          <div class="quote-item">
+            <strong>${c.num} · ${c.sin}</strong>
+            <div class="quote-line">${c.quote}</div>
+            ${rec ? `<div class="quote-meta">${rec.summary}</div>` : ''}
+          </div>
+        `;
       }).join('');
     }
 
@@ -635,6 +644,7 @@
         state.activeCircleId = null;
         document.getElementById('circleFrame').src = 'about:blank';
       }
+      if (target === 'pact') syncPactStep();
       if (target === 'ascent') renderAscent();
       if (target === 'exit') renderExit();
       syncHeader();
@@ -698,6 +708,10 @@
 
     function resetRun(goToPact = false) {
       state.completed = {};
+      if (goToPact) {
+        pactStep = 'p1';
+        draftNames = { p1: '', p2: '' };
+      }
       saveState();
       showView(goToPact ? 'pact' : 'ascent');
     }
@@ -720,24 +734,34 @@
       }
     });
 
-    document.getElementById('pactForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      state.pact = {
-        p1: {
-          name: document.getElementById('p1Name').value.trim() || 'Âme I',
-          posture: document.getElementById('p1Posture').value,
-          favored: document.getElementById('p1Favored').value,
-          strained: document.getElementById('p1Strained').value
-        },
-        p2: {
-          name: document.getElementById('p2Name').value.trim() || 'Âme II',
-          posture: document.getElementById('p2Posture').value,
-          favored: document.getElementById('p2Favored').value,
-          strained: document.getElementById('p2Strained').value
-        }
-      };
-      saveState();
-      showView('ascent');
+    document.getElementById('pactRevealBtn').addEventListener('click', () => {
+      const val = document.getElementById('pactName').value.trim();
+      if (!val) return;
+      draftNames[pactStep] = val;
+      const spec = SCRIPTED_ROLES[pactStep];
+      document.getElementById('revealPlayer').textContent = `${spec.playerLabel} · ${val}`;
+      document.getElementById('revealRole').textContent = spec.role;
+      document.getElementById('revealEnigma').textContent = spec.enigma;
+      document.getElementById('pactStepInput').classList.add('hidden');
+      const rev = document.getElementById('pactStepReveal');
+      rev.classList.remove('hidden');
+      rev.querySelector('.role-reveal').style.animation = 'none';
+      void rev.offsetWidth;
+      rev.querySelector('.role-reveal').style.animation = '';
+    });
+
+    document.getElementById('pactSignBtn').addEventListener('click', () => {
+      if (pactStep === 'p1') {
+        pactStep = 'p2';
+        syncPactStep();
+      } else {
+        state.pact = {
+          p1: { name: draftNames.p1 || 'Joueur I', posture: 'mastery' },
+          p2: { name: draftNames.p2 || 'Joueur II', posture: 'submission' }
+        };
+        saveState();
+        showView('ascent');
+      }
     });
 
     document.getElementById('btnBack').addEventListener('click', () => showView('ascent'));
@@ -750,7 +774,14 @@
       saveState();
       if (!document.getElementById('viewAscent').classList.contains('hidden')) renderAscent();
     });
-    document.getElementById('gmEditPact').addEventListener('click', () => showView('pact'));
+    document.getElementById('gmEditPact').addEventListener('click', () => {
+      pactStep = 'p1';
+      draftNames = {
+        p1: state.pact?.p1?.name || '',
+        p2: state.pact?.p2?.name || ''
+      };
+      showView('pact');
+    });
     document.getElementById('gmResetRun').addEventListener('click', () => resetRun(false));
 
     document.getElementById('exitReset').addEventListener('click', () => resetRun(true));
@@ -762,7 +793,6 @@
       a.click();
     });
 
-    populateAffinitySelects();
     loadState();
     if (allDone()) showView('exit');
     else if (state.pact) showView('ascent');
