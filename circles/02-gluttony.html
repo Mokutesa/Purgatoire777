@@ -245,16 +245,16 @@
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
-      // Nuances systématiquement outrancières — style décadent fin XIXe
+      // Ordres crus en style soutenu / vieux français, maquillage contemporain (zéro mouche ni anachronisme)
       const HER_OUTRAGEOUS = [
-        'Fard de courtisane outrancier : les paupières noyées de khôl charbonneux jusqu’aux tempes, les pommettes incendiées de vermillon et la bouche laquée d’un carmin si épais qu’il semble prêt à souiller la peau.',
-        'Maquillage de théâtre crépusculaire : un teint blafard de porcelaine fendu par un trait d’encre noire insolent, des lèvres vernies de sang sombre débordant délibérément de leur dessin naturel.',
-        'Parure de vice assumé : des yeux cernés d’ombre violacée et de suie grasse, une mouche provocante posée près de la commissure, et une bouche baveuse d’un pourpre luisant de salon interlope.',
-        'Grimage de pécheresse impudique : les paupières alourdies de poudre noire et de cuivre brûlé, les joues fardées avec excès, et les lèvres enduites d’un rouge scandaleux qu’elle devra laisser marquer la chair.',
-        'Fard d’alcôve vénéneuse : un regard noirci à outrance jusqu’à l’indécence, une bouche démesurément ourlée de grenat sombre et luisant, telle une idole offerte aux appétits de la nuit.'
+        'À vos genoux, sans un mot : noyez vos paupières de fard noir et de khôl épais jusqu’aux tempes, forcez le mascara jusqu’à alourdir votre regard, puis barbouillez votre bouche d’un rouge à lèvres écarlate débordant de l’ourlet. Présentez cette gueule souillée à votre maître.',
+        'Point de pudeur de salon : chargez vos pommettes de blush cramoisi à l’excès, tracez un trait d’eye-liner insolent et recouvrez vos lèvres d’un rouge sombre luisant ou d’un gloss épais. Qu’on voie sur votre visage la faim impudique de celle qui s’offre.',
+        'Prenez votre crayon noir et votre fard à paupières le plus sombre : charbonnez vos yeux jusqu’à vous faire un regard de bête traquée. Empâtez ensuite votre bouche de rouge carmin afin qu’il tache sans vergogne la peau de Simon.',
+        'Maquillage de vice assumé : appuyez le contour au crayon à lèvres bien au-delà de la ligne naturelle, emplissez d’un rouge liquide épais, puis surchargez vos cils de mascara noir. Vous resterez ainsi offerte à son examen, bouche entrouverte, sans oser vous essuyer.',
+        'Fard d’alcôve impudique : accumulez l’ombre noire sous les yeux, rehaussez vos pommettes d’un blush brûlant et lustrez vos lèvres d’un bordeaux brillant. Que votre bouche paraisse prête à dévorer ce que Simon daignera lui livrer.'
       ];
 
-      // Marquages explicites sur Joueur 1 — sans flèche ni pourcentage
+      // Marquages explicites sur Joueur 1 (Simon) — exécutés par Stéphanie
       const HIM_MARKS = [
         'La clavicule doit être mordue lentement, jusqu’à ce que l’empreinte des dents demeure rougeoyante sur la peau.',
         'L’épaule nue doit être griffée de trois sillons nets par ses ongles, sans qu’il n’esquisse le moindre retrait.',
@@ -287,7 +287,7 @@
 
       const canvas = document.getElementById('chaliceCanvas');
       const ctx = canvas.getContext('2d');
-      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Joueur I' : 'Joueur II');
+      const nameOf = k => pact?.[k]?.name || (k === 'p1' ? 'Simon' : 'Stéphanie');
 
       function resizeCanvas() {
         const r = canvas.getBoundingClientRect();
