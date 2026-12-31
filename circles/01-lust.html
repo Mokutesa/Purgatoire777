@@ -6,102 +6,220 @@
   <title>I · Luxure — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-void: #0d0806;
-      --bg-parchment: #1b110d;
-      --copper-dark: #4b2617;
-      --copper-mid: #9c5633;
-      --copper-bright: #d99b66;
-      --ink-ivory: #f3e6cf;
-      --ink-sepia: #c8b28e;
-      --crimson-wax: #7a1c24;
+      --obsidian: #070404;
+      --leather: #140909;
+      --oxblood: #4a0d16;
+      --crimson: #8f1626;
+      --brass-dark: #4f2918;
+      --brass: #b86b3d;
+      --brass-light: #e3a872;
+      --bone: #f2e4ce;
+      --ash: #b99e84;
       --font-display: "Cinzel", Georgia, serif;
       --font-serif: "Cormorant Garamond", Georgia, serif;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(143, 22, 38, 0.35); }
+
     html, body {
-      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
-      background:
-        radial-gradient(ellipse 75% 45% at 50% 14%, rgba(122, 28, 36, 0.28) 0%, transparent 65%),
-        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
-      color: var(--ink-ivory);
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      color: var(--bone);
       font-family: var(--font-serif);
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 16px 12px;
       touch-action: none;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 22%, rgba(143, 22, 38, 0.34) 0%, transparent 52%),
+        repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        linear-gradient(180deg, var(--obsidian) 0%, var(--leather) 52%, #050303 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.2;
+      background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0 46px,
+        rgba(227, 168, 114, 0.18) 47px 48px,
+        transparent 49px 96px
+      );
+      mask-image: radial-gradient(circle at 50% 50%, black 20%, transparent 74%);
     }
 
     .sheet {
-      width: 100%; max-width: 640px; padding: 22px 18px; border-radius: 16px;
-      border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(18, 11, 9, 0.96);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 660px;
+      padding: 24px 18px 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(227, 168, 114, 0.42);
+      background:
+        radial-gradient(circle at 50% 0%, rgba(143, 22, 38, 0.24), transparent 56%),
+        rgba(10, 5, 6, 0.96);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.88),
+        inset 0 0 0 1px rgba(143, 22, 38, 0.3);
       text-align: center;
     }
-    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
-    h1 { margin: 6px 0 4px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.85rem); }
-    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 14px; font-size: 15px; }
+
+    .sheet::before, .sheet::after {
+      content: "✦";
+      position: absolute;
+      top: 12px;
+      font-size: 12px;
+      color: var(--brass-light);
+      opacity: 0.72;
+    }
+    .sheet::before { left: 16px; }
+    .sheet::after { right: 16px; }
+
+    .kicker {
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    h1 {
+      margin: 6px 0 4px;
+      font-family: var(--font-display);
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      font-size: clamp(1.4rem, 4.5vw, 2rem);
+      text-shadow: 0 4px 22px rgba(143, 22, 38, 0.6);
+    }
+
+    .sub {
+      font-style: italic;
+      color: var(--ash);
+      margin: 0 0 14px;
+      font-size: 16px;
+    }
 
     .hud {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-      margin-bottom: 12px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em;
-      color: var(--copper-bright);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-light);
+    }
+
+    .hud-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(143, 22, 38, 0.55);
+      background: rgba(74, 13, 22, 0.3);
     }
 
     .stage-wrap {
-      position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 360px;
-      border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(217, 155, 102, 0.52);
-      background: radial-gradient(circle at 50% 45%, rgba(122, 28, 36, 0.35), #0b0706 78%);
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(227, 168, 114, 0.55);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(143, 22, 38, 0.22);
+      background: radial-gradient(circle at 50% 48%, rgba(143, 22, 38, 0.38), #070404 78%);
       margin-bottom: 12px;
     }
     canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
     .controls {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
       margin-bottom: 12px;
     }
     @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
 
-    .btn-brass {
-      padding: 10px 12px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.55);
-      background: rgba(75, 38, 23, 0.42);
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 10px;
-      letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+    .btn-ritual {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 168, 114, 0.52);
+      background: linear-gradient(180deg, rgba(143, 22, 38, 0.28), rgba(18, 8, 9, 0.94));
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn-brass.active { border-color: var(--ink-ivory); background: rgba(122, 28, 36, 0.55); }
-    .btn-brass:disabled { opacity: 0.4; cursor: default; }
+    .btn-ritual:hover:not(:disabled) {
+      border-color: var(--bone);
+      box-shadow: 0 0 16px rgba(143, 22, 38, 0.45);
+    }
+    .btn-ritual:disabled { opacity: 0.38; cursor: default; }
 
     .trace-log {
-      text-align: left; padding: 11px 13px; border-radius: 12px; margin-bottom: 14px;
-      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.75);
-      font-size: 14px; color: var(--ink-sepia); min-height: 54px;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(227, 168, 114, 0.26);
+      background: rgba(6, 3, 4, 0.82);
+      font-size: 15px;
+      font-style: italic;
+      color: var(--ash);
+      min-height: 54px;
     }
 
     .btn-seal {
-      width: 100%; padding: 14px 18px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.78);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.72), rgba(75, 38, 23, 0.58));
-      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
-      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--brass-light);
+      background: linear-gradient(135deg, #6e101d 0%, #2c080e 55%, #5c2d17 100%);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 12px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(110, 16, 29, 0.45);
     }
-    .btn-seal:disabled { opacity: 0.42; cursor: default; }
+    .btn-seal:disabled { opacity: 0.38; cursor: default; box-shadow: none; }
   </style>
 </head>
 <body>
   <main class="sheet">
-    <div class="kicker">Premier Cercle · The Lovers</div>
+    <div class="kicker">Corniche I · The Lovers</div>
     <h1>Luxure</h1>
-    <p class="sub">Frotte la gravure pour faire céder l’étoffe — trois couches avant le silence.</p>
+    <p class="sub">Frotte la plaque de cuir et de cire — trois couches cèdent avant l’aveu.</p>
 
     <div class="hud">
-      <span id="layerLabel">Voile I · Manteau</span>
-      <span id="revealPct">0 % levé</span>
-      <span id="turnActor">Main : Âme I</span>
+      <span id="layerLabel" class="hud-pill">Couche I · Corset</span>
+      <span id="revealPct" class="hud-pill">0 % délacé</span>
+      <span id="turnActor" class="hud-pill">Main : Âme I</span>
     </div>
 
     <div class="stage-wrap">
@@ -109,23 +227,23 @@
     </div>
 
     <div class="controls">
-      <button id="breathBtn" class="btn-brass" type="button">Souffle chaud (élargit)</button>
-      <button id="keepFoldBtn" class="btn-brass" type="button">Retenir un revers</button>
-      <button id="dropAllBtn" class="btn-brass" type="button">Laisser glisser le voile</button>
+      <button id="breathBtn" class="btn-ritual" type="button">Souffle brûlant (2)</button>
+      <button id="keepFoldBtn" class="btn-ritual" type="button">Garder un lacet</button>
+      <button id="dropAllBtn" class="btn-ritual" type="button">Rompre l’agrafe</button>
     </div>
 
     <div class="trace-log" id="traceLog">
-      Passe le doigt sur la plaque de cuivre pour découvrir ce qui se dérobe sous le premier pli.
+      Glisse le doigt sur l’obsidienne pour faire céder le premier laçage.
     </div>
 
-    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le premier cercle</button>
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Poser le sceau de cire</button>
   </main>
 
   <script>
     const LAYERS = [
-      { name: 'Voile I · Manteau',  under: 'Les épaules nues sous l’agrafe',      color: '#4b2617', threshold: 0.58 },
-      { name: 'Voile II · Ceinture', under: 'Le ruban dénoué au creux des reins',   color: '#6b242a', threshold: 0.62 },
-      { name: 'Voile III · Étole',   under: 'La doublure d’or posée à même la peau', color: '#2d1812', threshold: 0.65 }
+      { name: 'Couche I · Corset',   under: 'Le buscle cède sous la paume',       color: '#2c0b10', lacing: 'rgba(227, 168, 114, 0.42)', threshold: 0.58 },
+      { name: 'Couche II · Laçage',  under: 'Le ruban carmin glisse hors des œillets', color: '#4d0f1a', lacing: 'rgba(242, 228, 206, 0.36)', threshold: 0.62 },
+      { name: 'Couche III · Étole',  under: 'La peau nue prise dans la lueur de cuivre', color: '#160809', lacing: 'rgba(184, 107, 61, 0.48)', threshold: 0.65 }
     ];
 
     let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
@@ -139,7 +257,6 @@
 
     const canvas = document.getElementById('veilCanvas');
     const ctx = canvas.getContext('2d');
-
     const maskCanvas = document.createElement('canvas');
     const maskCtx = maskCanvas.getContext('2d');
 
@@ -176,16 +293,19 @@
       maskCtx.fillStyle = layer.color;
       maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
 
-      maskCtx.strokeStyle = 'rgba(217, 155, 102, 0.35)';
-      maskCtx.lineWidth = 1;
-      for (let y = 18; y < maskCanvas.height; y += 22) {
+      // Laçage croisé en diagonale
+      maskCtx.strokeStyle = layer.lacing;
+      maskCtx.lineWidth = 1.4;
+      const step = 28;
+      for (let i = -maskCanvas.height; i < maskCanvas.width + maskCanvas.height; i += step) {
         maskCtx.beginPath();
-        maskCtx.moveTo(0, y);
-        maskCtx.bezierCurveTo(
-          maskCanvas.width * 0.33, y - 8,
-          maskCanvas.width * 0.66, y + 8,
-          maskCanvas.width, y
-        );
+        maskCtx.moveTo(i, 0);
+        maskCtx.lineTo(i - maskCanvas.height, maskCanvas.height);
+        maskCtx.stroke();
+
+        maskCtx.beginPath();
+        maskCtx.moveTo(i, 0);
+        maskCtx.lineTo(i + maskCanvas.height, maskCanvas.height);
         maskCtx.stroke();
       }
     }
@@ -195,36 +315,36 @@
       const h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      const grad = ctx.createRadialGradient(w * 0.5, h * 0.48, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.62);
-      grad.addColorStop(0, 'rgba(217, 155, 102, 0.28)');
-      grad.addColorStop(0.55, 'rgba(122, 28, 36, 0.24)');
-      grad.addColorStop(1, '#0c0706');
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.5, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.64);
+      grad.addColorStop(0, 'rgba(143, 22, 38, 0.45)');
+      grad.addColorStop(0.55, 'rgba(74, 13, 22, 0.3)');
+      grad.addColorStop(1, '#060304');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Gravure d'arc et d'épaule (évocation sobre, sans nudité explicite)
+      // Anneaux rituels & axe de symétrie
       ctx.save();
-      ctx.strokeStyle = 'rgba(243, 230, 207, 0.68)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(227, 168, 114, 0.58)';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.52, w * 0.24, h * 0.31, 0, 0, Math.PI * 2);
+      ctx.ellipse(w * 0.5, h * 0.5, w * 0.25, h * 0.33, 0, 0, Math.PI * 2);
       ctx.stroke();
 
-      ctx.strokeStyle = 'rgba(217, 155, 102, 0.55)';
+      ctx.strokeStyle = 'rgba(143, 22, 38, 0.72)';
       ctx.beginPath();
-      ctx.moveTo(w * 0.5, h * 0.14);
-      ctx.lineTo(w * 0.5, h * 0.9);
+      ctx.moveTo(w * 0.5, h * 0.12);
+      ctx.lineTo(w * 0.5, h * 0.88);
       ctx.stroke();
 
       const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
-      ctx.fillStyle = '#f3e6cf';
+      ctx.fillStyle = '#f2e4ce';
       ctx.font = '600 18px "Cinzel", serif';
       ctx.textAlign = 'center';
-      ctx.fillText(layer.under, w * 0.5, h * 0.52);
+      ctx.fillText(layer.under, w * 0.5, h * 0.5);
 
-      ctx.fillStyle = '#c8b28e';
+      ctx.fillStyle = '#e3a872';
       ctx.font = 'italic 15px "Cormorant Garamond", serif';
-      ctx.fillText(`Couche levée à ${Math.round(ratio * 100)} %`, w * 0.5, h * 0.62);
+      ctx.fillText(`Délacé à ${Math.round(ratio * 100)} %`, w * 0.5, h * 0.61);
       ctx.restore();
     }
 
@@ -254,8 +374,8 @@
 
     function updateHud(ratio) {
       const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
-      document.getElementById('layerLabel').textContent = sealed ? 'Trois voiles levés' : layer.name;
-      document.getElementById('revealPct').textContent = `${Math.min(100, Math.round(ratio * 100))} % levé`;
+      document.getElementById('layerLabel').textContent = sealed ? 'Trois couches cédées' : layer.name;
+      document.getElementById('revealPct').textContent = `${Math.min(100, Math.round(ratio * 100))} % délacé`;
       document.getElementById('turnActor').textContent = `Main : ${currentActor()}`;
     }
 
@@ -299,7 +419,7 @@
         document.getElementById('keepFoldBtn').disabled = true;
         document.getElementById('dropAllBtn').disabled = true;
         document.getElementById('sealBtn').disabled = false;
-        document.getElementById('traceLog').textContent = 'Les trois voiles sont tombés. Scelle le cercle pour remonter.';
+        document.getElementById('traceLog').textContent = 'Les trois couches sont tombées. Pose le sceau pour remonter.';
       } else {
         paintLayerMask(LAYERS[layerIdx]);
         renderScene(0);
@@ -314,8 +434,8 @@
       if (sealed || breathCharges <= 0 || layerIdx >= LAYERS.length) return;
       breathCharges--;
       brushRadius = 46;
-      document.getElementById('breathBtn').textContent = `Souffle chaud (${breathCharges} restants)`;
-      document.getElementById('traceLog').textContent = 'Le souffle élargit le tracé ; la matière cède plus vite.';
+      document.getElementById('breathBtn').textContent = `Souffle brûlant (${breathCharges})`;
+      document.getElementById('traceLog').textContent = 'La chaleur élargit l’empreinte ; le cuir cède plus vite.';
       if (breathCharges === 0) document.getElementById('breathBtn').disabled = true;
     });
 
@@ -323,13 +443,13 @@
       if (sealed || layerIdx >= LAYERS.length) return;
       const layer = LAYERS[layerIdx];
       keptFolds.push(layer.name);
-      advanceLayer(`${currentActor()} retient un revers de ${layer.name.toLowerCase()} avant de passer.`);
+      advanceLayer(`${currentActor()} garde un lacet de ${layer.name.toLowerCase()} noué au poignet.`);
     });
 
     document.getElementById('dropAllBtn').addEventListener('click', () => {
       if (sealed || layerIdx >= LAYERS.length) return;
       const layer = LAYERS[layerIdx];
-      advanceLayer(`${currentActor()} laisse glisser ${layer.name.toLowerCase()} d’un seul geste.`);
+      advanceLayer(`${currentActor()} rompt l’agrafe de ${layer.name.toLowerCase()} d’un seul geste.`);
     });
 
     document.getElementById('sealBtn').addEventListener('click', () => {
@@ -337,10 +457,10 @@
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
-      btn.textContent = 'Premier cercle scellé';
+      btn.textContent = 'Sceau posé';
 
-      const foldsNote = keptFolds.length ? ` ; revers gardés : ${keptFolds.join(', ').toLowerCase()}` : ' ; rien retenu';
-      const summary = `Trois voiles levés au toucher${foldsNote}.`;
+      const foldsNote = keptFolds.length ? ` ; lacets gardés : ${keptFolds.join(', ').toLowerCase()}` : ' ; rien retenu';
+      const summary = `Trois couches délacées au toucher${foldsNote}.`;
 
       try {
         window.parent.postMessage({
