@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
   <title>I · Luxure — Le Purgatoire</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -25,157 +25,329 @@
     html, body {
       margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
       background:
-        radial-gradient(ellipse 75% 45% at 50% 14%, rgba(122, 28, 36, 0.26) 0%, transparent 65%),
+        radial-gradient(ellipse 75% 45% at 50% 14%, rgba(122, 28, 36, 0.28) 0%, transparent 65%),
         linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
       color: var(--ink-ivory);
       font-family: var(--font-serif);
       display: flex; align-items: center; justify-content: center;
-      padding: 20px 14px;
+      padding: 16px 12px;
+      touch-action: none;
     }
 
     .sheet {
-      width: 100%; max-width: 640px; padding: 26px 20px; border-radius: 16px;
+      width: 100%; max-width: 640px; padding: 22px 18px; border-radius: 16px;
       border: 1px solid rgba(217, 155, 102, 0.45);
-      background: rgba(18, 11, 9, 0.95);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      background: rgba(18, 11, 9, 0.96);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.82);
       text-align: center;
     }
     .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
-    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
-    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 18px; }
-    .tilt-note {
-      display: inline-block; padding: 5px 14px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
-      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    h1 { margin: 6px 0 4px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.85rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 14px; font-size: 15px; }
+
+    .hud {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 12px; font-family: var(--font-display); font-size: 11px; letter-spacing: 0.16em;
+      color: var(--copper-bright);
     }
 
-    .cards-row {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
-      margin-bottom: 18px;
+    .stage-wrap {
+      position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 360px;
+      border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(217, 155, 102, 0.52);
+      background: radial-gradient(circle at 50% 45%, rgba(122, 28, 36, 0.35), #0b0706 78%);
+      margin-bottom: 12px;
     }
-    @media (max-width: 520px) { .cards-row { grid-template-columns: 1fr; } }
+    canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
 
-    .veil-card {
-      padding: 16px 12px; border-radius: 12px;
-      border: 1px solid rgba(217, 155, 102, 0.38);
-      background: linear-gradient(170deg, rgba(46, 23, 17, 0.85), rgba(14, 9, 7, 0.96));
-      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 16px;
-      cursor: pointer; transition: transform 0.16s ease, border-color 0.2s ease;
+    .controls {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+      margin-bottom: 12px;
     }
-    .veil-card:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--ink-ivory); }
-    .veil-card.chosen { border-color: var(--copper-bright); box-shadow: 0 0 18px rgba(217, 155, 102, 0.24); }
-    .veil-card:disabled { opacity: 0.42; cursor: default; }
+    @media (max-width: 520px) { .controls { grid-template-columns: 1fr; } }
 
-    .log-box {
-      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
-      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
-      min-height: 92px; display: grid; gap: 6px; font-size: 15px;
+    .btn-brass {
+      padding: 10px 12px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.55);
+      background: rgba(75, 38, 23, 0.42);
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 10px;
+      letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-brass.active { border-color: var(--ink-ivory); background: rgba(122, 28, 36, 0.55); }
+    .btn-brass:disabled { opacity: 0.4; cursor: default; }
+
+    .trace-log {
+      text-align: left; padding: 11px 13px; border-radius: 12px; margin-bottom: 14px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.75);
+      font-size: 14px; color: var(--ink-sepia); min-height: 54px;
     }
 
     .btn-seal {
       width: 100%; padding: 14px 18px; border-radius: 999px;
-      border: 1px solid rgba(217, 155, 102, 0.75);
-      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      border: 1px solid rgba(217, 155, 102, 0.78);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.72), rgba(75, 38, 23, 0.58));
       color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
       letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
     }
-    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+    .btn-seal:disabled { opacity: 0.42; cursor: default; }
   </style>
 </head>
 <body>
   <main class="sheet">
     <div class="kicker">Premier Cercle · The Lovers</div>
     <h1>Luxure</h1>
-    <p class="sub">Ce qui tombe au premier souffle — sans compter les points.</p>
-    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+    <p class="sub">Frotte la gravure pour faire céder l’étoffe — trois couches avant le silence.</p>
 
-    <div class="cards-row" id="cardsRow"></div>
-    <div class="log-box" id="logBox">
-      <div style="font-style:italic;color:var(--ink-sepia);">Choisissez trois gestes de dépouillement pour sceller l’épreuve.</div>
+    <div class="hud">
+      <span id="layerLabel">Voile I · Manteau</span>
+      <span id="revealPct">0 % levé</span>
+      <span id="turnActor">Main : Âme I</span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="veilCanvas"></canvas>
+    </div>
+
+    <div class="controls">
+      <button id="breathBtn" class="btn-brass" type="button">Souffle chaud (élargit)</button>
+      <button id="keepFoldBtn" class="btn-brass" type="button">Retenir un revers</button>
+      <button id="dropAllBtn" class="btn-brass" type="button">Laisser glisser le voile</button>
+    </div>
+
+    <div class="trace-log" id="traceLog">
+      Passe le doigt sur la plaque de cuivre pour découvrir ce qui se dérobe sous le premier pli.
     </div>
 
     <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le premier cercle</button>
   </main>
 
   <script>
-    const TARGET_TURNS = 3;
-    const VEILS = [
-      { label: 'L’agrafe qui cède',        note: 'Une pièce extérieure glisse sans hâte.' },
-      { label: 'Le nœud dénoué',          note: 'Le col ou la ceinture perd sa tenue.' },
-      { label: 'La manche retroussée',     note: 'Les avant-bras se découvrent au souffle.' },
-      { label: 'L’ourlet abandonné',       note: 'La bordure se rabat, laissant la ligne nue.' },
-      { label: 'Le revers retourné',       note: 'La doublure paraît à la place de l’étoffe.' },
-      { label: 'Le silence de l’étole',     note: 'Ce qui couvrait les épaules est posé de côté.' }
+    const LAYERS = [
+      { name: 'Voile I · Manteau',  under: 'Les épaules nues sous l’agrafe',      color: '#4b2617', threshold: 0.58 },
+      { name: 'Voile II · Ceinture', under: 'Le ruban dénoué au creux des reins',   color: '#6b242a', threshold: 0.62 },
+      { name: 'Voile III · Étole',   under: 'La doublure d’or posée à même la peau', color: '#2d1812', threshold: 0.65 }
     ];
 
-    let pact = { p1: { name: 'Âme I', posture: 'balanced' }, p2: { name: 'Âme II', posture: 'balanced' } };
-    let turns = [];
+    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let layerIdx = 0;
+    let brushRadius = 26;
+    let breathCharges = 2;
+    let keptFolds = [];
+    let drawing = false;
     let sealed = false;
+    let sampleCounter = 0;
 
-    function computeTiltText() {
-      const p1 = pact?.p1;
-      const p2 = pact?.p2;
-      if (!p1 || !p2) return 'Équilibre de la corniche';
-      if (p1.favored === 'lust' && p2.favored !== 'lust') return `La pente penche vers ${p1.name}`;
-      if (p2.favored === 'lust' && p1.favored !== 'lust') return `La pente penche vers ${p2.name}`;
-      if (p1.strained === 'lust' && p2.strained !== 'lust') return `Plus lourde pour ${p1.name}`;
-      if (p2.strained === 'lust' && p1.strained !== 'lust') return `Plus lourde pour ${p2.name}`;
-      return `${p1.name} & ${p2.name} · Équilibre`;
+    const canvas = document.getElementById('veilCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const maskCanvas = document.createElement('canvas');
+    const maskCtx = maskCanvas.getContext('2d');
+
+    function resizeCanvases() {
+      const rect = canvas.getBoundingClientRect();
+      const w = Math.max(300, Math.round(rect.width));
+      const h = Math.max(220, Math.round(rect.height));
+      if (canvas.width === w && canvas.height === h) return;
+
+      const prevMask = document.createElement('canvas');
+      prevMask.width = maskCanvas.width;
+      prevMask.height = maskCanvas.height;
+      if (maskCanvas.width && maskCanvas.height) {
+        prevMask.getContext('2d').drawImage(maskCanvas, 0, 0);
+      }
+
+      canvas.width = w;
+      canvas.height = h;
+      maskCanvas.width = w;
+      maskCanvas.height = h;
+
+      paintLayerMask(LAYERS[Math.min(layerIdx, LAYERS.length - 1)]);
+      if (prevMask.width && prevMask.height && layerIdx < LAYERS.length) {
+        maskCtx.globalCompositeOperation = 'destination-out';
+        maskCtx.drawImage(prevMask, 0, 0, w, h);
+        maskCtx.globalCompositeOperation = 'source-over';
+      }
+      renderScene(computeClearedRatio());
     }
 
-    function renderCards() {
-      const row = document.getElementById('cardsRow');
-      row.innerHTML = '';
-      VEILS.forEach((v, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'veil-card';
-        btn.textContent = v.label;
-        btn.disabled = sealed || turns.length >= TARGET_TURNS;
-        btn.addEventListener('click', () => pickVeil(v, btn));
-        row.appendChild(btn);
-      });
-    }
+    function paintLayerMask(layer) {
+      maskCtx.globalCompositeOperation = 'source-over';
+      maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+      maskCtx.fillStyle = layer.color;
+      maskCtx.fillRect(0, 0, maskCanvas.width, maskCanvas.height);
 
-    function pickVeil(veil, btn) {
-      if (sealed || turns.length >= TARGET_TURNS) return;
-      const actor = turns.length % 2 === 0 ? pact.p1.name : pact.p2.name;
-      const target = turns.length % 2 === 0 ? pact.p2.name : pact.p1.name;
-      turns.push({ actor, target, label: veil.label, note: veil.note });
-      btn.classList.add('chosen');
-      btn.disabled = true;
-
-      const log = document.getElementById('logBox');
-      if (turns.length === 1) log.innerHTML = '';
-      const line = document.createElement('div');
-      line.textContent = `${turns.length}. ${actor} vers ${target} — ${veil.label} (${veil.note.toLowerCase()})`;
-      log.appendChild(line);
-
-      if (turns.length >= TARGET_TURNS) {
-        document.getElementById('sealBtn').disabled = false;
-        document.querySelectorAll('.veil-card').forEach(b => { b.disabled = true; });
+      maskCtx.strokeStyle = 'rgba(217, 155, 102, 0.35)';
+      maskCtx.lineWidth = 1;
+      for (let y = 18; y < maskCanvas.height; y += 22) {
+        maskCtx.beginPath();
+        maskCtx.moveTo(0, y);
+        maskCtx.bezierCurveTo(
+          maskCanvas.width * 0.33, y - 8,
+          maskCanvas.width * 0.66, y + 8,
+          maskCanvas.width, y
+        );
+        maskCtx.stroke();
       }
     }
 
+    function drawUnderArt(ratio) {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const grad = ctx.createRadialGradient(w * 0.5, h * 0.48, 12, w * 0.5, h * 0.5, Math.max(w, h) * 0.62);
+      grad.addColorStop(0, 'rgba(217, 155, 102, 0.28)');
+      grad.addColorStop(0.55, 'rgba(122, 28, 36, 0.24)');
+      grad.addColorStop(1, '#0c0706');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Gravure d'arc et d'épaule (évocation sobre, sans nudité explicite)
+      ctx.save();
+      ctx.strokeStyle = 'rgba(243, 230, 207, 0.68)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.52, w * 0.24, h * 0.31, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(217, 155, 102, 0.55)';
+      ctx.beginPath();
+      ctx.moveTo(w * 0.5, h * 0.14);
+      ctx.lineTo(w * 0.5, h * 0.9);
+      ctx.stroke();
+
+      const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
+      ctx.fillStyle = '#f3e6cf';
+      ctx.font = '600 18px "Cinzel", serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(layer.under, w * 0.5, h * 0.52);
+
+      ctx.fillStyle = '#c8b28e';
+      ctx.font = 'italic 15px "Cormorant Garamond", serif';
+      ctx.fillText(`Couche levée à ${Math.round(ratio * 100)} %`, w * 0.5, h * 0.62);
+      ctx.restore();
+    }
+
+    function computeClearedRatio() {
+      const data = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
+      let transparent = 0;
+      const step = 16;
+      let total = 0;
+      for (let i = 3; i < data.length; i += 4 * step) {
+        total++;
+        if (data[i] < 90) transparent++;
+      }
+      return total ? transparent / total : 0;
+    }
+
+    function renderScene(ratio) {
+      drawUnderArt(ratio);
+      if (layerIdx < LAYERS.length) {
+        ctx.drawImage(maskCanvas, 0, 0);
+      }
+      updateHud(ratio);
+    }
+
+    function currentActor() {
+      return layerIdx % 2 === 0 ? pact.p1.name : pact.p2.name;
+    }
+
+    function updateHud(ratio) {
+      const layer = LAYERS[Math.min(layerIdx, LAYERS.length - 1)];
+      document.getElementById('layerLabel').textContent = sealed ? 'Trois voiles levés' : layer.name;
+      document.getElementById('revealPct').textContent = `${Math.min(100, Math.round(ratio * 100))} % levé`;
+      document.getElementById('turnActor').textContent = `Main : ${currentActor()}`;
+    }
+
+    function scratchAt(clientX, clientY) {
+      if (sealed || layerIdx >= LAYERS.length) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = (clientX - rect.left) * (canvas.width / rect.width);
+      const y = (clientY - rect.top) * (canvas.height / rect.height);
+
+      maskCtx.globalCompositeOperation = 'destination-out';
+      const grad = maskCtx.createRadialGradient(x, y, 2, x, y, brushRadius);
+      grad.addColorStop(0, 'rgba(0,0,0,1)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      maskCtx.fillStyle = grad;
+      maskCtx.beginPath();
+      maskCtx.arc(x, y, brushRadius, 0, Math.PI * 2);
+      maskCtx.fill();
+      maskCtx.globalCompositeOperation = 'source-over';
+
+      sampleCounter++;
+      const ratio = sampleCounter % 3 === 0 ? computeClearedRatio() : undefined;
+      if (ratio !== undefined) {
+        renderScene(ratio);
+        const layer = LAYERS[layerIdx];
+        if (ratio >= layer.threshold) {
+          advanceLayer(`${currentActor()} a fait céder ${layer.name.toLowerCase()}.`);
+        }
+      } else {
+        ctx.drawImage(maskCanvas, 0, 0);
+      }
+    }
+
+    function advanceLayer(note) {
+      document.getElementById('traceLog').textContent = note;
+      layerIdx++;
+      brushRadius = 26;
+      if (layerIdx >= LAYERS.length) {
+        maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+        renderScene(1);
+        document.getElementById('breathBtn').disabled = true;
+        document.getElementById('keepFoldBtn').disabled = true;
+        document.getElementById('dropAllBtn').disabled = true;
+        document.getElementById('sealBtn').disabled = false;
+        document.getElementById('traceLog').textContent = 'Les trois voiles sont tombés. Scelle le cercle pour remonter.';
+      } else {
+        paintLayerMask(LAYERS[layerIdx]);
+        renderScene(0);
+      }
+    }
+
+    canvas.addEventListener('pointerdown', (e) => { drawing = true; scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointermove', (e) => { if (drawing) scratchAt(e.clientX, e.clientY); });
+    window.addEventListener('pointerup', () => { drawing = false; });
+
+    document.getElementById('breathBtn').addEventListener('click', () => {
+      if (sealed || breathCharges <= 0 || layerIdx >= LAYERS.length) return;
+      breathCharges--;
+      brushRadius = 46;
+      document.getElementById('breathBtn').textContent = `Souffle chaud (${breathCharges} restants)`;
+      document.getElementById('traceLog').textContent = 'Le souffle élargit le tracé ; la matière cède plus vite.';
+      if (breathCharges === 0) document.getElementById('breathBtn').disabled = true;
+    });
+
+    document.getElementById('keepFoldBtn').addEventListener('click', () => {
+      if (sealed || layerIdx >= LAYERS.length) return;
+      const layer = LAYERS[layerIdx];
+      keptFolds.push(layer.name);
+      advanceLayer(`${currentActor()} retient un revers de ${layer.name.toLowerCase()} avant de passer.`);
+    });
+
+    document.getElementById('dropAllBtn').addEventListener('click', () => {
+      if (sealed || layerIdx >= LAYERS.length) return;
+      const layer = LAYERS[layerIdx];
+      advanceLayer(`${currentActor()} laisse glisser ${layer.name.toLowerCase()} d’un seul geste.`);
+    });
+
     document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || turns.length < TARGET_TURNS) return;
+      if (sealed || layerIdx < LAYERS.length) return;
       sealed = true;
       const btn = document.getElementById('sealBtn');
       btn.disabled = true;
-      btn.textContent = 'Cercle scellé';
+      btn.textContent = 'Premier cercle scellé';
 
-      const last = turns[turns.length - 1];
-      const summary = `${turns.map(t => t.label.toLowerCase()).join(', ')} ; dernier souffle posé par ${last.actor}.`;
+      const foldsNote = keptFolds.length ? ` ; revers gardés : ${keptFolds.join(', ').toLowerCase()}` : ' ; rien retenu';
+      const summary = `Trois voiles levés au toucher${foldsNote}.`;
 
       try {
         window.parent.postMessage({
           type: 'SALON_DOOR_COMPLETE',
           circleId: 'lust',
           doorNum: 'I',
-          finality: {
-            type: 'wardrobe',
-            summary
-          }
+          finality: { type: 'wardrobe', summary }
         }, '*');
       } catch (_) {}
     });
@@ -185,11 +357,12 @@
       if (!data || data.type !== 'PURGATORY_CONFIG') return;
       if (data.pact) {
         pact = data.pact;
-        document.getElementById('tiltNote').textContent = computeTiltText();
+        updateHud(computeClearedRatio());
       }
     });
 
-    renderCards();
+    window.addEventListener('resize', resizeCanvases);
+    resizeCanvases();
   </script>
 </body>
 </html>
