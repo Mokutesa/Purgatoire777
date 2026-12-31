@@ -220,7 +220,7 @@
       <div id="ritesWrap" class="hidden">
         <div id="sinsGrid" class="sins-grid"></div>
         <div id="ordersBox" class="orders-box">
-          <span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés afin d’arrêter la sentence suprême.</span>
+          <span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés pour sceller la revanche.</span>
         </div>
         <div id="sealBanner" class="seal-banner"></div>
         <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le dernier cercle</button>
@@ -230,42 +230,43 @@
 
   <script>
     window.addEventListener('DOMContentLoaded', () => {
+      // Ton brut, cru et revanchard : la dominée reprend le pouvoir et rend coup pour coup
       const SINS = [
         {
           id: 'lust',
           label: 'I · Luxure',
-          first: (sub, dom) => `dénudé sans réserve et agenouillé entre les jambes de ${dom}, ${sub} doit lui offrir sa bouche avide et sa langue humide jusqu’à ce qu’elle gémisse sous son emprise`,
-          second: (sub, dom) => `avant de demeurer à genoux, le sexe offert et interdit d’apaisement, tant que ${dom} n’aura pas rassasié son propre désir`
+          first: (sub, dom) => `à poil et à genoux entre les jambes de ${dom}, ${sub} lui bouffe le sexe jusqu’à ce qu’elle tremble — sans droit de s’arrêter ni de se toucher`,
+          second: (sub, dom) => `puis reste la bouche ouverte et le cul offert, privée de jouissance jusqu’à ce que ${dom} ait pris son plaisir`
         },
         {
           id: 'gluttony',
           label: 'II · Gourmandise',
-          first: (sub, dom) => `le cou et la poitrine livrés sans défense, ${sub} doit subir les morsures lentes, les griffures d’ongles et les traces de fard carmin que ${dom} imprime sur sa chair`,
-          second: (sub, dom) => `tout en baisant avec ferveur la peau, les pieds et les talons de ${dom} comme un serviteur affamé`
+          first: (sub, dom) => `torse nu et sans broncher, ${sub} encaisse les morsures, les griffures et le rouge étalé que ${dom} lui laisse sur la peau pour le marquer`,
+          second: (sub, dom) => `tout en léchant les pieds, les chevilles et les talons de ${dom} comme un chien qu’on tient à la botte`
         },
         {
           id: 'greed',
           label: 'III · Avarice',
-          first: (sub, dom) => `les poignets entravés derrière les reins et le collier de cuir serré autour de la gorge, ${sub} doit remettre la clef de ses liens à ${dom} et se laisser conduire à sa guise`,
-          second: (sub, dom) => `en acceptant que ${dom} serre la laisse d’un cran supplémentaire à chaque soupir qui lui échappe`
+          first: (sub, dom) => `poignets attachés dans le dos et collier serré à la gorge, ${sub} rend tout contrôle à ${dom} et se laisse traîner où elle l’ordonne`,
+          second: (sub, dom) => `en prenant un tour de laisse plus court à chaque fois qu’il ose soupirer`
         },
         {
           id: 'sloth',
           label: 'IV · Paresse',
-          first: (sub, dom) => `prosterné à quatre pattes dans une immobilité absolue, ${sub} doit supporter le poids du talon de ${dom} posé sur sa nuque puis sur le creux de ses reins`,
-          second: (sub, dom) => `sans jamais oser relever le front ni rompre le silence avant que ${dom} ne lui accorde grâce`
+          first: (sub, dom) => `écrasé à quatre pattes au sol, ${sub} garde la tête basse sous le talon de ${dom} qui lui pèse sur la nuque et les reins`,
+          second: (sub, dom) => `interdit de relever les yeux ou d’ouvrir la bouche tant que ${dom} ne le lui a pas permis`
         },
         {
           id: 'wrath',
           label: 'V · Colère',
-          first: (sub, dom) => `courbé et offert sans un recul, ${sub} doit encaisser les claques sèches et les coups de cuir que ${dom} lui assène sur les fesses et les cuisses`,
-          second: (sub, dom) => `en remerciant ${dom} à voix basse après chaque morsure du fouet ou de la paume`
+          first: (sub, dom) => `cul tendu et sans reculer, ${sub} prend les claques sèches et les coups de cuir que ${dom} lui balance sur les fesses et les cuisses`,
+          second: (sub, dom) => `en la remerciant à voix haute après chaque coup — un oubli, et elle recommence`
         },
         {
           id: 'envy',
           label: 'VI · Envie',
-          first: (sub, dom) => `les yeux rivés au regard souverain de ${dom}, ${sub} doit répéter mot pour mot l’aveu de sa servitude tandis qu’elle le caresse et le tourmente sans lui permettre de jouir`,
-          second: (sub, dom) => `en soutenant son regard impérieux jusqu’à l’instant exact où ${dom} daignera clore le châtiment`
+          first: (sub, dom) => `forcé de fixer ${dom} droit dans les yeux, ${sub} avoue sa défaite mot pour mot pendant qu’elle le chauffe à blanc sans le laisser finir`,
+          second: (sub, dom) => `et ne détourne pas le regard une seule seconde avant que ${dom} n’ait décidé de le libérer`
         }
       ];
 
@@ -291,7 +292,7 @@
         const { formerMaster, nowMaster } = roles();
         const s1 = SINS[picked[0]];
         const s2 = SINS[picked[1]];
-        return `Par la sentence souveraine de ${nowMaster}, ${s1.first(formerMaster, nowMaster)}, ${s2.second(formerMaster, nowMaster)}.`;
+        return `C’est l’heure de payer. ${nowMaster} commande désormais : ${s1.first(formerMaster, nowMaster)}, ${s2.second(formerMaster, nowMaster)}.`;
       }
 
       function renderSentence() {
@@ -299,7 +300,7 @@
         if (picked.length === 2) {
           box.textContent = buildSentence();
         } else {
-          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés afin d’arrêter la sentence suprême.</span>';
+          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Que deux des six péchés précédents soient désignés pour sceller la revanche.</span>';
         }
         document.getElementById('sealBtn').disabled = sealed || picked.length !== 2;
       }
@@ -331,7 +332,7 @@
         const { formerMaster, nowMaster } = roles();
         const banner = document.getElementById('reversalBanner');
         banner.textContent =
-          `Le péché d’orgueil a leurré ${formerMaster} : la souveraineté qu’il croyait tenir n’était qu’un mirage. La balance bascule, ${nowMaster} saisit les rênes et ${formerMaster} s’agenouille à son service.`;
+          `Trop sûr de lui, ${formerMaster} vient de perdre la main. La balance lâche : ${nowMaster} prend sa revanche, saisit les rênes et l’envoie à genoux sans discussion.`;
         banner.classList.remove('hidden');
         document.getElementById('ritesWrap').classList.remove('hidden');
       });
