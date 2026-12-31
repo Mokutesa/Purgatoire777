@@ -121,7 +121,6 @@
       color: var(--brass-light);
     }
 
-    /* Machine à sous : 3 cylindres illustrés sans texte */
     .slot-machine {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -144,7 +143,6 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      position: relative;
     }
 
     .reel.spinning svg {
@@ -225,7 +223,7 @@
       color: var(--bone);
       line-height: 1.35;
     }
-    .result-bank {
+    .result-history {
       display: grid;
       gap: 5px;
       font-size: 15px;
@@ -267,13 +265,13 @@
 <body>
   <main class="wrap">
     <section class="sheet">
-      <div class="kicker">Corniche III · Don’t Deal with the Devil</div>
+      <div class="kicker">Corniche III</div>
       <h1>Avarice</h1>
 
       <div class="hud">
-        <span class="pill" id="oddsPill">Chance : 92 %</span>
-        <span class="pill" id="streakPill">Mise : ×1</span>
-        <span class="pill" id="bankPill">Butin : 0</span>
+        <span class="pill" id="spinPill">Tirage 1 / 3</span>
+        <span class="pill" id="playerPill">Dominant</span>
+        <span class="pill" id="malusPill">Malus : 0</span>
       </div>
 
       <section class="slot-machine" aria-label="Cylindres">
@@ -283,14 +281,14 @@
       </section>
 
       <div class="controls">
-        <button id="spinBtn" class="btn-spin" type="button">Tirer (quitte ou double)</button>
-        <button id="bankBtn" class="btn-bank" type="button" disabled>Encaisser le butin</button>
+        <button id="spinBtn" class="btn-spin" type="button">Tirer</button>
+        <button id="bankBtn" class="btn-bank" type="button" disabled>Conserver</button>
       </div>
 
       <section class="result-panel">
         <div class="result-head">Résultat</div>
         <div class="result-main" id="resultMain">—</div>
-        <div class="result-bank" id="resultBank"></div>
+        <div class="result-history" id="resultHistory"></div>
       </section>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -299,169 +297,239 @@
   </main>
 
   <script>
-    const ODDS_CURVE = [92, 74, 56, 38, 22, 10, 5];
+    window.addEventListener('DOMContentLoaded', () => {
+      const MAX_SPINS = 3;
 
-    const REEL_SETS = [
-      // Cylindre 0 : geste / main
-      [
-        { id: 'grip',   text: 'serre',      svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M26 34V17a4 4 0 0 1 8 0v19M34 34V20a4 4 0 0 1 8 0v18M42 36v-9a4 4 0 0 1 8 0v17c0 9-7 16-16 16h-5c-8 0-15-6-17-14l-3-10a4 4 0 0 1 7-3l4 7Z"/>' },
-        { id: 'lace',   text: 'noue',       svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15M18 18l8 8M38 38l8 8"/>' },
-        { id: 'trace',  text: 'raye',       svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>' },
-        { id: 'lock',   text: 'verrouille', svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' }
-      ],
-      // Cylindre 1 : instrument / matière
-      [
-        { id: 'strap',  text: 'une lanière de cuir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/><circle cx="32" cy="32" r="5"/>' },
-        { id: 'ring',   text: 'un anneau de cuivre',  svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
-        { id: 'blade',  text: 'le plat d’une lame',   svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' },
-        { id: 'thread', text: 'un fil carmin',       svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' }
-      ],
-      // Cylindre 2 : zone / cible
-      [
-        { id: 'throat', text: 'autour de la gorge',   svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
-        { id: 'wrist',  text: 'sur le poignet',      svg: '<rect x="20" y="24" width="24" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
-        { id: 'nape',   text: 'à la nuque',          svg: '<circle cx="32" cy="32" r="13"/><path d="M32 14v6M32 44v6M14 32h6M44 32h6"/>' },
-        { id: 'flank',  text: 'le long des côtes',    svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12M20 44c12 4 12 8 24 8"/>' }
-      ]
-    ];
+      // Courbe de base décroissante, toujours biaisée en faveur du dominant
+      const BASE_CHANCES = [1.0, 0.66, 0.33];
+      const DOMINANT_BONUS = 0.22;
+      const SUBMISSIVE_PENALTY = 0.16;
 
-    let pact = { p1: { name: 'Simon' }, p2: { name: 'Stéphanie' } };
-    let attempt = 0;
-    let multiplier = 1;
-    let pendingLoot = [];
-    let bankedLoot = [];
-    let spinning = false;
-    let sealed = false;
+      const SPIN_GRADES = [
+        ['faible', 'normal'],
+        ['normal', 'gros'],
+        ['immense']
+      ];
 
-    function nameOf(k) {
-      return pact?.[k]?.name || (k === 'p1' ? 'Âme I' : 'Âme II');
-    }
+      const MALUS_POOL = [
+        'silence imposé au prochain seuil',
+        'poignet attaché en premier',
+        'regard baissé sur ordre'
+      ];
 
-    function currentChance() {
-      return ODDS_CURVE[Math.min(attempt, ODDS_CURVE.length - 1)];
-    }
+      const REEL_SETS = {
+        dominant: [
+          [
+            { text: 'impose',     svg: '<path d="M18 42V22a4 4 0 0 1 8 0v14M26 34V17a4 4 0 0 1 8 0v19M34 34V20a4 4 0 0 1 8 0v18M42 36v-9a4 4 0 0 1 8 0v17c0 9-7 16-16 16h-5c-8 0-15-6-17-14l-3-10a4 4 0 0 1 7-3l4 7Z"/>' },
+            { text: 'boucle',     svg: '<rect x="18" y="30" width="28" height="22" rx="4"/><path d="M24 30v-8a8 8 0 0 1 16 0v8"/>' },
+            { text: 'réclame',    svg: '<path d="M16 50 48 14M24 54 52 22M12 40 38 12"/>' }
+          ],
+          [
+            { text: 'une lanière de cuir', svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/><circle cx="32" cy="32" r="5"/>' },
+            { text: 'un anneau de cuivre',  svg: '<circle cx="32" cy="32" r="17"/><circle cx="32" cy="32" r="11"/>' },
+            { text: 'un fil carmin',       svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' }
+          ],
+          [
+            { text: 'autour de la gorge',   svg: '<path d="M22 16c0 12 20 12 20 0M18 48c3-11 25-11 28 0"/>' },
+            { text: 'sur le poignet',      svg: '<rect x="20" y="24" width="24" height="16" rx="8"/><path d="M26 24v16M38 24v16"/>' },
+            { text: 'à la nuque',          svg: '<circle cx="32" cy="32" r="13"/><path d="M32 14v6M32 44v6M14 32h6M44 32h6"/>' }
+          ]
+        ],
+        submissive: [
+          [
+            { text: 'concède',    svg: '<circle cx="24" cy="24" r="9"/><circle cx="40" cy="40" r="9"/><path d="M15 49 49 15"/>' },
+            { text: 'offre',      svg: '<path d="M14 38c8-18 14 18 22 0s14 18 14 0"/>' },
+            { text: 'abandonne',  svg: '<path d="M16 50 48 14"/>' }
+          ],
+          [
+            { text: 'le lacet de cuir',    svg: '<path d="M14 20c14 14 22 10 36 24M14 44c14-14 22-10 36-24"/>' },
+            { text: 'son collier de cuivre', svg: '<circle cx="32" cy="32" r="17"/>' },
+            { text: 'le plat d’une lame',    svg: '<path d="M14 48 48 14l6 6-34 34-12 2Z"/>' }
+          ],
+          [
+            { text: 'au poignet',          svg: '<rect x="20" y="24" width="24" height="16" rx="8"/>' },
+            { text: 'le long des côtes',    svg: '<path d="M20 20c12 4 12 8 24 12M20 32c12 4 12 8 24 12"/>' },
+            { text: 'à la nuque',          svg: '<circle cx="32" cy="32" r="13"/>' }
+          ]
+        ]
+      };
 
-    function renderReel(idx, item) {
-      document.getElementById(`reel${idx}`).innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
-    }
+      let pact = {
+        p1: { name: 'Joueur I', posture: 'mastery' },
+        p2: { name: 'Joueur II', posture: 'submission' }
+      };
+      let spinIndex = 0;
+      let spinning = false;
+      let kept = false;
+      let sealed = false;
+      let gains = [];
+      let maluses = [];
 
-    function syncHud() {
-      document.getElementById('oddsPill').textContent = `Chance : ${currentChance()} %`;
-      document.getElementById('streakPill').textContent = `Mise : ×${multiplier}`;
-      document.getElementById('bankPill').textContent = `Butin : ${bankedLoot.length}`;
-
-      document.getElementById('spinBtn').disabled = spinning || sealed;
-      document.getElementById('bankBtn').disabled = spinning || sealed || pendingLoot.length === 0;
-      document.getElementById('sealBtn').disabled = sealed || bankedLoot.length === 0;
-    }
-
-    function renderBank() {
-      const box = document.getElementById('resultBank');
-      const lines = [];
-      if (pendingLoot.length) {
-        lines.push(`En jeu (${pendingLoot.length}) : ${pendingLoot.map(x => x.phrase).join(' ; ')}`);
-      }
-      if (bankedLoot.length) {
-        lines.push(`Encaissé (${bankedLoot.length}) : ${bankedLoot.map(x => x.phrase).join(' ; ')}`);
-      }
-      box.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
-    }
-
-    function spinOnce() {
-      if (spinning || sealed) return;
-      spinning = true;
-      syncHud();
-
-      const chance = currentChance();
-      const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
-      reels.forEach(r => r.classList.add('spinning'));
-
-      const interval = setInterval(() => {
-        for (let i = 0; i < 3; i++) {
-          const pick = REEL_SETS[i][Math.floor(Math.random() * REEL_SETS[i].length)];
-          renderReel(i, pick);
+      function getRolePolarities() {
+        const p1Master = pact?.p1?.posture === 'mastery';
+        const p2Master = pact?.p2?.posture === 'mastery';
+        if (p1Master && !p2Master) {
+          return {
+            dominant: pact.p1.name || 'Joueur I',
+            submissive: pact.p2.name || 'Joueur II'
+          };
         }
-      }, 75);
-
-      setTimeout(() => {
-        clearInterval(interval);
-        const chosen = [0, 1, 2].map(i => REEL_SETS[i][Math.floor(Math.random() * REEL_SETS[i].length)]);
-        chosen.forEach((item, i) => {
-          renderReel(i, item);
-          reels[i].classList.remove('spinning');
-        });
-
-        const actor = attempt % 2 === 0 ? nameOf('p2') : nameOf('p1');
-        const target = attempt % 2 === 0 ? nameOf('p1') : nameOf('p2');
-        const phrase = `${actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${target}`;
-        const won = (Math.random() * 100) < chance;
-
-        attempt++;
-        spinning = false;
-
-        if (won) {
-          pendingLoot.push({ phrase, multiplier });
-          multiplier *= 2;
-          document.getElementById('resultMain').textContent = `Gain (${chance}%) — ${phrase}.`;
-        } else {
-          const lostCount = pendingLoot.length;
-          pendingLoot = [];
-          multiplier = 1;
-          document.getElementById('resultMain').textContent =
-            `Chute (${chance}%) — ${phrase} est repris par la banque${lostCount ? ` (${lostCount} en jeu perdu)` : ''}.`;
+        if (p2Master && !p1Master) {
+          return {
+            dominant: pact.p2.name || 'Joueur II',
+            submissive: pact.p1.name || 'Joueur I'
+          };
         }
+        return {
+          dominant: pact?.p1?.name || 'Joueur I',
+          submissive: pact?.p2?.name || 'Joueur II'
+        };
+      }
 
-        renderBank();
+      function currentTurn() {
+        const roles = getRolePolarities();
+        // Tirages 1 et 2 sous l'avantage du dominant, tirage 3 sous la contrainte du dominé (toujours biaisé)
+        if (spinIndex < 2) {
+          return {
+            side: 'dominant',
+            actor: roles.dominant,
+            target: roles.submissive,
+            chance: Math.min(1, BASE_CHANCES[spinIndex] + DOMINANT_BONUS)
+          };
+        }
+        return {
+          side: 'submissive',
+          actor: roles.submissive,
+          target: roles.dominant,
+          chance: Math.max(0.08, BASE_CHANCES[spinIndex] - SUBMISSIVE_PENALTY)
+        };
+      }
+
+      function renderReel(idx, item) {
+        document.getElementById(`reel${idx}`).innerHTML = `<svg viewBox="0 0 64 64">${item.svg}</svg>`;
+      }
+
+      function syncHud() {
+        const turn = currentTurn();
+        document.getElementById('spinPill').textContent = `Tirage ${Math.min(spinIndex + 1, MAX_SPINS)} / ${MAX_SPINS}`;
+        document.getElementById('playerPill').textContent = turn.side === 'dominant' ? 'Dominant' : 'Dominé';
+        document.getElementById('malusPill').textContent = `Malus : ${maluses.length}`;
+
+        const canSpin = !spinning && !kept && !sealed && spinIndex < MAX_SPINS;
+        document.getElementById('spinBtn').disabled = !canSpin;
+        document.getElementById('bankBtn').disabled = spinning || kept || sealed || (gains.length === 0 && maluses.length === 0);
+        document.getElementById('sealBtn').disabled = sealed || (!kept && spinIndex < MAX_SPINS);
+      }
+
+      function renderHistory() {
+        const box = document.getElementById('resultHistory');
+        const lines = [];
+        gains.forEach(g => lines.push(`Gain (${g.grade}) : ${g.phrase}`));
+        maluses.forEach(m => lines.push(`Malus : ${m}`));
+        box.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+      }
+
+      function spinOnce() {
+        if (spinning || kept || sealed || spinIndex >= MAX_SPINS) return;
+        spinning = true;
+        const turn = currentTurn();
+        const set = REEL_SETS[turn.side];
+        const grades = SPIN_GRADES[spinIndex];
         syncHud();
-      }, 650);
-    }
 
-    document.getElementById('spinBtn').addEventListener('click', spinOnce);
+        const reels = [0, 1, 2].map(i => document.getElementById(`reel${i}`));
+        reels.forEach(r => r.classList.add('spinning'));
 
-    document.getElementById('bankBtn').addEventListener('click', () => {
-      if (spinning || sealed || pendingLoot.length === 0) return;
-      bankedLoot.push(...pendingLoot);
-      pendingLoot = [];
-      multiplier = 1;
-      document.getElementById('resultMain').textContent = 'Butin encaissé. Tu peux poser le sceau ou retenter.';
-      renderBank();
+        const interval = setInterval(() => {
+          for (let i = 0; i < 3; i++) {
+            const pick = set[i][Math.floor(Math.random() * set[i].length)];
+            renderReel(i, pick);
+          }
+        }, 75);
+
+        setTimeout(() => {
+          clearInterval(interval);
+          const chosen = [0, 1, 2].map(i => set[i][Math.floor(Math.random() * set[i].length)]);
+          chosen.forEach((item, i) => {
+            renderReel(i, item);
+            reels[i].classList.remove('spinning');
+          });
+
+          const phrase = `${turn.actor} ${chosen[0].text} ${chosen[1].text} ${chosen[2].text} de ${turn.target}`;
+          const success = Math.random() < turn.chance;
+
+          spinIndex++;
+          spinning = false;
+
+          if (success) {
+            const grade = grades[Math.floor(Math.random() * grades.length)];
+            gains.push({ grade, phrase });
+            document.getElementById('resultMain').textContent = `Gain ${grade} — ${phrase}.`;
+          } else {
+            const malus = MALUS_POOL[(maluses.length + spinIndex) % MALUS_POOL.length];
+            maluses.push(malus);
+            document.getElementById('resultMain').textContent = `Échec — aucun gain, malus : ${malus}.`;
+          }
+
+          renderHistory();
+          syncHud();
+        }, 650);
+      }
+
+      document.getElementById('spinBtn').addEventListener('click', spinOnce);
+
+      document.getElementById('bankBtn').addEventListener('click', () => {
+        if (spinning || kept || sealed) return;
+        kept = true;
+        document.getElementById('resultMain').textContent = 'Prise conservée. Tu peux poser le sceau de cire.';
+        syncHud();
+      });
+
+      document.getElementById('sealBtn').addEventListener('click', () => {
+        if (sealed) return;
+        sealed = true;
+        const btn = document.getElementById('sealBtn');
+        btn.disabled = true;
+        btn.textContent = 'Sceau posé';
+
+        const parts = [];
+        if (gains.length) parts.push(gains.map(g => `${g.grade}: ${g.phrase}`).join(' · '));
+        if (maluses.length) parts.push(`Malus: ${maluses.join(', ')}`);
+        const summary = parts.join(' | ') || 'Aucune prise';
+
+        const banner = document.getElementById('sealBanner');
+        banner.textContent = 'Sceau de cire posé sur la corniche III.';
+        banner.classList.add('visible');
+
+        try {
+          window.parent.postMessage({
+            type: 'SALON_DOOR_COMPLETE',
+            circleId: 'greed',
+            doorNum: 'III',
+            finality: { type: 'clause', summary }
+          }, '*');
+        } catch (_) {}
+
+        syncHud();
+      });
+
+      window.addEventListener('message', (event) => {
+        const data = event?.data;
+        if (!data || data.type !== 'PURGATORY_CONFIG') return;
+        if (data.pact) {
+          pact = data.pact;
+          renderReel(0, REEL_SETS.dominant[0][0]);
+          renderReel(1, REEL_SETS.dominant[1][0]);
+          renderReel(2, REEL_SETS.dominant[2][0]);
+          syncHud();
+        }
+      });
+
+      renderReel(0, REEL_SETS.dominant[0][0]);
+      renderReel(1, REEL_SETS.dominant[1][0]);
+      renderReel(2, REEL_SETS.dominant[2][0]);
       syncHud();
     });
-
-    document.getElementById('sealBtn').addEventListener('click', () => {
-      if (sealed || bankedLoot.length === 0) return;
-      sealed = true;
-      const btn = document.getElementById('sealBtn');
-      btn.disabled = true;
-      btn.textContent = 'Sceau posé';
-
-      const summary = bankedLoot.map(x => x.phrase).join(' · ');
-      const banner = document.getElementById('sealBanner');
-      banner.textContent = 'Sceau de cire posé sur la corniche III.';
-      banner.classList.add('visible');
-
-      try {
-        window.parent.postMessage({
-          type: 'SALON_DOOR_COMPLETE',
-          circleId: 'greed',
-          doorNum: 'III',
-          finality: { type: 'clause', summary }
-        }, '*');
-      } catch (_) {}
-
-      syncHud();
-    });
-
-    window.addEventListener('message', (event) => {
-      const data = event?.data;
-      if (!data || data.type !== 'PURGATORY_CONFIG') return;
-      if (data.pact) pact = data.pact;
-    });
-
-    renderReel(0, REEL_SETS[0][0]);
-    renderReel(1, REEL_SETS[1][0]);
-    renderReel(2, REEL_SETS[2][0]);
-    syncHud();
   </script>
 </body>
 </html>
