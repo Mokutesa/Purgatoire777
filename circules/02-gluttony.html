@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>II · Gourmandise — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1a100c;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.24) 0%, transparent 66%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .sheet {
+      width: 100%; max-width: 640px; padding: 26px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(18, 11, 9, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
+    .tilt-note {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
+      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    }
+
+    .chalice-meter {
+      display: flex; justify-content: center; gap: 10px; margin-bottom: 18px;
+    }
+    .drop {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(12, 7, 5, 0.9);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 12px; color: var(--ink-sepia);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .drop.filled {
+      border-color: var(--ink-ivory);
+      background: radial-gradient(circle at 35% 30%, #b51f33, #540f21 75%);
+      color: var(--ink-ivory);
+      transform: scale(1.06);
+      box-shadow: 0 0 14px rgba(181, 31, 51, 0.45);
+    }
+
+    .actions-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 520px) { .actions-grid { grid-template-columns: 1fr; } }
+
+    .pigment-btn {
+      padding: 14px 12px; border-radius: 12px;
+      border: 1px solid rgba(217, 155, 102, 0.38);
+      background: linear-gradient(170deg, rgba(46, 23, 17, 0.85), rgba(14, 9, 7, 0.96));
+      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 16px;
+      cursor: pointer; transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .pigment-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--ink-ivory); }
+    .pigment-btn:disabled { opacity: 0.42; cursor: default; }
+
+    .offer-row { margin-bottom: 16px; }
+    .btn-offer {
+      padding: 9px 16px; border-radius: 999px;
+      border: 1px dashed rgba(217, 155, 102, 0.65);
+      background: transparent; color: var(--copper-bright);
+      font-family: var(--font-display); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      cursor: pointer;
+    }
+    .btn-offer:disabled { opacity: 0.35; cursor: default; }
+
+    .log-box {
+      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
+      min-height: 96px; display: grid; gap: 6px; font-size: 15px;
+    }
+
+    .btn-seal {
+      width: 100%; padding: 14px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.75);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">Deuxième Cercle · Le Calice</div>
+    <h1>Gourmandise</h1>
+    <p class="sub">L’encre posée à fleur de peau — chaque gorgée appelle une trace.</p>
+    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+
+    <div class="chalice-meter" id="chaliceMeter" aria-label="Charges de la coupe"></div>
+    <div class="actions-grid" id="actionsGrid"></div>
+
+    <div class="offer-row">
+      <button id="offerBtn" class="btn-offer" type="button">Tend la coupe à l’autre</button>
+    </div>
+
+    <div class="log-box" id="logBox">
+      <div style="font-style:italic;color:var(--ink-sepia);">Quatre touches suffisent pour que la coupe rende son glas.</div>
+    </div>
+
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le deuxième cercle</button>
+  </main>
+
+  <script>
+    const TARGET_CHARGES = 4;
+    const PIGMENTS = [
+      { label: 'Trait de khol',     zone: 'le coin de l’œil' },
+      { label: 'Laque carmin',      zone: 'l’arc des lèvres' },
+      { label: 'Poudre d’ambre',    zone: 'la pommette' },
+      { label: 'Filet d’or pâle',   zone: 'la clavicule' }
+    ];
+
+    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let marks = [];
+    let cupOffered = false;
+    let sealed = false;
+
+    function computeTiltText() {
+      const p1 = pact?.p1;
+      const p2 = pact?.p2;
+      if (!p1 || !p2) return 'Équilibre de la corniche';
+      if (p1.favored === 'gluttony' && p2.favored !== 'gluttony') return `La pente penche vers ${p1.name}`;
+      if (p2.favored === 'gluttony' && p1.favored !== 'gluttony') return `La pente penche vers ${p2.name}`;
+      if (p1.strained === 'gluttony' && p2.strained !== 'gluttony') return `Plus lourde pour ${p1.name}`;
+      if (p2.strained === 'gluttony' && p1.strained !== 'gluttony') return `Plus lourde pour ${p2.name}`;
+      return `${p1.name} & ${p2.name} · Équilibre`;
+    }
+
+    function renderMeter() {
+      const meter = document.getElementById('chaliceMeter');
+      meter.innerHTML = '';
+      for (let i = 0; i < TARGET_CHARGES; i++) {
+        const drop = document.createElement('div');
+        drop.className = `drop ${i < marks.length ? 'filled' : ''}`;
+        drop.textContent = i < marks.length ? '●' : String(i + 1);
+        meter.appendChild(drop);
+      }
+    }
+
+    function renderPigments() {
+      const grid = document.getElementById('actionsGrid');
+      grid.innerHTML = '';
+      PIGMENTS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'pigment-btn';
+        btn.textContent = `${p.label} · ${p.zone}`;
+        btn.disabled = sealed || marks.length >= TARGET_CHARGES;
+        btn.addEventListener('click', () => addMark(p));
+        grid.appendChild(btn);
+      });
+    }
+
+    function addMark(pigment) {
+      if (sealed || marks.length >= TARGET_CHARGES) return;
+      const giver = marks.length % 2 === 0 ? pact.p1.name : pact.p2.name;
+      const receiver = marks.length % 2 === 0 ? pact.p2.name : pact.p1.name;
+      marks.push({ giver, receiver, label: pigment.label, zone: pigment.zone });
+
+      const log = document.getElementById('logBox');
+      if (marks.length === 1) log.innerHTML = '';
+      const line = document.createElement('div');
+      line.textContent = `${marks.length}. ${giver} pose ${pigment.label.toLowerCase()} sur ${pigment.zone} de ${receiver}.`;
+      log.appendChild(line);
+
+      renderMeter();
+      if (marks.length >= TARGET_CHARGES) {
+        document.querySelectorAll('.pigment-btn').forEach(b => { b.disabled = true; });
+        document.getElementById('offerBtn').disabled = true;
+        document.getElementById('sealBtn').disabled = false;
+      }
+    }
+
+    document.getElementById('offerBtn').addEventListener('click', () => {
+      if (sealed || cupOffered || marks.length >= TARGET_CHARGES) return;
+      cupOffered = true;
+      document.getElementById('offerBtn').disabled = true;
+      const log = document.getElementById('logBox');
+      if (marks.length === 0) log.innerHTML = '';
+      const line = document.createElement('div');
+      line.style.fontStyle = 'italic';
+      line.style.color = 'var(--copper-bright)';
+      line.textContent = 'La coupe est tendue ; la touche suivante s’accepte sans détourner le visage.';
+      log.appendChild(line);
+    });
+
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      if (sealed || marks.length < TARGET_CHARGES) return;
+      sealed = true;
+      const btn = document.getElementById('sealBtn');
+      btn.disabled = true;
+      btn.textContent = 'Cercle scellé';
+
+      const summary = `${marks.map(m => `${m.label.toLowerCase()} (${m.zone})`).join(', ')}${cupOffered ? ' ; coupe tendue en cours de route' : ''}.`;
+
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          circleId: 'gluttony',
+          doorNum: 'II',
+          finality: {
+            type: 'makeup',
+            summary
+          }
+        }, '*');
+      } catch (_) {}
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'PURGATORY_CONFIG') return;
+      if (data.pact) {
+        pact = data.pact;
+        document.getElementById('tiltNote').textContent = computeTiltText();
+      }
+    });
+
+    renderMeter();
+    renderPigments();
+  </script>
+</body>
+</html>
