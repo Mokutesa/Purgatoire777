@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IV · Paresse — Le Purgatoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0d0806;
+      --bg-parchment: #1a110d;
+      --copper-dark: #4b2617;
+      --copper-mid: #9c5633;
+      --copper-bright: #d99b66;
+      --ink-ivory: #f3e6cf;
+      --ink-sepia: #c8b28e;
+      --crimson-wax: #7a1c24;
+      --font-display: "Cinzel", Georgia, serif;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: rgba(217, 155, 102, 0.22); }
+    html, body {
+      margin: 0; padding: 0; min-height: 100vh; min-height: 100dvh;
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 16%, rgba(156, 86, 51, 0.18) 0%, transparent 66%),
+        linear-gradient(180deg, var(--bg-void) 0%, var(--bg-parchment) 52%, var(--bg-void) 100%);
+      color: var(--ink-ivory);
+      font-family: var(--font-serif);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 14px;
+    }
+
+    .sheet {
+      width: 100%; max-width: 640px; padding: 26px 20px; border-radius: 16px;
+      border: 1px solid rgba(217, 155, 102, 0.45);
+      background: rgba(18, 11, 9, 0.95);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8);
+      text-align: center;
+    }
+    .kicker { font-family: var(--font-display); font-size: 11px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--copper-bright); }
+    h1 { margin: 6px 0 6px; font-family: var(--font-display); font-weight: 400; letter-spacing: 0.22em; text-transform: uppercase; font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+    .sub { font-style: italic; color: var(--ink-sepia); margin: 0 0 16px; }
+    .tilt-note {
+      display: inline-block; padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.35); background: rgba(75, 38, 23, 0.32);
+      font-size: 13px; color: var(--copper-bright); margin-bottom: 18px;
+    }
+
+    .letter-card {
+      text-align: left; padding: 16px; border-radius: 12px; margin-bottom: 14px;
+      border: 1px solid rgba(217, 155, 102, 0.32); background: rgba(10, 6, 5, 0.82);
+    }
+    .letter-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-display); font-size: 12px; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--copper-bright); margin-bottom: 10px;
+    }
+    .choices { display: grid; gap: 8px; }
+    .choice-btn {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 10px;
+      border: 1px solid rgba(217, 155, 102, 0.34); background: rgba(28, 16, 12, 0.82);
+      color: var(--ink-ivory); font-family: var(--font-serif); font-size: 15px; cursor: pointer;
+    }
+    .choice-btn.selected {
+      border-color: var(--ink-ivory);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.55), rgba(75, 38, 23, 0.55));
+    }
+
+    .revelation {
+      text-align: left; padding: 14px; border-radius: 12px; margin-bottom: 18px;
+      border: 1px solid rgba(217, 155, 102, 0.24); background: rgba(9, 5, 4, 0.72);
+      font-size: 15px; font-style: italic; color: var(--ink-sepia);
+    }
+
+    .btn-seal {
+      width: 100%; padding: 14px 18px; border-radius: 999px;
+      border: 1px solid rgba(217, 155, 102, 0.75);
+      background: linear-gradient(135deg, rgba(122, 28, 36, 0.65), rgba(75, 38, 23, 0.55));
+      color: var(--ink-ivory); font-family: var(--font-display); font-size: 12px;
+      letter-spacing: 0.22em; text-transform: uppercase; cursor: pointer;
+    }
+    .btn-seal:disabled { opacity: 0.45; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="sheet">
+    <div class="kicker">Quatrième Cercle · La Lune</div>
+    <h1>Paresse</h1>
+    <p class="sub">L’abandon sans réplique — deux plis cachetés avant l’aube.</p>
+    <div id="tiltNote" class="tilt-note">Équilibre de la corniche</div>
+
+    <section class="letter-card">
+      <div class="letter-head"><span id="label1">Pli I · Âme I</span><span id="status1">À cacheter</span></div>
+      <div class="choices" id="choices1"></div>
+    </section>
+
+    <section class="letter-card">
+      <div class="letter-head"><span id="label2">Pli II · Âme II</span><span id="status2">À cacheter</span></div>
+      <div class="choices" id="choices2"></div>
+    </section>
+
+    <div class="revelation" id="revelation">
+      Chaque pli détermine qui cède la conduite du geste suivant.
+    </div>
+
+    <button id="sealBtn" class="btn-seal" type="button" disabled>Sceller le quatrième cercle</button>
+  </main>
+
+  <script>
+    const OPTIONS = [
+      'Je laisse l’autre régler la cadence sans demander pourquoi.',
+      'Je garde les yeux clos et remets l’appui entre ses mains.',
+      'Je renonce au premier mot et attends que l’autre tranche.'
+    ];
+
+    let pact = { p1: { name: 'Âme I' }, p2: { name: 'Âme II' } };
+    let picked = { p1: null, p2: null };
+    let sealed = false;
+
+    function computeTiltText() {
+      const p1 = pact?.p1;
+      const p2 = pact?.p2;
+      if (!p1 || !p2) return 'Équilibre de la corniche';
+      if (p1.favored === 'sloth' && p2.favored !== 'sloth') return `La pente penche vers ${p1.name}`;
+      if (p2.favored === 'sloth' && p1.favored !== 'sloth') return `La pente penche vers ${p2.name}`;
+      if (p1.strained === 'sloth' && p2.strained !== 'sloth') return `Plus lourde pour ${p1.name}`;
+      if (p2.strained === 'sloth' && p1.strained !== 'sloth') return `Plus lourde pour ${p2.name}`;
+      return `${p1.name} & ${p2.name} · Équilibre`;
+    }
+
+    function renderLetters() {
+      document.getElementById('label1').textContent = `Pli I · ${pact.p1.name}`;
+      document.getElementById('label2').textContent = `Pli II · ${pact.p2.name}`;
+
+      [['p1', 'choices1', 'status1'], ['p2', 'choices2', 'status2']].forEach(([key, boxId, statusId]) => {
+        const box = document.getElementById(boxId);
+        box.innerHTML = '';
+        OPTIONS.forEach((txt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `choice-btn ${picked[key] === idx ? 'selected' : ''}`;
+          btn.textContent = txt;
+          btn.disabled = sealed;
+          btn.addEventListener('click', () => {
+            if (sealed) return;
+            picked[key] = idx;
+            document.getElementById(statusId).textContent = 'Cacheté';
+            renderLetters();
+            updateRevelation();
+          });
+          box.appendChild(btn);
+        });
+      });
+    }
+
+    function updateRevelation() {
+      const ready = picked.p1 !== null && picked.p2 !== null;
+      document.getElementById('sealBtn').disabled = !ready || sealed;
+      if (!ready) return;
+
+      const leader = picked.p1 === picked.p2
+        ? 'le silence partagé'
+        : (picked.p1 > picked.p2 ? pact.p1.name : pact.p2.name);
+
+      document.getElementById('revelation').textContent =
+        `Les deux cires sont brisées : l’abandon penche vers ${leader}, laissant l’autre mener le mouvement suivant.`;
+    }
+
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      if (sealed || picked.p1 === null || picked.p2 === null) return;
+      sealed = true;
+      const btn = document.getElementById('sealBtn');
+      btn.disabled = true;
+      btn.textContent = 'Cercle scellé';
+
+      const summary = `${pact.p1.name} et ${pact.p2.name} ont remis leur conduite au pli scellé.`;
+      try {
+        window.parent.postMessage({
+          type: 'SALON_DOOR_COMPLETE',
+          circleId: 'sloth',
+          doorNum: 'IV',
+          finality: {
+            type: 'surrender',
+            summary
+          }
+        }, '*');
+      } catch (_) {}
+    });
+
+    window.addEventListener('message', (event) => {
+      const data = event?.data;
+      if (!data || data.type !== 'PURGATORY_CONFIG') return;
+      if (data.pact) {
+        pact = data.pact;
+        document.getElementById('tiltNote').textContent = computeTiltText();
+        renderLetters();
+      }
+    });
+
+    renderLetters();
+  </script>
+</body>
+</html>
