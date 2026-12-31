@@ -215,12 +215,12 @@
       <div id="arcanaGrid" class="arcana-grid"></div>
 
       <div class="actions-row">
-        <button id="launchBtn" class="btn-launch" type="button" disabled>Lancer l’exécution</button>
+        <button id="launchBtn" class="btn-launch" type="button" disabled>Lancer le spectacle</button>
         <button id="skipBtn" class="btn-ghost" type="button" disabled>Poser le sceau</button>
       </div>
 
       <div class="result-box" id="resultBox">
-        <span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour sceller la sentence.</span>
+        <span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour régler le spectacle.</span>
       </div>
 
       <div id="sealBanner" class="seal-banner"></div>
@@ -238,32 +238,32 @@
         'L’Étoile', 'La Lune', 'Le Soleil', 'Le Jugement', 'Le Monde'
       ];
 
-      // Embranchements croisés selon les 3 arcanes choisis (6 x 6 x 6 = 216 phrases distinctes)
+      // Embranchements croisés (6 x 6 x 6 = 216) : Simon ne fait rien, Stéphanie se donne du plaisir en spectacle
       const POSTURES = [
-        (dom, sub) => `À genoux entre les jambes de ${dom}, les mains retenues derrière les reins, ${sub}`,
-        (dom, sub) => `Le buste renversé contre les cuisses de ${dom} et la gorge offerte, ${sub}`,
-        (dom, sub) => `Courbée à portée de son bas-ventre, le visage levé vers le sien, ${sub}`,
-        (dom, sub) => `Assise sur ses talons face à ${dom} qui demeure souverainement immobile, ${sub}`,
-        (dom, sub) => `Le front d’abord incliné contre l’aine de ${dom}, puis les lèvres entrouvertes, ${sub}`,
-        (dom, sub) => `Allongée à ses côtés dans une soumission entière, la nuque livrée à sa paume, ${sub}`
+        (dom, sub) => `Assise jambes écartées face au fauteuil de ${dom} qui ne lève pas le petit doigt, ${sub}`,
+        (dom, sub) => `Cambrée au bord du lit, les cuisses bien ouvertes sous le regard oisif de ${dom}, ${sub}`,
+        (dom, sub) => `À genoux face à ${dom} adossé sans bouger, le buste cambré et les hanches offertes, ${sub}`,
+        (dom, sub) => `Allongée sur le dos, une jambe relevée contre l’épaule imaginaire de son spectacle, ${sub}`,
+        (dom, sub) => `Appuyée contre le dossier, le bassin avancé et les lèvres entrouvertes sous les yeux de ${dom}, ${sub}`,
+        (dom, sub) => `Accroupie dans la lumière crue, offrant son corps en scène à ${dom} qui demeure immobile, ${sub}`
       ];
 
       const ACTS = [
-        (dom) => `doit parcourir lentement son sexe et son bas-ventre de sa langue humide, en s’attardant sur chaque frémissement de ${dom}`,
-        (dom) => `doit lui offrir sa bouche chaude en un va-et-vient paresseux et profond, réglant sa ferveur sur le seul souffle de ${dom}`,
-        (dom) => `doit caresser et lécher avec une avidité lente la peau tendue de son torse jusqu’à son sexe, sans jamais rompre le contact`,
-        (dom) => `doit embrasser, mordiller et sucer tour à tour son aine, ses cuisses et son membre, comme une offrande due à ${dom}`,
-        (dom) => `doit envelopper son sexe de ses deux mains et de ses lèvres, alternant pression lente et caresses brûlantes jusqu’au vertige`,
-        (dom) => `doit effleurer de ses ongles et de sa bouche tout ce que ${dom} lui abandonne, en quémandant son plaisir sans un mot`
+        () => `doit glisser ses doigts sous sa culotte et se caresser lentement, sans hâte, jusqu’à mouiller ses cuisses`,
+        () => `doit faire courir la pulpe de ses doigts sur son clitoris et l’entrée de son sexe, en rythme paresseux`,
+        () => `doit s’enfoncer deux doigts puis alterner pression ferme et va-et-vient profond sous le regard fixe`,
+        () => `doit se frotter avec une lenteur impudique, une main sur son sexe et l’autre pinçant ses tétons`,
+        () => `doit s’offrir en plein cadre, dessinant des cercles brûlants sur sa fente jusqu’à faire monter le souffle`,
+        () => `doit se donner du plaisir par saccades courtes et appuyées, laissant son corps s’abandonner sans retenue`
       ];
 
       const CONSTRAINTS = [
-        `pendant deux minutes entières, sans jamais hâter la cadence, quand bien même son propre désir la brûlerait.`,
-        `pendant deux minutes, les paupières closes et dans un silence absolu, en subissant sans un recul la main qui guide sa nuque.`,
-        `pendant deux minutes, avec interdiction formelle de se toucher elle-même ni de détourner le regard.`,
-        `pendant deux minutes, en ralentissant délibérément chaque geste dès qu’un soupir lui échappe.`,
-        `pendant deux minutes, en laissant son maître demeurer dans une paresse souveraine, sans attendre de lui le moindre geste en retour.`,
-        `pendant deux minutes, jusqu’à ce que le souffle lui manque et que le sceau vienne rompre l’attente.`
+        (dom) => `pendant deux minutes, sans jamais détourner les yeux de ${dom} qui savoure la scène en silence.`,
+        (dom) => `pendant deux minutes, en retenant chaque plainte jusqu’à ce que ${dom} daigne faire un signe.`,
+        (dom) => `pendant deux minutes, sans s’aider d’aucun appui extérieur, uniquement par sa propre main.`,
+        (dom) => `pendant deux minutes, en ralentissant exprès dès qu’elle frôle le bord, sous l’œil oisif de ${dom}.`,
+        (dom) => `pendant deux minutes, en laissant ${dom} dans une paresse absolue — zéro geste de sa part.`,
+        (dom) => `pendant deux minutes, jusqu’à ce que le souffle lui manque ou que ${dom} pose le sceau.`
       ];
 
       let pact = {
@@ -288,15 +288,15 @@
         const { dom, sub } = roles();
         const [a, b, c] = selected;
         const p = POSTURES[a % POSTURES.length](dom, sub);
-        const act = ACTS[(b + a) % ACTS.length](dom);
-        const con = CONSTRAINTS[(c + b) % CONSTRAINTS.length];
+        const act = ACTS[(b + a) % ACTS.length]();
+        const con = CONSTRAINTS[(c + b) % CONSTRAINTS.length](dom);
         return `${p} ${act}, ${con}`;
       }
 
       function syncUi() {
         const { dom, sub } = roles();
         document.getElementById('injonctionText').textContent =
-          `${dom}, désigne trois arcanes : ils scelleront le croisement de ton destin avec celui de ${sub} et dicteront l’offrande que sa chair devra t’accomplir.`;
+          `${dom}, choisis trois arcanes et ne fais rien : ${sub} doit se donner du plaisir en spectacle sous tes yeux.`;
 
         document.getElementById('driftBarFill').style.width = `${Math.round(progress * 100)}%`;
         document.getElementById('launchBtn').disabled = selected.length !== 3 || running || sealed;
@@ -306,7 +306,7 @@
         if (selected.length === 3) {
           box.textContent = buildBranchText();
         } else {
-          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour sceller la sentence.</span>';
+          box.innerHTML = '<span style="font-style:italic;color:var(--ash);">Trois arcanes attendent d’être désignés pour régler le spectacle.</span>';
         }
       }
 
